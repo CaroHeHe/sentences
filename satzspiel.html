@@ -24,6 +24,8 @@ main{max-width:1120px;margin:0 auto;padding:16px}
 @media (max-width:700px){
   .layout{flex-direction:column}
   .side{position:static;align-self:flex-start}
+  /* Auf dem Handy öffnet sich der Hinweis nach unten statt nach links */
+  .helper-tip{right:auto;left:0;top:calc(100% + 6px);transform:none;width:250px;max-width:calc(100vw - 32px)}
 }
 h1{font-size:1.4rem;margin:4px 0 12px}
 h2{font-size:1rem;margin:0 0 8px;color:var(--muted);font-weight:600}
