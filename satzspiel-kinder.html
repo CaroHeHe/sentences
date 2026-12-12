@@ -384,9 +384,20 @@ function autoPlural(p) {
   if (m) return 'des ' + pluralizeWord(m[1]);
   return p;
 }
+// Bereinigt Angaben wie "(m)", "(fpl)" oder "/ Alternative" aus den Nomen-Listen
+function cleanFr(s) {
+  let t = s.split(' / ')[0];
+  t = t.replace(/\s*\((m|f|m\/f|mpl|fpl)\)/g, '');
+  t = t.replace(/[()]/g, '');
+  return t.trim();
+}
 function buildNoun(e) {
-  const [sg, pl] = e.fr.split('|').map(s => s.trim());
-  return { de: e.de, sg, pl: pl || autoPlural(sg) };
+  const parts = e.fr.split('|').map(s => s.trim());
+  // (fpl) / (mpl): das Nomen gibt es nur im Plural
+  const pluralOnly = /\((m|f)pl\)/.test(parts[0]);
+  const sg = cleanFr(parts[0]);
+  const pl = parts[1] ? cleanFr(parts[1]) : (pluralOnly ? sg : autoPlural(sg));
+  return { de: e.de, sg, pl, pluralOnly };
 }
 function buildVerb(e) {
   // Format: Deutsch=Französisch|Gruppe|Markierungen  (Gruppe und Markierungen optional)
@@ -436,13 +447,13 @@ function makeSubject() {
     return { type: 'subj', text: pr.fr, gloss: pr.de, person: pr.p, fills: ['subj'] };
   }
   const n = pick(nouns);
-  const plural = isPlural();
+  const plural = isPlural(n);
   // Nomen können ins Subjekt- oder ins Objektfeld
   return { type: 'subj', text: plural ? n.pl : n.sg, gloss: n.de, person: plural ? 5 : 2, fills: ['subj', 'obj'] };
 }
 function makeObject() {
   const n = pick(nouns);
-  const plural = isPlural();
+  const plural = isPlural(n);
   // person gilt für das Wort selbst, unabhängig davon, in welcher Reihe es liegt
   return { type: 'obj', text: plural ? n.pl : n.sg, gloss: n.de, person: plural ? 5 : 2, fills: ['obj', 'subj'] };
 }
@@ -455,7 +466,8 @@ function makeVerb(p = Math.floor(Math.random() * 6)) {
   return { type: 'verb', text: verbText(v.inf, v.suffix, p), gloss: v.de, inf: v.inf, suffix: v.suffix, group: v.group, marks: v.marks, fills: ['verb'] };
 }
 // Nomen sind immer gemischt: Einzahl oder Mehrzahl zufällig
-function isPlural() {
+function isPlural(n) {
+  if (n && n.pluralOnly) return true;
   return Math.random() < 0.5;
 }
 function makeWord(type) {
