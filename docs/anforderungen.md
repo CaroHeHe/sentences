@@ -111,6 +111,8 @@ Ein Kind übt einfache französische Aussagesätze (Subjekt – Verb – Objekt)
   - Gruppe: 1 (-er), 2 (-ir mit -iss-), 3 (unregelmäßig, -re, -oir, aller). Optional.
   - Markierungen (kommagetrennt, optional): `spelling`, `big4`.
   - Zeilen mit `#` sind Kommentare.
+- **Standardlisten:** nomen.txt (ca. 158 Nomen mit Alltag, Essen, Körper, Stadt, Zeit, Menschen) und verben.txt (ca. 122 Verben, darunter die häufigsten). Die eingebauten Listen in den HTML-Dateien sind identisch.
+- **Sets** (sets.json): Kapitel 1-3 für Verben und Nomen, sowie zwei lustige Sets (Lustig 1: Tiere, Essen, Fantasie; Lustig 2: Alltag und Chaos) in fun/.
 - Die Dateien werden beim Start geladen, wenn die Seite über einen Webserver läuft. Sonst greift die eingebaute Standardliste, die identisch ist. Über die Einstellungen lassen sich Listen per Dateiauswahl laden.
 - Reflexive Verben (`se laver`) sind noch nicht unterstützt und nicht in der Liste.
 

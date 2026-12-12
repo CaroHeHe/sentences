@@ -1,0 +1,25 @@
+# Lustig 2: Alltag und Chaos
+Staubsauger=l'aspirateur
+Regenschirm=le parapluie
+Schuh=la chaussure
+Socke=la chaussette
+Bügeleisen=le fer
+Zahnbürste=la brosse
+Kühlschrank=le frigo
+Badewanne=la baignoire
+Fernseher=la télé
+Roboter=le robot
+Astronaut=l'astronaute
+Ritter=le chevalier
+König=le roi
+Zauberer=le magicien
+Hose=le pantalon
+Seife=le savon
+Toilette=les toilettes
+Kissen=le coussin
+Fußball=le ballon
+Zirkus=le cirque
+Ballon=le ballon|les ballons
+Sofa=le canapé
+Schrank=l'armoire
+Kuchen=le gâteau

@@ -1,0 +1,20 @@
+# Lustig 2: Alltag und Chaos
+putzen=frotter|1
+waschen=laver|1
+bügeln=repasser|1
+schneiden=couper|1
+öffnen=ouvrir|3
+schließen=fermer|1
+gießen=arroser|1
+reparieren=réparer|1
+küssen=embrasser|1
+schreien=crier|1
+weinen=pleurer|1
+werfen=lancer|1
+fangen=attraper|1
+verstecken=cacher|1
+tragen=porter|1
+vergessen=oublier|1
+schenken=offrir|3
+stolpern=trébucher|1
+mögen=aimer|1

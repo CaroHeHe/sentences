@@ -213,7 +213,8 @@ button.primary{background:var(--subj);color:#fff;border-color:var(--subj)}
 </dialog>
 
 <script>
-const DEFAULT_NOUNS = `# Nomen: Deutsch=Französisch (mit Artikel). Plural automatisch oder explizit mit |
+const DEFAULT_NOUNS = `
+# Nomen: Deutsch=Französisch (mit Artikel). Plural automatisch oder explizit mit |
 Frau=la femme
 Mann=l'homme
 Mädchen=la fille
@@ -236,6 +237,149 @@ Freund=l'ami
 Schwester=la sœur
 Bruder=le frère
 Stuhl=la chaise
+# Essen und Trinken
+Milch=le lait
+Käse=le fromage
+Fleisch=la viande
+Fisch=le poisson
+Ei=l'œuf|les œufs
+Reis=le riz
+Suppe=la soupe
+Salat=la salade
+Kuchen=le gâteau
+Zucker=le sucre
+Salz=le sel
+Kaffee=le café
+Tee=le thé
+Saft=le jus
+Bier=la bière
+Wein=le vin
+Restaurant=le restaurant
+Teller=l'assiette
+Gabel=la fourchette
+Messer=le couteau
+Löffel=la cuillère
+Glas=le verre
+Frühstück=le petit-déjeuner
+Mittagessen=le déjeuner
+Abendessen=le dîner
+Markt=le marché
+Laden=le magasin
+Supermarkt=le supermarché
+Bäckerei=la boulangerie
+# Körper
+Kopf=la tête
+Hand=la main
+Fuß=le pied
+Arm=le bras
+Bein=la jambe
+Herz=le cœur|les cœurs
+Nase=le nez
+Mund=la bouche
+Zahn=la dent
+Haar=les cheveux
+# Zuhause und Alltag
+Zimmer=la pièce
+Küche=la cuisine
+Bad=la salle de bains
+Tür=la porte
+Fenster=la fenêtre
+Bett=le lit
+Schrank=l'armoire
+Sofa=le canapé
+Lampe=la lampe
+Schlüssel=la clé
+Garten=le jardin
+Lied=la chanson
+Geschenk=le cadeau
+# Stadt, Verkehr, Natur
+Straße=la rue
+Stadt=la ville
+Dorf=le village
+Land=le pays
+Schule=l'école
+Universität=l'université
+Bus=le bus
+Zug=le train
+Fahrrad=le vélo
+Flugzeug=l'avion
+Schiff=le bateau
+Bahnhof=la gare
+Flughafen=l'aéroport
+Park=le parc
+Kirche=l'église
+Krankenhaus=l'hôpital
+Apotheke=la pharmacie
+Hotel=l'hôtel
+Strand=la plage
+Berg=la montagne
+Meer=la mer
+Fluss=le fleuve
+Wald=la forêt
+Sonne=le soleil
+Mond=la lune
+Stern=l'étoile
+Regen=la pluie
+Schnee=la neige
+Wind=le vent
+Wetter=le temps
+Himmel=le ciel
+# Zeit
+Tag=le jour
+Woche=la semaine
+Monat=le mois
+Jahr=l'année
+Stunde=l'heure
+Minute=la minute
+Morgen=le matin
+Abend=le soir
+Nacht=la nuit
+# Menschen
+Student=l'étudiant
+Studentin=l'étudiante
+Arzt=le médecin
+Polizist=le policier
+Kellner=le serveur
+Verkäufer=le vendeur
+Freundin=l'amie
+Nachbar=le voisin
+Großmutter=la grand-mère
+Großvater=le grand-père
+Tante=la tante
+Onkel=l'oncle
+Cousin=le cousin
+Baby=le bébé
+# Dinge und Begriffe
+Heft=le cahier
+Stift=le stylo
+Tasche=le sac
+Rucksack=le sac à dos
+Brille=les lunettes
+Uhr=la montre
+Geld=l'argent
+Preis=le prix
+Karte=la carte
+Computer=l'ordinateur
+Bild=l'image
+Film=le film
+Musik=la musique
+Spiel=le jeu
+Ball=le ballon
+Idee=l'idée
+Frage=la question
+Antwort=la réponse
+Problem=le problème
+Grund=la raison
+Freude=la joie
+Angst=la peur
+Liebe=l'amour
+Arbeit=le travail|les travaux
+Wort=le mot
+Sprache=la langue
+Nachricht=le message
+Zeitung=le journal
+Hunger=la faim
+Durst=la soif
 `;
 
 const DEFAULT_VERBS = `
@@ -272,6 +416,101 @@ anrufen=téléphoner à|1
 ähneln=ressembler à|1
 spielen mit=jouer avec|1
 brauchen=avoir besoin de|3|big4
+# Häufige Verben
+arbeiten=travailler|1
+spielen=jouer|1
+kochen=cuisiner|1
+erzählen=raconter|1
+lernen=apprendre|3
+studieren=étudier|1
+bleiben=rester|1
+helfen=aider|1
+glauben=croire|3
+reisen=voyager|1|spelling
+fahren=conduire|3
+schwimmen=nager|1
+tanzen=danser|1
+singen=chanter|1
+fotografieren=photographier|1
+feiern=fêter|1
+gewinnen=gagner|1
+verlieren=perdre|3
+erreichen=atteindre|3
+verstehen=comprendre|3
+erklären=expliquer|1
+weinen=pleurer|1
+lachen=rire|3
+lächeln=sourire|3
+kennen=connaître|3
+wissen=savoir|3|big4
+können=pouvoir|3|big4
+wollen=vouloir|3|big4
+müssen=devoir|3|big4
+öffnen=ouvrir|3
+schließen=fermer|1
+anfangen=commencer|1|spelling
+aufhören=arrêter|1
+bringen=apporter|1
+geben=donner|1
+schenken=offrir|3
+zeigen=montrer|1
+vergessen=oublier|1
+ausgeben=dépenser|1
+schlafen=dormir|3
+waschen=laver|1
+laufen=courir|3
+fliegen=voler|1
+werfen=lancer|1
+fangen=attraper|1
+schneiden=couper|1
+bestellen=commander|1
+zählen=compter|1
+messen=mesurer|1
+bauen=construire|3
+brechen=casser|1
+benutzen=utiliser|1
+ziehen=tirer|1
+schieben=pousser|1
+verlassen=quitter|1
+entdecken=découvrir|3
+bemerken=remarquer|1
+vorbereiten=préparer|1
+erhalten=recevoir|3
+treffen=rencontrer|1
+halten=tenir|3
+wiederholen=répéter|1
+beschreiben=décrire|3
+unterrichten=enseigner|1
+ankommen=arriver|1
+wünschen=souhaiter|1
+planen=projeter|1
+sammeln=collectionner|1
+aufräumen=ranger|1
+stellen=mettre|3
+legen=poser|1
+hängen=accrocher|1
+retten=sauver|1
+ändern=changer|1|spelling
+erfinden=inventer|1
+sagen=dire|3
+kosten=coûter|1
+sein=être|3|big4
+wachsen=grandir|2
+reagieren=réagir|2
+gründen=fonder|1
+besitzen=posséder|1
+vergleichen=comparer|1
+übersetzen=traduire|3
+riechen=sentir|3
+schmecken=goûter|1
+reden=parler|1
+rauchen=fumer|1
+husten=tousser|1
+atmen=respirer|1
+heilen=guérir|2
+organisieren=organiser|1
+reservieren=réserver|1
+zurückgeben=rendre|3
 `;
 
 const TYPES = ['subj', 'verb', 'obj'];
@@ -311,6 +550,24 @@ const IRREG = {
   'naître': ['nais', 'nais', 'naît', 'naissons', 'naissez', 'naissent'],
   'prédire': ['prédis', 'prédis', 'prédit', 'prédisons', 'prédisez', 'prédisent'],
   'mourir': ['meurs', 'meurs', 'meurt', 'mourons', 'mourez', 'meurent'],
+  'apprendre': ['apprends', 'apprends', 'apprend', 'apprenons', 'apprenez', 'apprennent'],
+  'comprendre': ['comprends', 'comprends', 'comprend', 'comprenons', 'comprenez', 'comprennent'],
+  'croire': ['crois', 'crois', 'croit', 'croyons', 'croyez', 'croient'],
+  'connaître': ['connais', 'connais', 'connaît', 'connaissons', 'connaissez', 'connaissent'],
+  'ouvrir': ['ouvre', 'ouvres', 'ouvre', 'ouvrons', 'ouvrez', 'ouvrent'],
+  'découvrir': ['découvre', 'découvres', 'découvre', 'découvrons', 'découvrez', 'découvrent'],
+  'offrir': ['offre', 'offres', 'offre', 'offrons', 'offrez', 'offrent'],
+  'rire': ['ris', 'ris', 'rit', 'rions', 'riez', 'rient'],
+  'sourire': ['souris', 'souris', 'sourit', 'sourions', 'souriez', 'sourient'],
+  'conduire': ['conduis', 'conduis', 'conduit', 'conduisons', 'conduisez', 'conduisent'],
+  'construire': ['construis', 'construis', 'construit', 'construisons', 'construisez', 'construisent'],
+  'traduire': ['traduis', 'traduis', 'traduit', 'traduisons', 'traduisez', 'traduisent'],
+  'recevoir': ['reçois', 'reçois', 'reçoit', 'recevons', 'recevez', 'reçoivent'],
+  'tenir': ['tiens', 'tiens', 'tient', 'tenons', 'tenez', 'tiennent'],
+  'courir': ['cours', 'cours', 'court', 'courons', 'courez', 'courent'],
+  'devoir': ['dois', 'dois', 'doit', 'devons', 'devez', 'doivent'],
+  'décrire': ['décris', 'décris', 'décrit', 'décrivons', 'décrivez', 'décrivent'],
+  'sentir': ['sens', 'sens', 'sent', 'sentons', 'sentez', 'sentent'],
 };
 const ELIDE = /^[aeiouyàâéèêëîïôœùûh]/i;
 const DEFAULT_SETTINGS = { n: 10, pronouns: true, labels: true, prepVerbs: false, gloss: 'tooltip', verbGloss: true, mixed: false, confirm: true };

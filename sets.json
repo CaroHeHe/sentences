@@ -11,6 +11,14 @@
     {
       "name": "Kapitel 3",
       "file": "nomen/kapitel_3.txt"
+    },
+    {
+      "name": "Lustig 1",
+      "file": "fun/nomen_1.txt"
+    },
+    {
+      "name": "Lustig 2",
+      "file": "fun/nomen_2.txt"
     }
   ],
   "verben": [
@@ -25,6 +33,14 @@
     {
       "name": "Kapitel 3",
       "file": "verben/kapitel_3.txt"
+    },
+    {
+      "name": "Lustig 1",
+      "file": "fun/verben_1.txt"
+    },
+    {
+      "name": "Lustig 2",
+      "file": "fun/verben_2.txt"
     }
   ]
 }

@@ -1,0 +1,18 @@
+# Lustig 1: Tiere, Essen, Fantasie
+tanzen=danser|1
+singen=chanter|1
+essen=manger|1|spelling
+fliegen=voler|1
+schwimmen=nager|1
+springen=sauter|1
+lachen=rire|3
+schlafen=dormir|3
+laufen=courir|3
+trinken=boire|3
+fahren=conduire|3
+spielen=jouer|1
+kochen=cuisiner|1
+schreien=crier|1
+schnarchen=ronfler|1
+malen=dessiner|1
+träumen=rêver|1
