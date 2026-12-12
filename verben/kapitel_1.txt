@@ -1,0 +1,43 @@
+# Kapitel 1 (1.1 - 1.3)
+# Verben: Deutsch=Französisch|Gruppe|Markierungen
+# Gruppe: 1 = -er, 2 = -ir mit -iss- (finir), 3 = unregelmäßig (-re, -oir, unregelm. -ir, aller)
+# Markierungen (kommagetrennt, optional): spelling = Rechtschreibanpassung (manger, acheter)
+#                                          big4 = Hilfs-/Modalverb mit eigenem Muster
+# Präposition kann in der Grundform folgen (parler avec). Reflexive Verben (se ...) noch nicht unterstützt.
+sein=être|3|big4
+wohnen in=habiter à|1
+vorhersagen=prédire|3
+denken an=penser à|1
+Glück haben=avoir de la chance|3|big4
+leben=vivre|3
+zusammenleben=vivre ensemble|3
+geboren werden=naître|3
+aufwachsen=grandir|2
+alt werden=vieillir|2
+sterben=mourir|3
+beerdigen=enterrer|1
+verbringen=passer|1
+umziehen=déménager|1|spelling
+studieren=faire des études|3|big4
+eine Lehre machen=faire un apprentissage|3|big4
+eine Ausbildung machen=faire une formation|3|big4
+eine Familie gründen=fonder une famille|1
+grossziehen=élever|1|spelling
+arbeiten als=travailler comme|1
+werden=devenir|3
+eine Karriere machen als=faire une carrière de|3|big4
+schaffen=réussir à|2
+Erfolg haben=avoir du succès|3|big4
+gewinnen=gagner|1
+erhalten=obtenir|3
+ändern=changer|1|spelling
+fallen=tomber|1
+verwirklichen=réaliser|1
+
+# Reflexive Verben aus Kapitel 1 (noch nicht unterstützt):
+# heissen=s'appeler
+# Selbstmord begehen=se suicider
+# sich niederlassen=s'installer
+# sich interessieren für=s'intéresser à
+# heiraten=se marier avec
+# sich trennen von=se séparer de

@@ -1,0 +1,8 @@
+{
+  "nomen": [],
+  "verben": [
+    { "name": "Kapitel 1", "file": "verben/kapitel_1.txt" },
+    { "name": "Kapitel 2", "file": "verben/kapitel_2.txt" },
+    { "name": "Kapitel 3", "file": "verben/kapitel_3.txt" }
+  ]
+}

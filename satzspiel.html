@@ -148,8 +148,10 @@ button.primary{background:var(--subj);color:#fff;border-color:var(--subj)}
     <label class="check"><input type="checkbox" id="labels"> Feldbezeichnungen anzeigen</label>
   </div>
   <div class="settings-grid">
-    <label>Nomen-Liste laden<input type="file" id="fileNouns" accept=".txt,text/plain"></label>
-    <label>Verb-Liste laden<input type="file" id="fileVerbs" accept=".txt,text/plain"></label>
+    <label>Nomen-Liste<select id="selNouns"></select></label>
+      <input type="file" id="fileNouns" accept=".txt,text/plain" style="display:none">
+    <label>Verb-Liste<select id="selVerbs"></select></label>
+      <input type="file" id="fileVerbs" accept=".txt,text/plain" style="display:none">
   </div>
   <p class="hint" id="listStatus"></p>
   <p class="hint">Format pro Zeile: <code>Deutsch=Französisch</code>. Zeilen mit <code>#</code> sind Kommentare.
@@ -305,6 +307,10 @@ const IRREG = {
   'partir': ['pars', 'pars', 'part', 'partons', 'partez', 'partent'],
   'sortir': ['sors', 'sors', 'sort', 'sortons', 'sortez', 'sortent'],
   'dormir': ['dors', 'dors', 'dort', 'dormons', 'dormez', 'dorment'],
+  'vivre': ['vis', 'vis', 'vit', 'vivons', 'vivez', 'vivent'],
+  'naître': ['nais', 'nais', 'naît', 'naissons', 'naissez', 'naissent'],
+  'prédire': ['prédis', 'prédis', 'prédit', 'prédisons', 'prédisez', 'prédisent'],
+  'mourir': ['meurs', 'meurs', 'meurt', 'mourons', 'mourez', 'meurent'],
 };
 const ELIDE = /^[aeiouyàâéèêëîïôœùûh]/i;
 const DEFAULT_SETTINGS = { n: 10, pronouns: true, labels: true, prepVerbs: false, gloss: 'tooltip', verbGloss: true, mixed: false, confirm: true };
@@ -762,17 +768,101 @@ async function loadDefaultLists() {
   updateListStatus(src);
   resetBoard();
 }
+// Auswahl: Standard, Sets aus sets.json, Datei hochladen
+const currentSel = { nouns: 'default', verbs: 'default' };
+let listSets = { nouns: [], verbs: [] };
+const selId = kind => (kind === 'nouns' ? 'selNouns' : 'selVerbs');
+function addOpt(sel, value, label) {
+  const o = document.createElement('option');
+  o.value = value;
+  o.textContent = label;
+  sel.appendChild(o);
+}
+function fillSelect(kind) {
+  const sel = $(selId(kind));
+  sel.innerHTML = '';
+  addOpt(sel, 'default', 'Standard');
+  for (const s of listSets[kind]) addOpt(sel, 'file:' + s.file, s.name);
+  addOpt(sel, 'upload', 'Datei hochladen…');
+  sel.value = 'default';
+  currentSel[kind] = 'default';
+}
+async function loadSetIndex() {
+  try {
+    const r = await fetch('sets.json', { cache: 'no-store' });
+    if (r.ok) {
+      const j = await r.json();
+      listSets.nouns = j.nomen || [];
+      listSets.verbs = j.verben || [];
+    }
+  } catch (e) { /* ohne Server keine Sets, nur Standard */ }
+  fillSelect('nouns');
+  fillSelect('verbs');
+}
+async function fetchText(path) {
+  const r = await fetch(path, { cache: 'no-store' });
+  if (!r.ok) throw new Error(path);
+  return r.text();
+}
+// Liste übernehmen; bei ungültigem Inhalt bleibt die alte Liste
+function applyList(kind, text, label) {
+  const ok = kind === 'nouns' ? setNouns(text) : setVerbs(text);
+  if (!ok) {
+    $('listStatus').textContent = `„${label}“ enthält keine gültigen Einträge (Format Deutsch=Französisch).`;
+    return false;
+  }
+  updateListStatus(label);
+  resetBoard();
+  return true;
+}
+async function chooseList(kind, value) {
+  const sel = $(selId(kind));
+  if (value === 'upload') {
+    $(kind === 'nouns' ? 'fileNouns' : 'fileVerbs').click();
+    sel.value = currentSel[kind];
+    return;
+  }
+  if (value === 'uploaded') return;
+  let text = null, label = '';
+  if (value === 'default') {
+    try { text = await fetchText(kind === 'nouns' ? 'nomen.txt' : 'verben.txt'); label = 'Standard'; }
+    catch (e) {
+      text = kind === 'nouns' ? DEFAULT_NOUNS : DEFAULT_VERBS;
+      label = 'eingebaute Standardliste';
+    }
+  } else {
+    const path = value.slice(5);
+    try { text = await fetchText(path); label = path; }
+    catch (e) {
+      $('listStatus').textContent = 'Datei konnte nicht geladen werden. Die Seite muss über einen Webserver geöffnet sein.';
+      sel.value = currentSel[kind];
+      return;
+    }
+  }
+  if (applyList(kind, text, label)) currentSel[kind] = value;
+  else sel.value = currentSel[kind];
+}
+function resetSelects() {
+  fillSelect('nouns');
+  fillSelect('verbs');
+}
 async function loadFile(input, kind) {
   const file = input.files[0];
   if (!file) return;
   const text = await file.text();
-  const ok = kind === 'nouns' ? setNouns(text) : setVerbs(text);
-  if (!ok) {
-    $('listStatus').textContent = `Datei „${file.name}“ enthält keine gültigen Einträge (Format Deutsch=Französisch).`;
-    return;
+  if (applyList(kind, text, file.name)) {
+    const sel = $(selId(kind));
+    let opt = [...sel.options].find(o => o.value === 'uploaded');
+    if (!opt) {
+      opt = document.createElement('option');
+      opt.value = 'uploaded';
+      sel.insertBefore(opt, sel.options[sel.options.length - 1]);
+    }
+    opt.textContent = 'Datei: ' + file.name;
+    sel.value = 'uploaded';
+    currentSel[kind] = 'uploaded';
   }
-  updateListStatus(file.name);
-  resetBoard();
+  input.value = '';
 }
 
 /* ---------- Oberfläche ---------- */
@@ -794,9 +884,12 @@ function bindUI() {
   $('btnDefaults').addEventListener('click', () => {
     setNouns(DEFAULT_NOUNS); setVerbs(DEFAULT_VERBS);
     updateListStatus('eingebaute Standardliste');
+    resetSelects();
     resetBoard();
   });
   $('fileNouns').addEventListener('change', e => loadFile(e.target, 'nouns'));
+  $('selNouns').addEventListener('change', e => chooseList('nouns', e.target.value));
+  $('selVerbs').addEventListener('change', e => chooseList('verbs', e.target.value));
   $('fileVerbs').addEventListener('change', e => loadFile(e.target, 'verbs'));
 
   $('cntN').addEventListener('change', e => {
@@ -840,6 +933,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 }
 applySettingsToUI();
 bindUI();
+loadSetIndex();
 loadDefaultLists();
 </script>
 </body>
