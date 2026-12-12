@@ -710,9 +710,11 @@ function checkSentence() {
 }
 // Der Satz wird kurz angezeigt und nach 3 Sekunden oder per Klick eingetragen
 let confirmTimer = null;
+let confirmOpenedAt = 0;
 function askConfirm(sentence) {
   pendingSentence = sentence;
   $('confirmText').textContent = sentence;
+  confirmOpenedAt = Date.now();
   $('confirmDlg').showModal();
   clearTimeout(confirmTimer);
   confirmTimer = setTimeout(closeConfirm, 3000);
@@ -807,7 +809,8 @@ function bindUI() {
   $('verbGloss').addEventListener('change', e => { settings.verbGloss = e.target.checked; saveSettings(); render(); });
   $('mixed').addEventListener('change', e => { settings.mixed = e.target.checked; saveSettings(); render(); });
   $('confirm').addEventListener('change', e => { settings.confirm = e.target.checked; saveSettings(); });
-  $('confirmDlg').addEventListener('click', closeConfirm);
+  // Ein Klick direkt nach dem Loslassen (Touch) darf den Dialog nicht sofort schließen
+  $('confirmDlg').addEventListener('click', () => { if (Date.now() - confirmOpenedAt > 600) closeConfirm(); });
   $('confirmDlg').addEventListener('close', closeConfirm);
 
   // Hilfsknöpfe für Endungen: Tooltip per Klick (Touch) oder Hover (Maus)
