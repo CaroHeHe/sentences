@@ -1,0 +1,13 @@
+# Betriebssystem und Editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Abhängigkeiten und Logs
+node_modules/
+*.log
+
+# Lokale Claude-Einstellungen
+.claude/settings.local.json

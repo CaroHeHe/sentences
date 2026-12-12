@@ -1,0 +1,15 @@
+{
+  "name": "Satz-Baukasten Französisch",
+  "short_name": "Satz-Baukasten",
+  "description": "Französische Aussagesätze mit Subjekt, Verb und Objekt bauen.",
+  "lang": "de",
+  "start_url": "./satzspiel.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f4ef",
+  "theme_color": "#3b7de0",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

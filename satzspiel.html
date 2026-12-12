@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satz-Baukasten Französisch</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#3b7de0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Satz-Baukasten">
+<style>
+:root{--bg:#f6f4ef;--card:#ffffff;--text:#1d1d1f;--muted:#6b6b70;--border:#cfcabe;--subj:#3b7de0;--verb:#2f9e6a;--obj:#e8892b;--bad:#d9423a;--g1:#2f9e6a;--g2:#3b7de0;--g3:#d9423a;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1c20;--card:#26272d;--text:#f0f0f2;--muted:#9a9aa3;--border:#4a4b54;}}
+:root[data-theme="dark"]{--bg:#1b1c20;--card:#26272d;--text:#f0f0f2;--muted:#9a9aa3;--border:#4a4b54;}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:16px}
+.layout{display:flex;gap:16px;align-items:flex-start}
+.main-col{flex:1;min-width:0;max-width:920px}
+.side{position:sticky;top:16px;flex:0 0 auto;padding-top:8px}
+@media (max-width:700px){
+  .layout{flex-direction:column}
+  .side{position:static;align-self:flex-start}
+}
+h1{font-size:1.4rem;margin:4px 0 12px}
+h2{font-size:1rem;margin:0 0 8px;color:var(--muted);font-weight:600}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;align-items:center;min-height:58px;padding:4px 0}
+.row-label{width:90px;font-weight:600;color:var(--muted);font-size:.9rem}
+.row-items{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.bubble{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 14px;border-radius:999px;color:#fff;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 2px 4px rgba(0,0,0,.2);font-size:1.05rem;line-height:1.2;min-width:90px;text-align:center}
+.bubble small{font-size:.72rem;opacity:.85;font-weight:400}
+.bubble.subj{background:var(--card);color:var(--text);border:1px solid #8a8a90;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+/* Verben: nur farbiger Rand nach Gruppe, Markierungen als Zusatz */
+.bubble.verb{background:var(--card);color:var(--text);border:1px solid var(--verb);box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.bubble.verb.g1{border-color:var(--g1)}
+.bubble.verb.g2{border-color:var(--g2)}
+.bubble.verb.g3{border-color:var(--g3)}
+.bubble.verb.m-big4{box-shadow:0 0 0 1px #111,0 2px 4px rgba(0,0,0,.15)}
+.bubble.verb.m-spelling{text-decoration:underline;text-decoration-color:#f5c400;text-decoration-thickness:1px;text-underline-offset:4px}
+.bubble.obj{background:var(--card);color:var(--text);border:1px solid #8a8a90;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.bubble.dragging{opacity:.35}
+.ghost{position:fixed;left:0;top:0;pointer-events:none;z-index:1000;opacity:.95;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.slot-empty{min-width:90px;height:46px;border:2px dashed var(--border);border-radius:999px;opacity:.6}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:6px}
+button{font:inherit;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
+.fieldrow{display:flex;gap:10px;align-items:stretch}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1}
+.field{border:2px dashed var(--border);border-radius:14px;min-height:84px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:border-color .15s}
+.field.over{border-color:var(--text);border-style:solid}
+.field-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.no-labels .field-label{display:none}
+.field .empty{color:var(--muted);font-size:.9rem}
+.x{align-self:center;color:var(--bad);font-size:2rem;font-weight:800;min-width:1.2em;text-align:center}
+.x.hide{visibility:hidden}
+ol.sentences{margin:0;padding-left:1.6em;line-height:1.7}
+.hint{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+details summary{cursor:pointer;font-weight:600}
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.settings-grid label{display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.settings-grid label.check{flex-direction:row;align-items:center;gap:8px}
+input[type=number],select{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+code{background:var(--bg);padding:1px 4px;border-radius:4px}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:20px;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.helpers{display:flex;flex-direction:column;gap:6px;justify-content:center;align-self:center}
+.helper{position:relative}
+.helper button{font:inherit;font-size:.85rem;padding:6px 10px;white-space:nowrap}
+.helper button.g1{border:2px solid var(--g1)}
+.helper button.g2{border:2px solid var(--g2)}
+.helper button.g3{border:2px solid var(--g3)}
+.helper-tip{display:none;position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);width:250px;max-width:70vw;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px 12px;box-shadow:0 8px 20px rgba(0,0,0,.25);font-size:.85rem;font-weight:400;z-index:20;text-align:left}
+.helper:hover .helper-tip,.helper.open .helper-tip{display:block}
+.helper-tip table{width:100%;border-collapse:collapse;margin-top:6px}
+.helper-tip td{padding:2px 4px}
+.helper-tip td:nth-child(2){font-weight:700}
+.confirm-text{font-size:1.5rem;font-weight:600;margin:6px 0 16px}
+.dlg-buttons{display:flex;gap:8px;margin:0}
+button.primary{background:var(--subj);color:#fff;border-color:var(--subj)}
+@media (max-width:600px){
+  .row{flex-direction:column;align-items:stretch}
+  .row-label{width:auto;margin-bottom:4px}
+  .field{min-height:70px}
+  .bubble{min-width:0;padding:6px 10px;font-size:.95rem}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Satz-Baukasten Französisch</h1>
+<div class="layout">
+<div class="main-col">
+
+<section class="card">
+  <div class="toolbar">
+    <h2>Wörter (ziehen oder antippen)</h2>
+    <button id="btnShuffle">Unbenutzte austauschen</button>
+  </div>
+  <div id="pool" data-drop="pool">
+    <div id="rows-split">
+      <div class="row"><div class="row-label">Subjekt</div><div class="row-items" id="row-subj"></div></div>
+      <div class="row"><div class="row-label">Verb</div><div class="row-items" id="row-verb"></div></div>
+      <div class="row"><div class="row-label">Objekt</div><div class="row-items" id="row-obj"></div></div>
+    </div>
+    <div class="row" id="rows-mixed" hidden><div class="row-items" id="row-all"></div></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="fieldrow">
+    <div class="fields">
+      <div class="field" data-drop="field" data-type="subj"><span class="field-label">Subjekt</span><div class="slot"></div></div>
+      <div class="field" data-drop="field" data-type="verb"><span class="field-label">Verb</span><div class="slot"></div>
+    </div>
+      <div class="field" data-drop="field" data-type="obj"><span class="field-label">Objekt</span><div class="slot"></div></div>
+    </div>
+    <span class="x hide" id="x" title="Satz stimmt nicht">✕</span>
+  </div>
+  <p class="hint">Sobald alle drei Felder gefüllt sind, wird der Satz geprüft. Wörter lassen sich aus den Feldern zurückziehen.</p>
+</section>
+
+<section class="card">
+  <h2>Richtige Sätze (<span id="count">0</span>)</h2>
+  <ol class="sentences" id="sentences"></ol>
+  <p><button id="btnClear">Liste leeren</button></p>
+</section>
+
+<details class="card" id="settings">
+  <summary>Einstellungen</summary>
+  <div class="settings-grid">
+    <label>Anzahl Subjekte und Objekte (Verben: doppelt so viele)<input type="number" id="cntN" min="1" max="30"></label>
+    <label class="check"><input type="checkbox" id="pronouns"> Pronomen als Subjekt</label>
+    <label class="check"><input type="checkbox" id="prepVerbs"> Verben mit Präposition (z. B. parler avec)</label>
+    <label>Deutsche Übersetzung
+      <select id="gloss">
+        <option value="bubble">in der Bubble</option>
+        <option value="tooltip">als Tooltip (beim Hover)</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="verbGloss"> Im Tooltip bei Verben auch die Übersetzung des Infinitivs</label>
+    <label class="check"><input type="checkbox" id="mixed"> Subjekt, Verb und Objekt gemischt anzeigen</label>
+    <label class="check"><input type="checkbox" id="confirm"> Richtigen Satz vor dem Eintragen im Dialog anzeigen</label>
+    <label class="check"><input type="checkbox" id="labels"> Feldbezeichnungen anzeigen</label>
+  </div>
+  <div class="settings-grid">
+    <label>Nomen-Liste laden<input type="file" id="fileNouns" accept=".txt,text/plain"></label>
+    <label>Verb-Liste laden<input type="file" id="fileVerbs" accept=".txt,text/plain"></label>
+  </div>
+  <p class="hint" id="listStatus"></p>
+  <p class="hint">Format pro Zeile: <code>Deutsch=Französisch</code>. Zeilen mit <code>#</code> sind Kommentare.
+    Nomen mit Artikel (<code>Frau=la femme</code>); Mehrzahl wird automatisch gebildet, sonst explizit mit <code>|</code> (<code>Auge=l'œil|les yeux</code>).
+    Verben in der Grundform (<code>essen=manger</code>); Präposition dahinter (<code>sprechen mit=parler avec</code>).
+    Die Dateien <code>nomen.txt</code> und <code>verben.txt</code> im selben Ordner werden beim Start geladen, wenn die Seite über einen Webserver läuft.</p>
+  <p class="hint"><button id="btnDefaults">Standardlisten verwenden</button> <button id="btnNew">Neues Spiel</button></p>
+</details>
+</div>
+<aside class="side">
+  <div class="helpers">
+    <div class="helper">
+      <button type="button" class="g1">-er</button>
+      <div class="helper-tip"><b>Verben auf -er</b> (Stamm + Endung, z. B. parler)
+        <table>
+          <tr><td>je</td><td>-e</td><td>parle</td></tr>
+          <tr><td>tu</td><td>-es</td><td>parles</td></tr>
+          <tr><td>il/elle/on</td><td>-e</td><td>parle</td></tr>
+          <tr><td>nous</td><td>-ons</td><td>parlons</td></tr>
+          <tr><td>vous</td><td>-ez</td><td>parlez</td></tr>
+          <tr><td>ils/elles</td><td>-ent</td><td>parlent</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="helper">
+      <button type="button" class="g2">-iss-ir</button>
+      <div class="helper-tip"><b>Verben auf -ir mit -iss-</b> (z. B. finir)
+        <table>
+          <tr><td>je</td><td>-is</td><td>finis</td></tr>
+          <tr><td>tu</td><td>-is</td><td>finis</td></tr>
+          <tr><td>il/elle/on</td><td>-it</td><td>finit</td></tr>
+          <tr><td>nous</td><td>-issons</td><td>finissons</td></tr>
+          <tr><td>vous</td><td>-issez</td><td>finissez</td></tr>
+          <tr><td>ils/elles</td><td>-issent</td><td>finissent</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="helper">
+      <button type="button" class="g3">-re</button>
+      <div class="helper-tip"><b>Verben auf -re</b> (z. B. attendre, Stamm attend-)
+        <table>
+          <tr><td>je</td><td>-s</td><td>attends</td></tr>
+          <tr><td>tu</td><td>-s</td><td>attends</td></tr>
+          <tr><td>il/elle/on</td><td>–</td><td>attend</td></tr>
+          <tr><td>nous</td><td>-ons</td><td>attendons</td></tr>
+          <tr><td>vous</td><td>-ez</td><td>attendez</td></tr>
+          <tr><td>ils/elles</td><td>-ent</td><td>attendent</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</aside>
+</div>
+</main>
+
+<dialog id="confirmDlg" title="Klicken zum Schließen">
+  <p class="hint">Richtig!</p>
+  <p id="confirmText" class="confirm-text"></p>
+</dialog>
+
+<script>
+const DEFAULT_NOUNS = `# Nomen: Deutsch=Französisch (mit Artikel). Plural automatisch oder explizit mit |
+Frau=la femme
+Mann=l'homme
+Mädchen=la fille
+Junge=le garçon
+Kind=l'enfant
+Katze=le chat
+Hund=le chien
+Apfel=la pomme
+Brot=le pain
+Buch=le livre
+Auto=la voiture
+Haus=la maison
+Brief=la lettre
+Wasser=l'eau|les eaux
+Blume=la fleur
+Auge=l'œil|les yeux
+Lehrer=le professeur
+Lehrerin=la professeure
+Freund=l'ami
+Schwester=la sœur
+Bruder=le frère
+Stuhl=la chaise
+`;
+
+const DEFAULT_VERBS = `
+# Verben: Deutsch=Französisch|Gruppe|Markierungen
+# Gruppe: 1 = -er, 2 = -ir mit -iss- (finir), 3 = unregelmäßig (-re, -oir, unregelm. -ir, aller)
+# Markierungen (kommagetrennt, optional): spelling = Rechtschreibanpassung (manger, acheter)
+#                                          big4 = Hilfs-/Modalverb mit eigenem Muster
+# Präposition kann in der Grundform folgen (parler avec). Reflexive Verben (se ...) noch nicht unterstützt.
+essen=manger|1|spelling
+trinken=boire|3
+lesen=lire|3
+sehen=voir|3
+nehmen=prendre|3
+machen=faire|3|big4
+haben=avoir|3|big4
+suchen=chercher|1
+lieben=aimer|1
+hören=écouter|1
+finden=trouver|1
+besuchen=visiter|1
+schreiben=écrire|3
+verkaufen=vendre|3
+wählen=choisir|2
+tragen=porter|1
+zeichnen=dessiner|1
+reparieren=réparer|1
+warten auf=attendre|3
+sprechen mit=parler avec|1
+denken an=penser à|1
+sprechen über=parler de|1
+träumen von=rêver de|1
+antworten auf=répondre à|3
+anrufen=téléphoner à|1
+ähneln=ressembler à|1
+spielen mit=jouer avec|1
+brauchen=avoir besoin de|3|big4
+`;
+
+const TYPES = ['subj', 'verb', 'obj'];
+const PRONOUNS = [
+  { fr: 'je', de: 'ich', p: 0 },
+  { fr: "j'", de: 'ich', p: 0 },
+  { fr: 'tu', de: 'du', p: 1 },
+  { fr: 'il', de: 'er', p: 2 },
+  { fr: 'elle', de: 'sie', p: 2 },
+  { fr: 'on', de: 'man', p: 2 },
+  { fr: 'nous', de: 'wir', p: 3 },
+  { fr: 'vous', de: 'ihr/Sie', p: 4 },
+  { fr: 'ils', de: 'sie (Mz.)', p: 5 },
+  { fr: 'elles', de: 'sie (Mz.)', p: 5 },
+];
+// Unregelmäßige Verben, Formen für je, tu, il, nous, vous, ils
+const IRREG = {
+  'être': ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'],
+  'avoir': ['ai', 'as', 'a', 'avons', 'avez', 'ont'],
+  'aller': ['vais', 'vas', 'va', 'allons', 'allez', 'vont'],
+  'faire': ['fais', 'fais', 'fait', 'faisons', 'faites', 'font'],
+  'prendre': ['prends', 'prends', 'prend', 'prenons', 'prenez', 'prennent'],
+  'voir': ['vois', 'vois', 'voit', 'voyons', 'voyez', 'voient'],
+  'venir': ['viens', 'viens', 'vient', 'venons', 'venez', 'viennent'],
+  'vouloir': ['veux', 'veux', 'veut', 'voulons', 'voulez', 'veulent'],
+  'pouvoir': ['peux', 'peux', 'peut', 'pouvons', 'pouvez', 'peuvent'],
+  'savoir': ['sais', 'sais', 'sait', 'savons', 'savez', 'savent'],
+  'dire': ['dis', 'dis', 'dit', 'disons', 'dites', 'disent'],
+  'lire': ['lis', 'lis', 'lit', 'lisons', 'lisez', 'lisent'],
+  'écrire': ['écris', 'écris', 'écrit', 'écrivons', 'écrivez', 'écrivent'],
+  'mettre': ['mets', 'mets', 'met', 'mettons', 'mettez', 'mettent'],
+  'boire': ['bois', 'bois', 'boit', 'buvons', 'buvez', 'boivent'],
+  'partir': ['pars', 'pars', 'part', 'partons', 'partez', 'partent'],
+  'sortir': ['sors', 'sors', 'sort', 'sortons', 'sortez', 'sortent'],
+  'dormir': ['dors', 'dors', 'dort', 'dormons', 'dormez', 'dorment'],
+};
+const ELIDE = /^[aeiouyàâéèêëîïôœùûh]/i;
+const DEFAULT_SETTINGS = { n: 10, pronouns: true, labels: true, prepVerbs: true, gloss: 'bubble', verbGloss: true, mixed: false, confirm: false };
+let pendingSentence = null;
+
+let settings = loadSettings();
+let nouns = [];
+let verbs = [];
+const state = { pool: { subj: [], verb: [], obj: [] }, field: { subj: null, verb: null, obj: null } };
+let drag = null;
+
+const $ = id => document.getElementById(id);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const clampN = v => Math.min(30, Math.max(1, parseInt(v, 10) || 10));
+
+/* ---------- Einstellungen ---------- */
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem('satzspiel.settings');
+    if (raw) {
+      const s = JSON.parse(raw);
+      return { ...DEFAULT_SETTINGS, ...s, count: { ...DEFAULT_SETTINGS.count, ...(s.count || {}) } };
+    }
+  } catch (e) { /* ignorieren */ }
+  return JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+}
+function saveSettings() {
+  try { localStorage.setItem('satzspiel.settings', JSON.stringify(settings)); } catch (e) { /* ignorieren */ }
+}
+
+/* ---------- Listen einlesen ---------- */
+function parseList(text) {
+  const out = [];
+  for (let line of text.split(/\r?\n/)) {
+    line = line.trim();
+    if (!line || line.startsWith('#')) continue;
+    const i = line.indexOf('=');
+    if (i < 1) continue;
+    const de = line.slice(0, i).trim();
+    const fr = line.slice(i + 1).trim();
+    if (de && fr) out.push({ de, fr });
+  }
+  return out;
+}
+function pluralizeWord(w) { return /[sxz]$/i.test(w) ? w : w + 's'; }
+function autoPlural(p) {
+  let m = p.match(/^(?:le|la|les)\s+(.+)$/i);
+  if (m) return 'les ' + pluralizeWord(m[1]);
+  m = p.match(/^l['’](.+)$/i);
+  if (m) return 'les ' + pluralizeWord(m[1]);
+  m = p.match(/^(?:un|une)\s+(.+)$/i);
+  if (m) return 'des ' + pluralizeWord(m[1]);
+  return p;
+}
+function buildNoun(e) {
+  const [sg, pl] = e.fr.split('|').map(s => s.trim());
+  return { de: e.de, sg, pl: pl || autoPlural(sg) };
+}
+function buildVerb(e) {
+  // Format: Deutsch=Französisch|Gruppe|Markierungen  (Gruppe und Markierungen optional)
+  const [fr, group, marks] = e.fr.split('|').map(s => (s || '').trim());
+  const parts = fr.split(/\s+/);
+  return {
+    de: e.de,
+    inf: parts[0],
+    suffix: parts.slice(1).join(' '),
+    group: group ? parseInt(group, 10) : null,
+    marks: marks ? marks.split(',').map(s => s.trim()).filter(Boolean) : []
+  };
+}
+function setNouns(text) {
+  const list = parseList(text).map(buildNoun).filter(n => n.sg);
+  if (!list.length) return false;
+  nouns = list; return true;
+}
+function setVerbs(text) {
+  const list = parseList(text).map(buildVerb).filter(v => v.inf);
+  if (!list.length) return false;
+  verbs = list; return true;
+}
+
+/* ---------- Konjugation ---------- */
+function conjugate(inf, p) {
+  if (IRREG[inf]) return IRREG[inf][p];
+  const stem = inf.slice(0, -2);
+  const end = inf.slice(-2);
+  if (end === 'er') {
+    const nousStem = stem.endsWith('g') ? stem + 'e' : stem.endsWith('c') ? stem.slice(0, -1) + 'ç' : stem;
+    return [stem + 'e', stem + 'es', stem + 'e', nousStem + 'ons', stem + 'ez', stem + 'ent'][p];
+  }
+  if (end === 'ir') return [stem + 'is', stem + 'is', stem + 'it', stem + 'issons', stem + 'issez', stem + 'issent'][p];
+  if (end === 're') return [stem + 's', stem + 's', stem, stem + 'ons', stem + 'ez', stem + 'ent'][p];
+  return inf;
+}
+function verbText(inf, suffix, p) {
+  return conjugate(inf, p) + (suffix ? ' ' + suffix : '');
+}
+
+/* ---------- Zufallswörter ---------- */
+function makeSubject() {
+  const usePron = !nouns.length || (settings.pronouns && Math.random() < 0.4);
+  if (usePron) {
+    const pr = pick(PRONOUNS);
+    return { type: 'subj', text: pr.fr, gloss: pr.de, person: pr.p, fills: ['subj'] };
+  }
+  const n = pick(nouns);
+  const plural = isPlural();
+  // Nomen können ins Subjekt- oder ins Objektfeld
+  return { type: 'subj', text: plural ? n.pl : n.sg, gloss: n.de, person: plural ? 5 : 2, fills: ['subj', 'obj'] };
+}
+function makeObject() {
+  const n = pick(nouns);
+  const plural = isPlural();
+  // person gilt für das Wort selbst, unabhängig davon, in welcher Reihe es liegt
+  return { type: 'obj', text: plural ? n.pl : n.sg, gloss: n.de, person: plural ? 5 : 2, fills: ['obj', 'subj'] };
+}
+function availableVerbs() {
+  const list = settings.prepVerbs ? verbs : verbs.filter(v => !v.suffix);
+  return list.length ? list : verbs;
+}
+function makeVerb(p = Math.floor(Math.random() * 6)) {
+  const v = pick(availableVerbs());
+  return { type: 'verb', text: verbText(v.inf, v.suffix, p), gloss: v.de, inf: v.inf, suffix: v.suffix, group: v.group, marks: v.marks, fills: ['verb'] };
+}
+// Nomen sind immer gemischt: Einzahl oder Mehrzahl zufällig
+function isPlural() {
+  return Math.random() < 0.5;
+}
+function makeWord(type) {
+  if (type === 'subj') return makeSubject();
+  if (type === 'obj') return makeObject();
+  return makeVerb();
+}
+function newWord(type) {
+  const used = new Set();
+  for (const t of TYPES) {
+    state.pool[t].forEach(w => { if (w) used.add(t + '|' + w.text); });
+    if (state.field[t]) used.add(t + '|' + state.field[t].text);
+  }
+  let w = makeWord(type);
+  for (let k = 0; k < 60 && used.has(type + '|' + w.text); k++) w = makeWord(type);
+  w.k = Math.random(); // Zufallsschlüssel für die gemischte Anzeige
+  return w;
+}
+
+/* ---------- Spielfeld ---------- */
+// Verben: doppelt so viele wie Subjekte. Zu jedem Subjekt im Pool gibt es mindestens ein passendes Verb.
+function isMatch(s, v) {
+  const elides = ELIDE.test(v.text);
+  const elisionOk = s.text === 'je' ? !elides : s.text === "j'" ? elides : true;
+  return elisionOk && v.text === verbText(v.inf, v.suffix, s.person);
+}
+function matchingVerb(s) {
+  for (let k = 0; k < 300; k++) {
+    const v = makeVerb(s.person);
+    if (isMatch(s, v)) return v;
+  }
+  return null;
+}
+function ensureMatches() {
+  const subjects = state.pool.subj.filter(Boolean);
+  if (state.field.subj) subjects.push(state.field.subj);
+  const onBoard = () => [...state.pool.verb.filter(Boolean), ...(state.field.verb ? [state.field.verb] : [])];
+  for (const s of subjects) {
+    if (onBoard().some(v => isMatch(s, v))) continue;
+    const nv = matchingVerb(s);
+    if (!nv) continue;
+    let idx = state.pool.verb.indexOf(null);
+    if (idx < 0) {
+      // kein freier Platz: das Verb ersetzen, das die wenigsten Subjekte bedient
+      let bestCover = Infinity;
+      state.pool.verb.forEach((v, i) => {
+        if (!v) return;
+        const c = subjects.filter(x => isMatch(x, v)).length;
+        if (c < bestCover) { bestCover = c; idx = i; }
+      });
+      if (idx < 0) { state.pool.verb.push(nv); continue; }
+    }
+    state.pool.verb[idx] = nv;
+  }
+  for (let i = 0; i < state.pool.verb.length; i++) {
+    if (!state.pool.verb[i]) state.pool.verb[i] = newWord('verb');
+  }
+}
+function resetBoard() {
+  const n = clampN(settings.n);
+  for (const t of TYPES) { state.field[t] = null; state.pool[t] = []; }
+  for (let i = 0; i < n; i++) {
+    state.pool.subj.push(newWord('subj'));
+    state.pool.obj.push(newWord('obj'));
+  }
+  state.pool.verb = [];
+  for (const s of state.pool.subj) {
+    const v = matchingVerb(s);
+    if (v) state.pool.verb.push(v);
+  }
+  while (state.pool.verb.length < 2 * n) state.pool.verb.push(newWord('verb'));
+  showX(false);
+  render();
+}
+function shuffleUnused() {
+  for (const t of TYPES) {
+    state.pool[t].forEach((w, i) => {
+      if (w) { state.pool[t][i] = null; state.pool[t][i] = newWord(t); }
+    });
+  }
+  ensureMatches();
+  render();
+}
+function returnToPool(word) {
+  const slots = state.pool[word.type];
+  const idx = slots.indexOf(null);
+  if (idx < 0) slots.push(word); else slots[idx] = word;
+}
+function showX(on) { $('x').classList.toggle('hide', !on); }
+
+function renderPool() {
+  const split = !settings.mixed;
+  $('rows-split').hidden = !split;
+  $('rows-mixed').hidden = split;
+  if (split) {
+    for (const t of TYPES) {
+      const row = $('row-' + t);
+      row.innerHTML = '';
+      state.pool[t].forEach((w, i) => {
+        if (w) row.appendChild(bubble(w, { from: 'pool', type: t, i }));
+        else {
+          const d = document.createElement('div');
+          d.className = 'slot-empty';
+          row.appendChild(d);
+        }
+      });
+    }
+  } else {
+    // Gemischt: alle Bubbles in einer Reihe, Reihenfolge über den Zufallsschlüssel w.k
+    const row = $('row-all');
+    row.innerHTML = '';
+    const all = [];
+    for (const t of TYPES) state.pool[t].forEach((w, i) => { if (w) all.push({ w, t, i }); });
+    all.sort((a, b) => a.w.k - b.w.k);
+    all.forEach(({ w, t, i }) => row.appendChild(bubble(w, { from: 'pool', type: t, i })));
+  }
+}
+function render() {
+  renderPool();
+  for (const t of TYPES) {
+    const slot = document.querySelector(`.field[data-type="${t}"] .slot`);
+    slot.innerHTML = '';
+    const w = state.field[t];
+    if (w) slot.appendChild(bubble(w, { from: 'field', type: t }));
+    else {
+      const e = document.createElement('span');
+      e.className = 'empty';
+      e.textContent = '…';
+      slot.appendChild(e);
+    }
+  }
+}
+function bubble(word, origin) {
+  const el = document.createElement('div');
+  el.className = 'bubble ' + word.type;
+  if (word.type === 'verb') {
+    if (word.group) el.classList.add('g' + word.group);
+    (word.marks || []).forEach(m => el.classList.add('m-' + m));
+  }
+  el.appendChild(document.createTextNode(word.text));
+  if (word.type === 'verb') {
+    // Verben: der französische Infinitiv steht immer im Tooltip.
+    // Im Tooltip-Modus kommt optional die deutsche Übersetzung dazu.
+    const inf = word.inf + (word.suffix ? ' ' + word.suffix : '');
+    el.title = settings.gloss === 'tooltip' && settings.verbGloss ? `${inf} = ${word.gloss}` : inf;
+  }
+  if (word.gloss) {
+    if (settings.gloss === 'tooltip') {
+      if (word.type !== 'verb') el.title = word.gloss;
+    } else {
+      const s = document.createElement('small');
+      s.textContent = word.gloss;
+      el.appendChild(s);
+    }
+  }
+  el.addEventListener('pointerdown', ev => startDrag(ev, word, origin, el));
+  return el;
+}
+
+/* ---------- Drag & Drop (Maus, Touch, Stift) ---------- */
+function startDrag(ev, word, origin, el) {
+  if (ev.button !== undefined && ev.button !== 0) return;
+  ev.preventDefault();
+  const r = el.getBoundingClientRect();
+  const ghost = el.cloneNode(true);
+  ghost.classList.add('ghost');
+  ghost.style.width = r.width + 'px';
+  ghost.style.height = r.height + 'px';
+  document.body.appendChild(ghost);
+  el.classList.add('dragging');
+  drag = {
+    word, origin, el, ghost,
+    offX: ev.clientX - r.left, offY: ev.clientY - r.top,
+    sx: ev.clientX, sy: ev.clientY, moved: false
+  };
+  moveGhost(ev.clientX, ev.clientY);
+  window.addEventListener('pointermove', onDragMove);
+  window.addEventListener('pointerup', onDragEnd);
+  window.addEventListener('pointercancel', onDragCancel);
+}
+function moveGhost(x, y) {
+  drag.ghost.style.transform = `translate(${x - drag.offX}px,${y - drag.offY}px)`;
+}
+function dropTargetAt(x, y) {
+  const el = document.elementFromPoint(x, y);
+  return el ? el.closest('[data-drop]') : null;
+}
+function describeTarget(el) {
+  if (!el) return null;
+  if (el.dataset.drop === 'field') return { kind: 'field', type: el.dataset.type };
+  if (el.dataset.drop === 'pool') return { kind: 'pool' };
+  return null;
+}
+function highlight(el) {
+  document.querySelectorAll('.field.over').forEach(f => f.classList.remove('over'));
+  if (el && el.dataset.drop === 'field' && canFill(drag.word, el.dataset.type)) el.classList.add('over');
+}
+function onDragMove(ev) {
+  if (!drag) return;
+  if (Math.abs(ev.clientX - drag.sx) + Math.abs(ev.clientY - drag.sy) > 6) drag.moved = true;
+  moveGhost(ev.clientX, ev.clientY);
+  highlight(dropTargetAt(ev.clientX, ev.clientY));
+}
+function cleanupDrag() {
+  window.removeEventListener('pointermove', onDragMove);
+  window.removeEventListener('pointerup', onDragEnd);
+  window.removeEventListener('pointercancel', onDragCancel);
+  drag.ghost.remove();
+  drag.el.classList.remove('dragging');
+  document.querySelectorAll('.field.over').forEach(f => f.classList.remove('over'));
+}
+function onDragEnd(ev) {
+  if (!drag) return;
+  const d = drag;
+  const el = dropTargetAt(ev.clientX, ev.clientY);
+  cleanupDrag();
+  drag = null;
+  if (!d.moved) {
+    // Antippen: Pool-Wort springt ins passende freie Feld, Feld-Wort zurück in den Pool
+    if (d.origin.from === 'pool') {
+      const free = d.word.fills.find(t => !state.field[t]);
+      place(d.word, d.origin, free ? { kind: 'field', type: free } : null);
+    }
+    else place(d.word, d.origin, null);
+    return;
+  }
+  place(d.word, d.origin, describeTarget(el));
+}
+function onDragCancel() {
+  if (!drag) return;
+  cleanupDrag();
+  drag = null;
+  render();
+}
+
+// Welches Feld nimmt ein Wort auf? Nomen: Subjekt oder Objekt, Pronomen: nur Subjekt, Verb: nur Verb
+function canFill(word, fieldType) {
+  return (word.fills || [word.type]).includes(fieldType);
+}
+function place(word, origin, target) {
+  if (target && target.kind === 'field' && canFill(word, target.type)) {
+    if (origin.from === 'field' && origin.type === target.type) { render(); return; }
+    if (origin.from === 'pool') state.pool[word.type][origin.i] = null;
+    else state.field[origin.type] = null;
+    const old = state.field[target.type];
+    if (old) returnToPool(old);
+    state.field[target.type] = word;
+  } else if (origin.from === 'field') {
+    state.field[origin.type] = null;
+    returnToPool(word);
+  }
+  changed();
+}
+function changed() {
+  showX(false);
+  render();
+  checkSentence();
+}
+
+/* ---------- Prüfung ---------- */
+function buildSentence(s, v, o) {
+  let subj = s.text;
+  let sep = ' ';
+  const verb = v.text;
+  if (s.text === "j'") sep = '';
+  const str = subj + sep + verb + ' ' + o.text + '.';
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+function checkSentence() {
+  const s = state.field.subj, v = state.field.verb, o = state.field.obj;
+  if (!s || !v || !o) return;
+  // Elision: "je" nur vor Konsonant, "j'" nur vor Vokal/stummem h
+  const correct = isMatch(s, v);
+  if (!correct) { showX(true); return; }
+
+  const sentence = buildSentence(s, v, o);
+  if (settings.confirm) askConfirm(sentence);
+  else commitSentence(sentence);
+}
+// Der Satz wird kurz angezeigt und nach 3 Sekunden oder per Klick eingetragen
+let confirmTimer = null;
+function askConfirm(sentence) {
+  pendingSentence = sentence;
+  $('confirmText').textContent = sentence;
+  $('confirmDlg').showModal();
+  clearTimeout(confirmTimer);
+  confirmTimer = setTimeout(closeConfirm, 3000);
+}
+function closeConfirm() {
+  const sentence = pendingSentence;
+  pendingSentence = null;
+  clearTimeout(confirmTimer);
+  const dlg = $('confirmDlg');
+  if (dlg.open) dlg.close();
+  if (sentence) commitSentence(sentence);
+}
+function commitSentence(sentence) {
+  const li = document.createElement('li');
+  li.textContent = sentence;
+  $('sentences').appendChild(li);
+  $('count').textContent = $('sentences').children.length;
+
+  for (const t of TYPES) state.field[t] = null;
+  for (const t of TYPES) {
+    state.pool[t].forEach((w, i) => { if (!w) state.pool[t][i] = newWord(t); });
+  }
+  ensureMatches();
+  showX(false);
+  render();
+}
+
+/* ---------- Listen laden ---------- */
+function updateListStatus(src) {
+  $('listStatus').textContent = `Nomen: ${nouns.length} Einträge · Verben: ${verbs.length} Einträge · Quelle: ${src}`;
+}
+async function loadDefaultLists() {
+  let nTxt = DEFAULT_NOUNS, vTxt = DEFAULT_VERBS, src = 'eingebaute Standardliste';
+  try {
+    const [a, b] = await Promise.all([
+      fetch('nomen.txt', { cache: 'no-store' }),
+      fetch('verben.txt', { cache: 'no-store' })
+    ]);
+    if (a.ok && b.ok) { nTxt = await a.text(); vTxt = await b.text(); src = 'nomen.txt / verben.txt'; }
+  } catch (e) { /* file:// oder kein Server: Standardliste */ }
+  if (!setNouns(nTxt)) setNouns(DEFAULT_NOUNS);
+  if (!setVerbs(vTxt)) setVerbs(DEFAULT_VERBS);
+  updateListStatus(src);
+  resetBoard();
+}
+async function loadFile(input, kind) {
+  const file = input.files[0];
+  if (!file) return;
+  const text = await file.text();
+  const ok = kind === 'nouns' ? setNouns(text) : setVerbs(text);
+  if (!ok) {
+    $('listStatus').textContent = `Datei „${file.name}“ enthält keine gültigen Einträge (Format Deutsch=Französisch).`;
+    return;
+  }
+  updateListStatus(file.name);
+  resetBoard();
+}
+
+/* ---------- Oberfläche ---------- */
+function applySettingsToUI() {
+  $('cntN').value = settings.n;
+  $('pronouns').checked = settings.pronouns;
+  $('labels').checked = settings.labels;
+  $('prepVerbs').checked = settings.prepVerbs;
+  $('gloss').value = settings.gloss;
+  $('verbGloss').checked = settings.verbGloss;
+  $('mixed').checked = settings.mixed;
+  $('confirm').checked = settings.confirm;
+  document.body.classList.toggle('no-labels', !settings.labels);
+}
+function bindUI() {
+  $('btnShuffle').addEventListener('click', shuffleUnused);
+  $('btnClear').addEventListener('click', () => { $('sentences').innerHTML = ''; $('count').textContent = '0'; });
+  $('btnNew').addEventListener('click', resetBoard);
+  $('btnDefaults').addEventListener('click', () => {
+    setNouns(DEFAULT_NOUNS); setVerbs(DEFAULT_VERBS);
+    updateListStatus('eingebaute Standardliste');
+    resetBoard();
+  });
+  $('fileNouns').addEventListener('change', e => loadFile(e.target, 'nouns'));
+  $('fileVerbs').addEventListener('change', e => loadFile(e.target, 'verbs'));
+
+  $('cntN').addEventListener('change', e => {
+    settings.n = clampN(e.target.value);
+    e.target.value = settings.n;
+    saveSettings();
+    resetBoard();
+  });
+  $('pronouns').addEventListener('change', e => { settings.pronouns = e.target.checked; saveSettings(); resetBoard(); });
+  $('prepVerbs').addEventListener('change', e => { settings.prepVerbs = e.target.checked; saveSettings(); resetBoard(); });
+  $('gloss').addEventListener('change', e => { settings.gloss = e.target.value; saveSettings(); render(); });
+  $('verbGloss').addEventListener('change', e => { settings.verbGloss = e.target.checked; saveSettings(); render(); });
+  $('mixed').addEventListener('change', e => { settings.mixed = e.target.checked; saveSettings(); render(); });
+  $('confirm').addEventListener('change', e => { settings.confirm = e.target.checked; saveSettings(); });
+  $('confirmDlg').addEventListener('click', closeConfirm);
+  $('confirmDlg').addEventListener('close', closeConfirm);
+
+  // Hilfsknöpfe für Endungen: Tooltip per Klick (Touch) oder Hover (Maus)
+  document.querySelectorAll('.helper > button').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const h = btn.parentElement;
+      document.querySelectorAll('.helper.open').forEach(x => { if (x !== h) x.classList.remove('open'); });
+      h.classList.toggle('open');
+    });
+  });
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.helper.open').forEach(x => x.classList.remove('open'));
+  });
+  $('labels').addEventListener('change', e => {
+    settings.labels = e.target.checked;
+    document.body.classList.toggle('no-labels', !settings.labels);
+    saveSettings();
+  });
+}
+
+// Offline-Betrieb und Installation (nur über http(s), nicht per Doppelklick)
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => { /* ohne Offline-Modus weiter */ });
+}
+applySettingsToUI();
+bindUI();
+loadDefaultLists();
+</script>
+</body>
+</html>

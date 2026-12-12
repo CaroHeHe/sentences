@@ -1,0 +1,33 @@
+# Verben: Deutsch=Französisch|Gruppe|Markierungen
+# Gruppe: 1 = -er, 2 = -ir mit -iss- (finir), 3 = unregelmäßig (-re, -oir, unregelm. -ir, aller)
+# Markierungen (kommagetrennt, optional): spelling = Rechtschreibanpassung (manger, acheter)
+#                                          big4 = Hilfs-/Modalverb mit eigenem Muster
+# Präposition kann in der Grundform folgen (parler avec). Reflexive Verben (se ...) noch nicht unterstützt.
+essen=manger|1|spelling
+trinken=boire|3
+lesen=lire|3
+sehen=voir|3
+nehmen=prendre|3
+machen=faire|3|big4
+haben=avoir|3|big4
+suchen=chercher|1
+lieben=aimer|1
+hören=écouter|1
+finden=trouver|1
+besuchen=visiter|1
+schreiben=écrire|3
+verkaufen=vendre|3
+wählen=choisir|2
+tragen=porter|1
+zeichnen=dessiner|1
+reparieren=réparer|1
+warten auf=attendre|3
+sprechen mit=parler avec|1
+denken an=penser à|1
+sprechen über=parler de|1
+träumen von=rêver de|1
+antworten auf=répondre à|3
+anrufen=téléphoner à|1
+ähneln=ressembler à|1
+spielen mit=jouer avec|1
+brauchen=avoir besoin de|3|big4
