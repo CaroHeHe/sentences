@@ -52,6 +52,8 @@ button.primary{background:var(--subj);color:#fff;box-shadow:0 4px 0 #3a7fd0}
 .fieldrow{display:flex;gap:12px;align-items:center}
 .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:1}
 .field{background:rgba(255,255,255,.8);border:3px dashed var(--border);border-radius:28px;min-height:120px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s}
+/* Subjekt und Verb gehören zusammen: violetter Rand */
+.field[data-type="subj"],.field[data-type="verb"]{border-color:#8e44ad}
 .field.over{border-color:#ff9f1c;border-style:solid;background:#fff7e6}
 .field-label{font-size:1.05rem;font-weight:700;color:var(--muted)}
 .no-labels .field-label{display:none}
