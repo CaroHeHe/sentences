@@ -1,0 +1,28 @@
+# Dativ-Beispiele (indirektes Objekt mit à: lui, leur; nur Personen)
+# Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen
+je|parle|à|Léa|dat|lui|parler à qn|Ich spreche mit Léa.
+tu|téléphones|à|ta grand-mère|dat|lui|téléphoner à qn|Du rufst deine Großmutter an.
+je|téléphone|à|ma tante|dat|lui|téléphoner à qn|Ich rufe meine Tante an.
+il|parle|à|les élèves|dat|leur|parler à qn|Er spricht mit den Schülern.
+elle|répond|à|ses parents|dat|leur|répondre à qn|Sie antwortet ihren Eltern.
+je|écris|à|mes cousins|dat|leur|écrire à qn|Ich schreibe meinen Cousins.
+elle|écrit|à|ses cousins|dat|leur|écrire à qn|Sie schreibt ihren Cousins.
+tu|demandes|à|ton professeur|dat|lui|demander à qn|Du fragst deinen Lehrer.
+nous|demandons|à|nos voisins|dat|leur|demander à qn|Wir fragen unsere Nachbarn.
+il|téléphone|à|sa sœur|dat|lui|téléphoner à qn|Er ruft seine Schwester an.
+vous|parlez|à|votre frère|dat|lui|parler à qn|Ihr sprecht mit eurem Bruder.
+elle|parle|à|son fils|dat|lui|parler à qn|Sie spricht mit ihrem Sohn.
+ils|téléphonent|à|leurs parents|dat|leur|téléphoner à qn|Sie rufen ihre Eltern an.
+je|parle|à|mon amie|dat|lui|parler à qn|Ich spreche mit meiner Freundin.
+tu|écris|à|ta sœur|dat|lui|écrire à qn|Du schreibst deiner Schwester.
+il|écrit|à|ses amis|dat|leur|écrire à qn|Er schreibt seinen Freunden.
+elle|demande|à|sa mère|dat|lui|demander à qn|Sie fragt ihre Mutter.
+vous|téléphonez|à|vos amis|dat|leur|téléphoner à qn|Ihr ruft eure Freunde an.
+nous|téléphonons|à|la voisine|dat|lui|téléphoner à qn|Wir rufen die Nachbarin an.
+je|réponds|à|mes parents|dat|leur|répondre à qn|Ich antworte meinen Eltern.
+il|répond|à|le professeur|dat|lui|répondre à qn|Er antwortet dem Lehrer.
+ils|parlent|à|les enfants|dat|leur|parler à qn|Sie sprechen mit den Kindern.
+tu|parles|à|le garçon|dat|lui|parler à qn|Du sprichst mit dem Jungen.
+elle|parle|à|la fille|dat|lui|parler à qn|Sie spricht mit dem Mädchen.
+nous|parlons|à|nos amis|dat|leur|parler à qn|Wir sprechen mit unseren Freunden.
+vous|écrivez|à|les grands-parents|dat|leur|écrire à qn|Ihr schreibt den Großeltern.

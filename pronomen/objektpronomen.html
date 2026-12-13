@@ -35,7 +35,9 @@
   .ghost { position:fixed; pointer-events:none; z-index:50; opacity:.9; transform:translate(-50%,-50%); }
   .entry { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   .entry-right { border-left:1px solid var(--border); padding-left:12px; }
-  .case-pool { display:flex; flex-wrap:wrap; gap:10px; min-height:52px; align-items:center; }
+  .case-pool { display:flex; flex-wrap:wrap; gap:14px; min-height:52px; align-items:flex-start; }
+  .case-item { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .case-q { font-size:.9rem; color:var(--muted); }
   @media (max-width:560px) { .entry { grid-template-columns:1fr; } .entry-right { border-left:none; padding-left:0; } }
   .feedback { min-height:1.4em; font-weight:700; margin-top:10px; }
   .feedback.ok { color:var(--good); }
@@ -52,10 +54,10 @@
 
   <div class="controls">
     <label>Sätze <select id="sentList">
-      <option value="std">Standardsätze</option>
+      <option value="akk">Akkusativ-Beispiele</option>
+      <option value="dat">Dativ-Beispiele</option>
+      <option value="mix">Gemischt</option>
       <option value="ch">Sätze aus Kapitel 1–3</option>
-      <option value="dat">Dativ-Sätze</option>
-      <option value="all">Alle Sätze</option>
     </select></label>
     <button id="btnNew" type="button">Neuer Satz</button>
   </div>
@@ -63,6 +65,7 @@
   <section class="card">
     <div class="label">Satz</div>
     <div class="source" id="source"></div>
+    <div class="hint" id="construct"></div>
   </section>
 
   <section class="card">
@@ -72,7 +75,7 @@
         <div class="line" id="line"></div>
       </div>
       <div class="entry-right">
-        <div class="label">Wen oder was?</div>
+        <div class="label">Frage</div>
         <div class="case-pool" id="casePool"></div>
       </div>
     </div>
@@ -88,12 +91,16 @@
 
 <script>
 /* ---------- Daten ---------- */
-const STANDARD_LINES = ["# Standardsätze mit einfachen Wörtern (Akkusativ)","# Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen","je|vois||mon frère|akk|le","tu|vois||ma sœur|akk|la","il|voit||le chat|akk|le","elle|voit||la maison|akk|la","nous|voyons||les enfants|akk|les","vous|voyez||les amis|akk|les","ils|voient||la voiture|akk|la","je|mange||la pomme|akk|la","tu|manges||le pain|akk|le","il|lit||le journal|akk|le","elle|lit||les livres|akk|les","nous|prenons||le train|akk|le","vous|prenez||la clé|akk|la","ils|regardent||la télé|akk|la","je|aime||l'enfant|akk|le","tu|aimes||l'amie|akk|la","nous|écoutons||la musique|akk|la","je|connais||ta maman|akk|la"];
-const DATIV_LINES = ["# Dativ-Sätze: Verben mit Präposition à, Pronomen lui/leur","je|parle|à|mon frère|dat|lui","tu|parles|à|ma mère|dat|lui","il|parle|à|la fille|dat|lui","elle|parle|à|le garçon|dat|lui","nous|parlons|à|nos amis|dat|leur","vous|parlez|à|les enfants|dat|leur","ils|parlent|à|le professeur|dat|lui","je|pense|à|ma sœur|dat|lui","tu|penses|à|mes parents|dat|leur","il|pense|à|son chien|dat|lui","nous|téléphonons|à|la voisine|dat|lui","vous|téléphonez|à|les grands-parents|dat|leur","je|pense|à|le nom|dat|lui","tu|penses|à|le nom de famille|dat|lui","vous|téléphonez|à|la ligne téléphonique|dat|lui","ils|téléphonent|à|le mode silencieux|dat|lui","vous|parlez|à|la maman|dat|lui","ils|parlent|à|le bébé|dat|lui","je|appartiens|à|l'homme|dat|lui","tu|appartiens|à|le sexe|dat|lui","il|manque|à|la petite-fille|dat|lui","nous|manquons|à|le petit-fils|dat|lui","je|obéis|à|le gendre|dat|lui","tu|obéis|à|la belle-fille|dat|lui","il|participe|à|l'amitié|dat|lui","nous|participons|à|l'amour|dat|lui"];
+const AKK_LINES = ["# Akkusativ-Beispiele (direktes Objekt: le, la, les)","# Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen","elle|aide||sa sœur|akk|la|aider qn|Sie hilft ihrer Schwester.","tu|attends||le bus|akk|le|attendre qc|Du wartest auf den Bus.","nous|regardons||le match|akk|le|regarder qc|Wir schauen uns das Spiel an.","il|prend||le bus|akk|le|prendre qc|Er nimmt den Bus.","elle|porte||sa nouvelle veste|akk|la|porter qc|Sie trägt ihre neue Jacke.","nous|invitons||nos voisins|akk|les|inviter qn|Wir laden unsere Nachbarn ein.","je|aime||la musique|akk|la|aimer qc|Ich mag die Musik.","je|trouve||mes clés|akk|les|trouver qc|Ich finde meine Schlüssel.","elle|cherche||ses lunettes|akk|les|chercher qc|Sie sucht ihre Brille.","il|range||sa chambre|akk|la|ranger qc|Er räumt sein Zimmer auf.","je|vois||Léa|akk|la|voir qn|Ich sehe Léa.","nous|visitons||la cathédrale|akk|la|visiter qc|Wir besichtigen die Kathedrale.","tu|achètes||le pull|akk|le|acheter qc|Du kaufst den Pullover.","elle|fait||la tarte|akk|la|faire qc|Sie macht den Kuchen.","vous|écoutez||la radio|akk|la|écouter qc|Ihr hört das Radio.","ils|regardent||la télé|akk|la|regarder qc|Sie sehen fern.","je|prends||le train|akk|le|prendre qc|Ich nehme den Zug.","nous|cherchons||les clés|akk|les|chercher qc|Wir suchen die Schlüssel.","tu|vois||ton frère|akk|le|voir qn|Du siehst deinen Bruder.","elle|aime||les chats|akk|les|aimer qc|Sie mag die Katzen.","vous|visitez||le musée|akk|le|visiter qc|Ihr besucht das Museum.","il|porte||le sac|akk|le|porter qc|Er trägt die Tasche.","je|range||la chambre|akk|la|ranger qc|Ich räume das Zimmer auf.","ils|invitent||leurs amis|akk|les|inviter qn|Sie laden ihre Freunde ein.","tu|trouves||ton livre|akk|le|trouver qc|Du findest dein Buch.","nous|attendons||le train|akk|le|attendre qc|Wir warten auf den Zug.","elle|appelle||sa mère|akk|la|appeler qn|Sie ruft ihre Mutter an.","je|connais||ton frère|akk|le|connaître qn|Ich kenne deinen Bruder.","il|mange||la pomme|akk|la|manger qc|Er isst den Apfel."];
+const DAT_LINES = ["# Dativ-Beispiele (indirektes Objekt mit à: lui, leur; nur Personen)","# Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen","je|parle|à|Léa|dat|lui|parler à qn|Ich spreche mit Léa.","tu|téléphones|à|ta grand-mère|dat|lui|téléphoner à qn|Du rufst deine Großmutter an.","je|téléphone|à|ma tante|dat|lui|téléphoner à qn|Ich rufe meine Tante an.","il|parle|à|les élèves|dat|leur|parler à qn|Er spricht mit den Schülern.","elle|répond|à|ses parents|dat|leur|répondre à qn|Sie antwortet ihren Eltern.","je|écris|à|mes cousins|dat|leur|écrire à qn|Ich schreibe meinen Cousins.","elle|écrit|à|ses cousins|dat|leur|écrire à qn|Sie schreibt ihren Cousins.","tu|demandes|à|ton professeur|dat|lui|demander à qn|Du fragst deinen Lehrer.","nous|demandons|à|nos voisins|dat|leur|demander à qn|Wir fragen unsere Nachbarn.","il|téléphone|à|sa sœur|dat|lui|téléphoner à qn|Er ruft seine Schwester an.","vous|parlez|à|votre frère|dat|lui|parler à qn|Ihr sprecht mit eurem Bruder.","elle|parle|à|son fils|dat|lui|parler à qn|Sie spricht mit ihrem Sohn.","ils|téléphonent|à|leurs parents|dat|leur|téléphoner à qn|Sie rufen ihre Eltern an.","je|parle|à|mon amie|dat|lui|parler à qn|Ich spreche mit meiner Freundin.","tu|écris|à|ta sœur|dat|lui|écrire à qn|Du schreibst deiner Schwester.","il|écrit|à|ses amis|dat|leur|écrire à qn|Er schreibt seinen Freunden.","elle|demande|à|sa mère|dat|lui|demander à qn|Sie fragt ihre Mutter.","vous|téléphonez|à|vos amis|dat|leur|téléphoner à qn|Ihr ruft eure Freunde an.","nous|téléphonons|à|la voisine|dat|lui|téléphoner à qn|Wir rufen die Nachbarin an.","je|réponds|à|mes parents|dat|leur|répondre à qn|Ich antworte meinen Eltern.","il|répond|à|le professeur|dat|lui|répondre à qn|Er antwortet dem Lehrer.","ils|parlent|à|les enfants|dat|leur|parler à qn|Sie sprechen mit den Kindern.","tu|parles|à|le garçon|dat|lui|parler à qn|Du sprichst mit dem Jungen.","elle|parle|à|la fille|dat|lui|parler à qn|Sie spricht mit dem Mädchen.","nous|parlons|à|nos amis|dat|leur|parler à qn|Wir sprechen mit unseren Freunden.","vous|écrivez|à|les grands-parents|dat|leur|écrire à qn|Ihr schreibt den Großeltern."];
 const ELIDE = /^[aeiouyàâéèêëîïôœùûh]/i;
-// Pronomen: Akkusativ (le, la, les) und Dativ (lui, leur) plus Distraktoren
-const PRON_POOL = ['le', 'la', "l'", 'les', 'lui', 'leur'];
-const CASE_LABELS = { akk: 'wen', dat: 'wem' };
+// Pronomen je Fall: Akkusativ (le, la, les) bzw. Dativ (lui, leur)
+function pronPoolFor(s) {
+  // Gemischte Sets: alle Pronomen anzeigen, die in diesem Fall möglich sind
+  if (sentList === 'mix' || sentList === 'ch') return ['le', 'la', "l'", 'les', 'lui', 'leur'];
+  return s.fall === 'dat' ? ['lui', 'leur'] : ['le', 'la', "l'", 'les'];
+}
+const CASE_LABELS = { akk: 'akk=wen', dat: 'dat=wem' };
 
 function parseLines(text) {
   const out = [];
@@ -102,16 +109,16 @@ function parseLines(text) {
     if (!line || line.startsWith('#')) continue;
     const f = line.split('|').map(s => s.trim());
     if (f.length < 6) continue;
-    const [subj, verb, prep, obj, fall, pron] = f;
-    if (!subj || !verb || !obj || !(['akk', 'dat'].includes(fall))) continue;
-    out.push({ subj, verb, prep, obj, fall, pron });
+    const [subj, verb, prep, obj, fall, pron, hint = '', de = ''] = f;
+    if (!subj || !verb || !obj || !['akk', 'dat'].includes(fall)) continue;
+    out.push({ subj, verb, prep, obj, fall, pron, hint, de });
   }
   return out;
 }
 
 /* ---------- Zustand ---------- */
-let sentences = parseLines(STANDARD_LINES.join('\n'));
-let sentList = 'std';
+let sentences = parseLines(AKK_LINES.join('\n'));
+let sentList = 'akk';
 let current = null;     // aktueller Satz
 let items = [];         // alle Bubbles: {id, text, type ('pron'|'case'), where: null|'pron'|'case'}
 let lastIdx = -1;
@@ -143,7 +150,7 @@ function newSentence() {
   if (sentences.length > 1 && i === lastIdx) i = (i + 1) % sentences.length;
   lastIdx = i;
   current = sentences[i];
-  items = PRON_POOL.map((t, k) => ({ id: 'p' + k, text: t, type: 'pron', where: null }))
+  items = pronPoolFor(current).map((t, k) => ({ id: 'p' + k, text: t, type: 'pron', where: null }))
     .concat([
       { id: 'c-akk', text: CASE_LABELS.akk, type: 'case', where: null, value: 'akk' },
       { id: 'c-dat', text: CASE_LABELS.dat, type: 'case', where: null, value: 'dat' }
@@ -166,7 +173,13 @@ function bubbleEl(it) {
 function render() {
   // Satz
   const src = $('source');
+  // Hinweis: Konstruktion und, bei au/aux, die Verschmelzung
+  const parts = [];
+  if (current && current.hint) parts.push('Konstruktion: ' + current.hint);
+  if (current && current.prep === 'à' && /^les?\s/.test(current.obj)) parts.push('à le = au, à les = aux');
+  $('construct').textContent = parts.join(' · ');
   src.textContent = '';
+  src.title = current && current.de ? current.de : '';
   if (current) {
     const p = sourceParts(current);
     src.appendChild(document.createTextNode(p.head + ' '));
@@ -206,7 +219,18 @@ function render() {
   pool.textContent = '';
   const casePool = $('casePool');
   casePool.textContent = '';
-  items.filter(i => i.where === null).sort((a, b) => a.sort - b.sort).forEach(it => (it.type === 'case' ? casePool : pool).appendChild(bubbleEl(it)));
+  items.filter(i => i.where === null).sort((a, b) => a.sort - b.sort).forEach(it => {
+    if (it.type !== 'case') { pool.appendChild(bubbleEl(it)); return; }
+    // Fall-Bubble mit Frage darunter: akk = Wen oder was?, dat = Wem oder was?
+    const wrap = document.createElement('div');
+    wrap.className = 'case-item';
+    wrap.appendChild(bubbleEl(it));
+    const q = document.createElement('div');
+    q.className = 'case-q';
+    q.textContent = it.value === 'dat' ? 'Wem oder was?' : 'Wen oder was?';
+    wrap.appendChild(q);
+    casePool.appendChild(wrap);
+  });
 }
 function fieldEl(type, label) {
   const f = document.createElement('div');
@@ -313,19 +337,16 @@ async function loadChapterSentences() {
   }
 }
 async function chooseSentList(value) {
-  if (value === 'std') {
-    sentences = parseLines(STANDARD_LINES.join('\n'));
-  } else if (value === 'dat') {
-    sentences = parseLines(DATIV_LINES.join('\n'));
-  } else if (value === 'all') {
-    const ch = await loadChapterSentences();
-    sentences = parseLines(STANDARD_LINES.join('\n')).concat(parseLines(DATIV_LINES.join('\n')), ch || []);
-    if (!ch) $('feedback').textContent = 'Kapitel-Sätze fehlen (Webserver nötig).';
-  } else {
+  const akk = parseLines(AKK_LINES.join('\n'));
+  const dat = parseLines(DAT_LINES.join('\n'));
+  if (value === 'akk') sentences = akk;
+  else if (value === 'dat') sentences = dat;
+  else if (value === 'mix') sentences = akk.concat(dat);
+  else {
     const ch = await loadChapterSentences();
     if (!ch) {
       $('sentList').value = sentList;
-      $('feedback').textContent = 'Kapitel-Sätze brauchen einen Webserver. Es bleiben die Standardsätze.';
+      $('feedback').textContent = 'Kapitel-Sätze brauchen einen Webserver.';
       $('feedback').className = 'feedback bad';
       return;
     }

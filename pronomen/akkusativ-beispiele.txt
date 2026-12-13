@@ -1,0 +1,31 @@
+# Akkusativ-Beispiele (direktes Objekt: le, la, les)
+# Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen
+elle|aide||sa sœur|akk|la|aider qn|Sie hilft ihrer Schwester.
+tu|attends||le bus|akk|le|attendre qc|Du wartest auf den Bus.
+nous|regardons||le match|akk|le|regarder qc|Wir schauen uns das Spiel an.
+il|prend||le bus|akk|le|prendre qc|Er nimmt den Bus.
+elle|porte||sa nouvelle veste|akk|la|porter qc|Sie trägt ihre neue Jacke.
+nous|invitons||nos voisins|akk|les|inviter qn|Wir laden unsere Nachbarn ein.
+je|aime||la musique|akk|la|aimer qc|Ich mag die Musik.
+je|trouve||mes clés|akk|les|trouver qc|Ich finde meine Schlüssel.
+elle|cherche||ses lunettes|akk|les|chercher qc|Sie sucht ihre Brille.
+il|range||sa chambre|akk|la|ranger qc|Er räumt sein Zimmer auf.
+je|vois||Léa|akk|la|voir qn|Ich sehe Léa.
+nous|visitons||la cathédrale|akk|la|visiter qc|Wir besichtigen die Kathedrale.
+tu|achètes||le pull|akk|le|acheter qc|Du kaufst den Pullover.
+elle|fait||la tarte|akk|la|faire qc|Sie macht den Kuchen.
+vous|écoutez||la radio|akk|la|écouter qc|Ihr hört das Radio.
+ils|regardent||la télé|akk|la|regarder qc|Sie sehen fern.
+je|prends||le train|akk|le|prendre qc|Ich nehme den Zug.
+nous|cherchons||les clés|akk|les|chercher qc|Wir suchen die Schlüssel.
+tu|vois||ton frère|akk|le|voir qn|Du siehst deinen Bruder.
+elle|aime||les chats|akk|les|aimer qc|Sie mag die Katzen.
+vous|visitez||le musée|akk|le|visiter qc|Ihr besucht das Museum.
+il|porte||le sac|akk|le|porter qc|Er trägt die Tasche.
+je|range||la chambre|akk|la|ranger qc|Ich räume das Zimmer auf.
+ils|invitent||leurs amis|akk|les|inviter qn|Sie laden ihre Freunde ein.
+tu|trouves||ton livre|akk|le|trouver qc|Du findest dein Buch.
+nous|attendons||le train|akk|le|attendre qc|Wir warten auf den Zug.
+elle|appelle||sa mère|akk|la|appeler qn|Sie ruft ihre Mutter an.
+je|connais||ton frère|akk|le|connaître qn|Ich kenne deinen Bruder.
+il|mange||la pomme|akk|la|manger qc|Er isst den Apfel.

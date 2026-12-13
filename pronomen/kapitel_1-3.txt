@@ -1,249 +1,238 @@
-# Sätze aus den Nomen und Verben aus Kapitel 1-3 (automatisch erzeugt, nicht von Hand ändern)
-# Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen
-# (nur Akkusativ; Dativ-Sätze stehen in dativ-saetze.txt)
-il|enterre||le prénom|akk|le
-nous|enterrons||l'âge|akk|le
-vous|passez||la date de naissance|akk|la
-ils|passent||le jour|akk|le
-je|déménage||le mois|akk|le
-tu|déménages||l'année|akk|la
-il|élève||le lieu de naissance|akk|le
-nous|élevons||la nationalité|akk|la
-vous|gagnez||le sexe|akk|le
-ils|gagnent||l'adresse|akk|la
-je|obtiens||le code postal|akk|le
-tu|obtiens||le numéro|akk|le
-il|change||la situation de famille|akk|la
-nous|changeons||l'horoscope|akk|le
-vous|réalisez||le destin|akk|le
-ils|réalisent||l'avenir|akk|le
-je|salue||le futur|akk|le
-tu|salues||le hasard|akk|le
-il|présente||la chance|akk|la
-nous|présentons||le bonheur|akk|le
-vous|remerciez||le porte-bonheur|akk|le
-ils|remercient||la vie|akk|la
-je|aide||la naissance|akk|la
-tu|aides||le bébé|akk|le
-il|peut||le garçon|akk|le
-nous|pouvons||la fille|akk|la
-vous|épelez||l'enfance|akk|la
-ils|épèlent||la jeunesse|akk|la
-je|prie||l'adolescence|akk|la
-tu|pries||le troisième âge|akk|le
-il|excuse||la vieillesse|akk|la
-nous|excusons||la mort|akk|la
-vous|regrettez||le suicide|akk|le
-ils|regrettent||la tombe|akk|la
-je|vouvoye||l'enterrement|akk|le
-tu|vouvoyes||le mari|akk|le
-il|tutoye||la femme|akk|la
-nous|tutoyons||le succès|akk|le
-vous|voulez||la misère|akk|la
-ils|veulent||la bise|akk|la
-je|aime||la politesse|akk|la
-tu|aimes||le téléphone|akk|le
-il|prend||le bip sonore|akk|le
-nous|prenons||l'indicatif|akk|le
-je|réponds||le mode vibreur|akk|le
-tu|réponds||le mode avion|akk|le
-il|appelle||le courrier|akk|le
-nous|appelons||le code postal|akk|le
-vous|rappelez||l'expéditeur|akk|le
-ils|rappellent||le destinataire|akk|le
-je|reçois||la poste|akk|la
-tu|reçois||la distribution|akk|la
-il|coupe||le retard|akk|le
-nous|coupons||la rencontre|akk|la
-vous|laissez||l'arrivée|akk|la
-ils|laissent||la famille|akk|la
-je|envoye||la vie de famille|akk|la
-tu|envoyes||le père|akk|le
-il|compose||la mère|akk|la
-nous|composons||le papa|akk|le
-je|quitte||le fils|akk|le
-tu|quittes||la fille|akk|la
-il|met||le frère|akk|le
-nous|mettons||le demi-frère|akk|le
-vous|écrivez||la sœur|akk|la
-ils|écrivent||la demi-sœur|akk|la
-je|envoye||le fils adoptif|akk|le
-tu|envoyes||la grand-mère|akk|la
-il|poste||la mamie|akk|la
-nous|postons||le grand-père|akk|le
-vous|distribuez||le papi|akk|le
-ils|distribuent||la petite-fille|akk|la
-je|trie||le petit-fils|akk|le
-tu|tries||la tante la tatie|akk|la
-il|embrasse||le neveu|akk|le
-nous|embrassons||la nièce|akk|la
-vous|invitez||le cousin|akk|le
-ils|invitent||le parrain|akk|le
-je|visite||la marraine|akk|la
-tu|visites||le beau-père|akk|le
-il|accueille||la belle-mère|akk|la
-nous|accueillons||le gendre|akk|le
-vous|hébergez||la belle-fille|akk|la
-ils|hébergent||le mari|akk|le
-je|ramène||la femme|akk|la
-tu|ramènes||le compagnon|akk|le
-il|annule||le mariage|akk|le
-nous|annulons||la séparation|akk|la
-vous|attendez||le divorce|akk|le
-ils|attendent||l'amitié|akk|la
-je|rencontre||l'amour|akk|le
-tu|rencontres||la déception|akk|la
-il|revoit||la jalousie|akk|la
-nous|revoyons||le chagrin d'amour|akk|le
-vous|retrouvez||la tendresse|akk|la
-ils|retrouvent||la passion|akk|la
-je|accompagne||le sexe|akk|le
-tu|accompagnes||la sexualité|akk|la
-il|amène||la grossesse|akk|la
-nous|amenons||la pilule|akk|la
-vous|emmenez||l'entraide|akk|la
-ils|emmènent||la confiance|akk|la
-je|aborde||le respect|akk|le
-tu|abordes||le mensonge|akk|le
-il|adopte||la trahison|akk|la
-nous|adoptons||la critique|akk|la
-vous|adorez||la colère|akk|la
-ils|adorent||l'agressivité|akk|la
-je|agresse||la réconciliation|akk|la
-tu|agresses||la violence|akk|la
-il|aide||la vengeance|akk|la
-nous|aidons||le mobbing|akk|le
-vous|aimez||le harcèlement scolaire|akk|le
-ils|aiment||le cyberharcèlement|akk|le
-il|arrête||le genre|akk|le
-nous|arrêtons||le nom|akk|le
-vous|attaquez||le nom de famille|akk|le
-ils|attaquent||le prénom|akk|le
-je|attends||l'âge|akk|le
-tu|attends||la date de naissance|akk|la
-il|a||le jour|akk|le
-nous|avons||le mois|akk|le
-vous|battez||l'année|akk|la
-ils|battent||le lieu de naissance|akk|le
-je|blesse||la nationalité|akk|la
-tu|blesses||le sexe|akk|le
-il|brise||l'adresse|akk|la
-nous|brisons||le code postal|akk|le
-vous|caressez||le numéro|akk|le
-ils|caressent||la situation de famille|akk|la
-je|casse||l'horoscope|akk|le
-tu|casses||le destin|akk|le
-il|connaît||l'avenir|akk|le
-nous|connaissons||le futur|akk|le
-vous|consolez||le hasard|akk|le
-ils|consolent||la chance|akk|la
-je|critique||le bonheur|akk|le
-tu|critiques||le porte-bonheur|akk|le
-il|déçoit||la vie|akk|la
-nous|décevons||la naissance|akk|la
-vous|défendez||le bébé|akk|le
-ils|défendent||le garçon|akk|le
-je|dérange||la fille|akk|la
-tu|déranges||l'enfance|akk|la
-il|désire||la jeunesse|akk|la
-nous|désirons||l'adolescence|akk|la
-vous|détestez||le troisième âge|akk|le
-ils|détestent||la vieillesse|akk|la
-je|donne||la mort|akk|la
-tu|donnes||le suicide|akk|le
-il|drague||la tombe|akk|la
-nous|draguons||l'enterrement|akk|le
-vous|élevez||le mari|akk|le
-ils|élèvent||la femme|akk|la
-je|embrasse||le succès|akk|le
-tu|embrasses||la misère|akk|la
-il|embête||la bise|akk|la
-nous|embêtons||la politesse|akk|la
-vous|encouragez||le téléphone|akk|le
-ils|encouragent||le bip sonore|akk|le
-je|énerve||l'indicatif|akk|le
-tu|énerves||la ligne téléphonique|akk|la
-il|enferme||le mode silencieux|akk|le
-nous|enfermons||le mode vibreur|akk|le
-vous|épousez||le mode avion|akk|le
-ils|épousent||le courrier|akk|le
-je|étonne||le code postal|akk|le
-tu|étonnes||l'expéditeur|akk|le
-il|fait||le destinataire|akk|le
-nous|faisons||la poste|akk|la
-vous|fondez||la distribution|akk|la
-ils|fondent||le retard|akk|le
-je|force||la rencontre|akk|la
-tu|forces||l'arrivée|akk|la
-il|frappe||la famille|akk|la
-nous|frappons||la vie de famille|akk|la
-vous|gardez||le père|akk|le
-ils|gardent||la mère|akk|la
-je|gêne||le papa|akk|le
-tu|gênes||la maman|akk|la
-il|impressionne||le bébé|akk|le
-nous|impressionnons||le fils|akk|le
-vous|influencez||la fille|akk|la
-ils|influencent||le frère|akk|le
-je|insulte||le demi-frère|akk|le
-tu|insultes||la sœur|akk|la
-il|interdit||la demi-sœur|akk|la
-nous|interdisons||le fils adoptif|akk|le
-vous|interrompez||la grand-mère|akk|la
-ils|interrompent||la mamie|akk|la
-je|intimide||le grand-père|akk|le
-tu|intimides||le papi|akk|le
-vous|menacez||la tante la tatie|akk|la
-ils|menacent||le neveu|akk|le
-je|méprise||la nièce|akk|la
-tu|méprises||le cousin|akk|le
-il|met||le parrain|akk|le
-nous|mettons||la marraine|akk|la
-vous|motivez||le beau-père|akk|le
-ils|motivent||la belle-mère|akk|la
-il|oblige||le mari|akk|le
-nous|obligeons||la femme|akk|la
-vous|pardonnez||le compagnon|akk|le
-ils|pardonnent||le mariage|akk|le
-je|partage||la séparation|akk|la
-tu|partages||le divorce|akk|le
-vous|piégez||la déception|akk|la
-ils|piègent||la jalousie|akk|la
-je|prends||le chagrin d'amour|akk|le
-tu|prends||la tendresse|akk|la
-il|promet||la passion|akk|la
-nous|promettons||le sexe|akk|le
-vous|protégez||la sexualité|akk|la
-ils|protègent||la grossesse|akk|la
-je|provoque||la pilule|akk|la
-tu|provoques||l'entraide|akk|la
-il|punit||la confiance|akk|la
-nous|punissons||le respect|akk|le
-vous|quittez||le mensonge|akk|le
-ils|quittent||la trahison|akk|la
-je|rassure||la critique|akk|la
-tu|rassures||la colère|akk|la
-il|rencontre||l'agressivité|akk|la
-nous|rencontrons||la réconciliation|akk|la
-vous|rendez||la violence|akk|la
-ils|rendent||la vengeance|akk|la
-je|reproche||le mobbing|akk|le
-tu|reproches||le harcèlement scolaire|akk|le
-il|respecte||le cyberharcèlement|akk|le
-nous|respectons||l'homme|akk|le
-vous|sauvez||le sexe|akk|le
-ils|sauvent||le genre|akk|le
-je|supporte||le nom|akk|le
-tu|supportes||le nom de famille|akk|le
-il|tape||le prénom|akk|le
-nous|tapons||l'âge|akk|le
-vous|tenez||la date de naissance|akk|la
-ils|tiennent||le jour|akk|le
-je|trahis||le mois|akk|le
-tu|trahis||l'année|akk|la
-il|traite||le lieu de naissance|akk|le
-nous|traitons||la nationalité|akk|la
-vous|trompez||le sexe|akk|le
-ils|trompent||l'adresse|akk|la
-je|veux||le code postal|akk|le
-tu|veux||le numéro|akk|le
+# Sätze aus Kapitel 1-3 (automatisch erzeugt)
+# Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen|Konstruktion|Übersetzung
+# Akkusativ
+je|enterre||le nom|akk|le|enterrer qc|beerdigen · Name
+tu|enterres||le nom de famille|akk|le|enterrer qc|beerdigen · Nachname, Familienname
+il|passe||le prénom|akk|le|passer qc|verbringen · Vorname
+nous|passons||l'âge|akk|le|passer qc|verbringen · Alter
+vous|déménagez||la date de naissance|akk|la|déménager qc|umziehen · Geburtsdatum
+ils|déménagent||le jour|akk|le|déménager qc|umziehen · Tag
+je|élève||le mois|akk|le|élever qc|grossziehen · Monat
+tu|élèves||l'année|akk|la|élever qc|grossziehen · Jahr
+il|gagne||le lieu de naissance|akk|le|gagner qc|gewinnen · Geburtsort
+nous|gagnons||la nationalité|akk|la|gagner qc|gewinnen · Staatsangehörigkeit
+vous|obtenez||le sexe|akk|le|obtenir qc|erhalten · Geschlecht
+ils|obtiennent||l'adresse|akk|la|obtenir qc|erhalten · Anschrift, Adresse
+je|change||le code postal|akk|le|changer qc|ändern · Postleitzahl
+tu|changes||le numéro|akk|le|changer qc|ändern · (Haus)Nummer
+il|réalise||la situation de famille|akk|la|réaliser qc|verwirklichen · Familien-, Personenstand
+nous|réalisons||l'horoscope|akk|le|réaliser qc|verwirklichen · Horoskop
+vous|saluez||le destin|akk|le|saluer qc|begrüssen · Schicksal
+ils|saluent||l'avenir|akk|le|saluer qc|begrüssen · Zukunft
+je|présente||le futur|akk|le|présenter qc|vorstellen · Zukunft
+tu|présentes||le hasard|akk|le|présenter qc|vorstellen · Zufall
+il|remercie||la chance|akk|la|remercier qc|danken · Glück, Glücksfall
+nous|remercions||le bonheur|akk|le|remercier qc|danken · Glück
+vous|aidez||le porte-bonheur|akk|le|aider qc|helfen · Glücksbringer
+ils|aident||la vie|akk|la|aider qc|helfen · Leben
+je|peux||la naissance|akk|la|pouvoir qc|können · Geburt
+tu|peux||le bébé|akk|le|pouvoir qn|können · Baby
+il|épèle||le garçon|akk|le|épeler qn|buchstabieren · Junge
+nous|épelons||la fille|akk|la|épeler qn|buchstabieren · Mädchen, Tochter
+je|prie||l'adolescence|akk|la|prier qc|jemanden bitten · Jugend(alter)
+tu|pries||le troisième âge|akk|le|prier qc|jemanden bitten · Pensionsalter, Senioren
+il|excuse||la vieillesse|akk|la|excuser qc|entschuldigen · Alter
+nous|excusons||la mort|akk|la|excuser qc|entschuldigen · Tod
+vous|regrettez||le suicide|akk|le|regretter qc|bedauern · Selbstmord
+ils|regrettent||la tombe|akk|la|regretter qc|bedauern · Grab
+je|vouvoye||l'enterrement|akk|le|vouvoyer qc|siezen · Beerdigung
+tu|vouvoyes||le mari|akk|le|vouvoyer qn|siezen · Ehemann
+il|tutoye||la femme|akk|la|tutoyer qn|duzen · (Ehe)Frau
+nous|tutoyons||le succès|akk|le|tutoyer qc|duzen · Erfolg
+vous|voulez||la misère|akk|la|vouloir qc|wollen · Elend
+ils|veulent||la bise|akk|la|vouloir qc|wollen · Wangenküsschen
+je|aime||la politesse|akk|la|aimer qc|mögen · Höflichkeit
+tu|aimes||le téléphone|akk|le|aimer qc|mögen · Telefon
+il|prend||le bip sonore|akk|le|prendre qc|nehmen · Piepston
+nous|prenons||l'indicatif|akk|le|prendre qc|nehmen · Vorwahl
+je|appelle||le mode vibreur|akk|le|appeler qc|anrufen (jemanden) · Vibrationsmodus
+tu|appelles||le mode avion|akk|le|appeler qc|anrufen (jemanden) · Flugmodus
+il|rappelle||le courrier|akk|le|rappeler qc|zurückrufen · Post
+nous|rappelons||le code postal|akk|le|rappeler qc|zurückrufen · Postleitzahl
+vous|recevez||l'expéditeur|akk|le|recevoir qn|bekommen · Absender(in)
+ils|reçoivent||le destinataire|akk|le|recevoir qn|bekommen · Empfänger(in)
+je|coupe||la poste|akk|la|couper qc|unterbrechen (Verbindung) · Post(amt)
+tu|coupes||la distribution|akk|la|couper qc|unterbrechen (Verbindung) · Zustellung
+il|laisse||le retard|akk|le|laisser qc|hinterlassen · Verspätung
+nous|laissons||la rencontre|akk|la|laisser qc|hinterlassen · Begegnung, Treffen
+vous|composez||l'arrivée|akk|la|composer qc|wählen (Nummer) · Ankunft
+ils|composent||la famille|akk|la|composer qn|wählen (Nummer) · Familie
+il|quitte||la mère|akk|la|quitter qn|verlassen · Mutter
+nous|quittons||le papa|akk|le|quitter qn|verlassen · Papa
+vous|mettez||la maman|akk|la|mettre qn|stellen · Mama
+ils|mettent||le bébé|akk|le|mettre qn|stellen · Baby
+je|poste||le fils|akk|le|poster qn|aufgeben (Brief) · Sohn
+tu|postes||la fille|akk|la|poster qn|aufgeben (Brief) · Tochter
+il|distribue||le frère|akk|le|distribuer qn|zustellen · Bruder
+nous|distribuons||le demi-frère|akk|le|distribuer qn|zustellen · Halbbruder
+vous|triez||la sœur|akk|la|trier qn|sortieren · Schwester
+ils|trient||la demi-sœur|akk|la|trier qn|sortieren · Halbschwester
+je|embrasse||le fils adoptif|akk|le|embrasser qn|umarmen · Adoptivsohn
+tu|embrasses||la grand-mère|akk|la|embrasser qn|umarmen · Grossmutter
+il|invite||la mamie|akk|la|inviter qn|einladen · Oma (ugs.)
+nous|invitons||le grand-père|akk|le|inviter qn|einladen · Grossvater
+vous|visitez||le papi|akk|le|visiter qn|besichtigen · Opa (ugs.)
+ils|visitent||la petite-fille|akk|la|visiter qn|besichtigen · Enkelin
+je|accueille||le petit-fils|akk|le|accueillir qn|aufnehmen (als Gast) · Enkel
+tu|accueilles||la tante la tatie|akk|la|accueillir qn|aufnehmen (als Gast) · Tante
+il|héberge||le neveu|akk|le|héberger qn|beherbergen · Neffe
+nous|hébergeons||la nièce|akk|la|héberger qn|beherbergen · Nichte
+vous|ramenez||le cousin|akk|le|ramener qn|zurückbringen · Cousin, Cousine
+ils|ramènent||le parrain|akk|le|ramener qn|zurückbringen · Patenonkel, Pate
+je|annule||la marraine|akk|la|annuler qn|absagen · Patentante, Patin
+tu|annules||le beau-père|akk|le|annuler qn|absagen · Schwiegervater, Stiefvater
+il|attend||la belle-mère|akk|la|attendre qn|warten auf · Schwiegermutter, Stiefmutter
+nous|attendons||le gendre|akk|le|attendre qn|warten auf · Schwiegersohn
+vous|rencontrez||la belle-fille|akk|la|rencontrer qn|treffen · Schwiegertochter
+ils|rencontrent||le mari|akk|le|rencontrer qn|treffen · (Ehe)Mann
+je|revois||la femme|akk|la|revoir qn|wiedersehen · (Ehe)Frau
+tu|revois||le compagnon|akk|le|revoir qn|wiedersehen · Lebenspartner(in)
+il|retrouve||le mariage|akk|le|retrouver qc|wieder treffen · Ehe, Trauung
+nous|retrouvons||la séparation|akk|la|retrouver qc|wieder treffen · Trennung
+vous|accompagnez||le divorce|akk|le|accompagner qc|begleiten · Scheidung
+ils|accompagnent||l'amitié|akk|la|accompagner qc|begleiten · Freundschaft
+je|amène||l'amour|akk|le|amener qc|mitbringen · Liebe
+tu|amènes||la déception|akk|la|amener qc|mitbringen · Enttäuschung
+il|emmène||la jalousie|akk|la|emmener qc|mitnehmen · Eifersucht
+nous|emmenons||le chagrin d'amour|akk|le|emmener qc|mitnehmen · Liebeskummer
+vous|abordez||la tendresse|akk|la|aborder qc|ansprechen · Zärtlichkeit
+ils|abordent||la passion|akk|la|aborder qc|ansprechen · Leidenschaft
+je|adopte||le sexe|akk|le|adopter qc|adoptieren · Sex, Geschlecht
+tu|adoptes||la sexualité|akk|la|adopter qc|adoptieren · Sexualität
+il|adore||la grossesse|akk|la|adorer qc|sehr gerne mögen · Schwangerschaft
+nous|adorons||la pilule|akk|la|adorer qc|sehr gerne mögen · (Antibaby)Pille
+vous|agressez||l'entraide|akk|la|agresser qc|angreifen · gegenseitige Hilfe
+ils|agressent||la confiance|akk|la|agresser qc|angreifen · Vertrauen
+je|aide||le respect|akk|le|aider qc|helfen · Respekt
+tu|aides||le mensonge|akk|le|aider qc|helfen · Lüge
+il|aime||la trahison|akk|la|aimer qc|lieben · Verrat
+nous|aimons||la critique|akk|la|aimer qc|lieben · Kritik
+vous|arrêtez||la colère|akk|la|arrêter qc|aufhören · Wut
+ils|arrêtent||l'agressivité|akk|la|arrêter qc|aufhören · Aggressivität
+je|attaque||la réconciliation|akk|la|attaquer qc|attackieren · Versöhnung, Aussöhnung
+tu|attaques||la violence|akk|la|attaquer qc|attackieren · Gewalt
+il|attend||la vengeance|akk|la|attendre qc|erwarten · Rache
+nous|attendons||le mobbing|akk|le|attendre qc|erwarten · Mobbing
+vous|avez||le harcèlement scolaire|akk|le|avoir qc|haben · Mobbing in der Schule
+ils|ont||le cyberharcèlement|akk|le|avoir qc|haben · Cybermobbing
+je|batts||l'homme|akk|le|battre qn|schlagen · Mann, Mensch
+tu|batts||le sexe|akk|le|battre qc|schlagen · Geschlecht (biologisch)
+il|blesse||le genre|akk|le|blesser qc|verletzen · Geschlecht (sozial)
+nous|blessons||le nom|akk|le|blesser qc|verletzen · Name
+vous|brisez||le nom de famille|akk|le|briser qc|zerbrechen · Nachname, Familienname
+ils|brisent||le prénom|akk|le|briser qc|zerbrechen · Vorname
+je|caresse||l'âge|akk|le|caresser qc|streicheln · Alter
+tu|caresses||la date de naissance|akk|la|caresser qc|streicheln · Geburtsdatum
+il|casse||le jour|akk|le|casser qc|kaputtmachen · Tag
+nous|cassons||le mois|akk|le|casser qc|kaputtmachen · Monat
+vous|connaissez||l'année|akk|la|connaître qc|kennen · Jahr
+ils|connaissent||le lieu de naissance|akk|le|connaître qc|kennen · Geburtsort
+je|console||la nationalité|akk|la|consoler qc|trösten · Staatsangehörigkeit
+tu|consoles||le sexe|akk|le|consoler qc|trösten · Geschlecht
+il|critique||l'adresse|akk|la|critiquer qc|kritisieren · Anschrift, Adresse
+nous|critiquons||le code postal|akk|le|critiquer qc|kritisieren · Postleitzahl
+vous|décevez||le numéro|akk|le|décevoir qc|enttäuschen · (Haus)Nummer
+ils|déçoivent||la situation de famille|akk|la|décevoir qc|enttäuschen · Familien-, Personenstand
+je|défends||l'horoscope|akk|le|défendre qc|verteidigen · Horoskop
+tu|défends||le destin|akk|le|défendre qc|verteidigen · Schicksal
+il|dérange||l'avenir|akk|le|déranger qc|stören · Zukunft
+nous|dérangeons||le futur|akk|le|déranger qc|stören · Zukunft
+vous|désirez||le hasard|akk|le|désirer qc|begehren · Zufall
+ils|désirent||la chance|akk|la|désirer qc|begehren · Glück, Glücksfall
+je|déteste||le bonheur|akk|le|détester qc|hassen · Glück
+tu|détestes||le porte-bonheur|akk|le|détester qc|hassen · Glücksbringer
+il|drague||la vie|akk|la|draguer qc|anmachen · Leben
+nous|draguons||la naissance|akk|la|draguer qc|anmachen · Geburt
+vous|élevez||le bébé|akk|le|élever qn|grossziehen · Baby
+ils|élèvent||le garçon|akk|le|élever qn|grossziehen · Junge
+je|embrasse||la fille|akk|la|embrasser qn|küssen · Mädchen, Tochter
+tu|embrasses||l'enfance|akk|la|embrasser qc|küssen · Kindheit
+il|embête||la jeunesse|akk|la|embêter qc|belästigen · Jugend
+nous|embêtons||l'adolescence|akk|la|embêter qc|belästigen · Jugend(alter)
+vous|encouragez||le troisième âge|akk|le|encourager qc|ermutigen · Pensionsalter, Senioren
+ils|encouragent||la vieillesse|akk|la|encourager qc|ermutigen · Alter
+je|énerve||la mort|akk|la|énerver qc|nerven · Tod
+tu|énerves||le suicide|akk|le|énerver qc|nerven · Selbstmord
+il|enferme||la tombe|akk|la|enfermer qc|einsperren · Grab
+nous|enfermons||l'enterrement|akk|le|enfermer qc|einsperren · Beerdigung
+vous|épousez||le mari|akk|le|épouser qn|heiraten · Ehemann
+ils|épousent||la femme|akk|la|épouser qn|heiraten · (Ehe)Frau
+je|étonne||le succès|akk|le|étonner qc|erstaunen · Erfolg
+tu|étonnes||la misère|akk|la|étonner qc|erstaunen · Elend
+il|fait||la bise|akk|la|faire qc|machen · Wangenküsschen
+nous|faisons||la politesse|akk|la|faire qc|machen · Höflichkeit
+vous|fondez||le téléphone|akk|le|fonder qc|gründen · Telefon
+ils|fondent||le bip sonore|akk|le|fonder qc|gründen · Piepston
+je|force||l'indicatif|akk|le|forcer qc|zwingen · Vorwahl
+tu|forces||la ligne téléphonique|akk|la|forcer qc|zwingen · (Telefon)Leitung
+il|frappe||le mode silencieux|akk|le|frapper qc|schlagen (hauen) · Stummschaltung
+nous|frappons||le mode vibreur|akk|le|frapper qc|schlagen (hauen) · Vibrationsmodus
+vous|gardez||le mode avion|akk|le|garder qc|aufpassen auf · Flugmodus
+ils|gardent||le courrier|akk|le|garder qc|aufpassen auf · Post
+je|gêne||le code postal|akk|le|gêner qc|stören (peinlich sein) · Postleitzahl
+tu|gênes||l'expéditeur|akk|le|gêner qn|stören (peinlich sein) · Absender(in)
+il|impressionne||le destinataire|akk|le|impressionner qn|beeindrucken · Empfänger(in)
+nous|impressionnons||la poste|akk|la|impressionner qc|beeindrucken · Post(amt)
+vous|influencez||la distribution|akk|la|influencer qc|beeinflussen · Zustellung
+ils|influencent||le retard|akk|le|influencer qc|beeinflussen · Verspätung
+je|insulte||la rencontre|akk|la|insulter qc|beleidigen · Begegnung, Treffen
+tu|insultes||l'arrivée|akk|la|insulter qc|beleidigen · Ankunft
+il|interromp||la famille|akk|la|interrompre qn|unterbrechen · Familie
+nous|interrompons||la vie de famille|akk|la|interrompre qc|unterbrechen · Familienleben
+vous|intimidez||le père|akk|le|intimider qn|einschüchtern · Vater
+ils|intimident||la mère|akk|la|intimider qn|einschüchtern · Mutter
+je|menace||le papa|akk|le|menacer qn|bedrohen · Papa
+tu|menaces||la maman|akk|la|menacer qn|bedrohen · Mama
+il|méprise||le bébé|akk|le|mépriser qn|verachten · Baby
+nous|méprisons||le fils|akk|le|mépriser qn|verachten · Sohn
+vous|mettez||la fille|akk|la|mettre qn|setzen · Tochter
+ils|mettent||le frère|akk|le|mettre qn|setzen · Bruder
+je|motive||le demi-frère|akk|le|motiver qn|motivieren · Halbbruder
+tu|motives||la sœur|akk|la|motiver qn|motivieren · Schwester
+vous|obligez||la grand-mère|akk|la|obliger qn|verpflichten · Grossmutter
+ils|obligent||la mamie|akk|la|obliger qn|verpflichten · Oma (ugs.)
+je|partage||le grand-père|akk|le|partager qn|teilen · Grossvater
+tu|partages||le papi|akk|le|partager qn|teilen · Opa (ugs.)
+il|piège||la petite-fille|akk|la|piéger qn|hereinlegen · Enkelin
+nous|piégeons||le petit-fils|akk|le|piéger qn|hereinlegen · Enkel
+vous|prenez||la tante la tatie|akk|la|prendre qn|nehmen · Tante
+ils|prennent||le neveu|akk|le|prendre qn|nehmen · Neffe
+je|protège||la nièce|akk|la|protéger qn|beschützen · Nichte
+tu|protèges||le cousin|akk|le|protéger qn|beschützen · Cousin, Cousine
+il|provoque||le parrain|akk|le|provoquer qn|provozieren · Patenonkel, Pate
+nous|provoquons||la marraine|akk|la|provoquer qn|provozieren · Patentante, Patin
+vous|punissez||le beau-père|akk|le|punir qn|bestrafen · Schwiegervater, Stiefvater
+ils|punissent||la belle-mère|akk|la|punir qn|bestrafen · Schwiegermutter, Stiefmutter
+je|quitte||le gendre|akk|le|quitter qn|verlassen · Schwiegersohn
+tu|quittes||la belle-fille|akk|la|quitter qn|verlassen · Schwiegertochter
+il|rassure||le mari|akk|le|rassurer qn|beruhigen · (Ehe)Mann
+nous|rassurons||la femme|akk|la|rassurer qn|beruhigen · (Ehe)Frau
+vous|rencontrez||le compagnon|akk|le|rencontrer qn|treffen · Lebenspartner(in)
+ils|rencontrent||le mariage|akk|le|rencontrer qc|treffen · Ehe, Trauung
+je|respecte||la séparation|akk|la|respecter qc|respektieren · Trennung
+tu|respectes||le divorce|akk|le|respecter qc|respektieren · Scheidung
+il|sauve||l'amitié|akk|la|sauver qc|retten · Freundschaft
+nous|sauvons||l'amour|akk|le|sauver qc|retten · Liebe
+vous|supportez||la déception|akk|la|supporter qc|ertragen · Enttäuschung
+ils|supportent||la jalousie|akk|la|supporter qc|ertragen · Eifersucht
+je|tape||le chagrin d'amour|akk|le|taper qc|hauen · Liebeskummer
+tu|tapes||la tendresse|akk|la|taper qc|hauen · Zärtlichkeit
+il|tient||la passion|akk|la|tenir qc|halten · Leidenschaft
+nous|tenons||le sexe|akk|le|tenir qc|halten · Sex, Geschlecht
+vous|trahissez||la sexualité|akk|la|trahir qc|verraten · Sexualität
+ils|trahissent||la grossesse|akk|la|trahir qc|verraten · Schwangerschaft
+je|traite||la pilule|akk|la|traiter qc|behandeln · (Antibaby)Pille
+tu|traites||l'entraide|akk|la|traiter qc|behandeln · gegenseitige Hilfe
+il|trompe||la confiance|akk|la|tromper qc|betrügen · Vertrauen
+nous|trompons||le respect|akk|le|tromper qc|betrügen · Respekt
+vous|voulez||le mensonge|akk|le|vouloir qc|wollen · Lüge
+ils|veulent||la trahison|akk|la|vouloir qc|wollen · Verrat
+# Dativ (nur Personen)
+vous|demandez|à|la nièce|dat|lui|demander à qn|bitten · Nichte
+ils|demandent|à|le cousin|dat|lui|demander à qn|bitten · Cousin, Cousine
+vous|téléphonez|à|le destinataire|dat|lui|téléphoner à qn|anrufen · Empfänger(in)
+ils|téléphonent|à|la famille|dat|lui|téléphoner à qn|anrufen · Familie
+je|parle|à|la grand-mère|dat|lui|parler à qn|sprechen mit · Grossmutter
+tu|parles|à|la mamie|dat|lui|parler à qn|sprechen mit · Oma (ugs.)
+il|obéit|à|le gendre|dat|lui|obéir à qn|gehorchen · Schwiegersohn
+nous|obéissons|à|la belle-fille|dat|lui|obéir à qn|gehorchen · Schwiegertochter
