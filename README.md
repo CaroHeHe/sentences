@@ -19,7 +19,8 @@ Die Wörter werden als Bubbles angezeigt und per Drag & Drop (Maus, Touch, Stift
 | `svo/docs/verb-markierungen.md` | Verbgruppen und Markierungen |
 | `pronomen/objektpronomen.html` | Übung Objektpronomen: Akkusativ- oder Dativ-Pronomen ersetzen das Objekt |
 | `pronomen/standardsaetze.txt` | Standardsätze (einfache Wörter), Format `Subjekt\|Verb\|Präposition\|Objekt\|Fall\|Pronomen` |
-| `pronomen/kapitel_1-3.txt` | Sätze aus Nomen und Verben aus Kapitel 1–3 (erzeugt, Webserver nötig) |
+| `pronomen/kapitel_1-3.txt` | Akkusativ-Sätze aus Nomen und Verben aus Kapitel 1–3 (erzeugt, Webserver nötig) |
+| `pronomen/dativ-saetze.txt` | Dativ-Sätze mit Präpositionsverben (à), nicht in der Objektpronomen-Übung |
 | `svo/manifest.webmanifest`, `svo/sw.js`, `svo/icon.svg` | Installation als App und Offline-Betrieb (Hauptversion) |
 
 ## Starten

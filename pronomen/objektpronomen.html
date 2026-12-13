@@ -47,10 +47,6 @@
   <p class="lead"><a href="../index.html">← Menü</a></p>
 
   <div class="controls">
-    <label>Pronomen <select id="pronList">
-      <option value="acc">Akkusativ-Pronomen</option>
-      <option value="dat">Dativ-Pronomen</option>
-    </select></label>
     <label>Sätze <select id="sentList">
       <option value="std">Standardsätze</option>
       <option value="ch">Sätze aus Kapitel 1–3</option>
@@ -78,12 +74,10 @@
 
 <script>
 /* ---------- Daten ---------- */
-const STANDARD_LINES = ["# Standardsätze mit einfachen Wörtern","# Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen","je|parle|à|mon frère|dat|lui","tu|parles|à|ma mère|dat|lui","il|parle|à|la fille|dat|lui","elle|parle|à|le garçon|dat|lui","nous|parlons|à|nos amis|dat|leur","vous|parlez|à|les enfants|dat|leur","ils|parlent|à|le professeur|dat|lui","je|pense|à|ma sœur|dat|lui","tu|penses|à|mes parents|dat|leur","il|pense|à|son chien|dat|lui","nous|téléphonons|à|la voisine|dat|lui","vous|téléphonez|à|les grands-parents|dat|leur","je|vois|mon frère|akk|le","tu|vois|ma sœur|akk|la","il|voit|le chat|akk|le","elle|voit|la maison|akk|la","nous|voyons|les enfants|akk|les","vous|voyez|les amis|akk|les","ils|voient|la voiture|akk|la","je|mange|la pomme|akk|la","tu|manges|le pain|akk|le","il|lit|le journal|akk|le","elle|lit|les livres|akk|les","nous|prenons|le train|akk|le","vous|prenez|la clé|akk|la","ils|regardent|la télé|akk|la","je|aime|l'enfant|akk|le","tu|aimes|l'amie|akk|la","nous|écoutons|la musique|akk|la","je|connais|ta maman|akk|la"];
+const STANDARD_LINES = ["# Standardsätze mit einfachen Wörtern (Akkusativ)","# Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen","je|vois|mon frère|akk|le","tu|vois|ma sœur|akk|la","il|voit|le chat|akk|le","elle|voit|la maison|akk|la","nous|voyons|les enfants|akk|les","vous|voyez|les amis|akk|les","ils|voient|la voiture|akk|la","je|mange|la pomme|akk|la","tu|manges|le pain|akk|le","il|lit|le journal|akk|le","elle|lit|les livres|akk|les","nous|prenons|le train|akk|le","vous|prenez|la clé|akk|la","ils|regardent|la télé|akk|la","je|aime|l'enfant|akk|le","tu|aimes|l'amie|akk|la","nous|écoutons|la musique|akk|la","je|connais|ta maman|akk|la"];
 const ELIDE = /^[aeiouyàâéèêëîïôœùûh]/i;
-const POOLS = {
-  acc: ['le', 'la', "l'", 'les', 'me', 'te', 'nous', 'vous'],
-  dat: ['lui', 'leur', 'me', 'te', 'nous', 'vous']
-};
+// Akkusativ-Pronomen (diese Übung enthält nur Akkusativ-Sätze)
+const PRON_POOL = ['le', 'la', "l'", 'les', 'me', 'te', 'nous', 'vous'];
 const CASE_LABELS = { akk: 'akk', dat: 'dat' };
 
 function parseLines(text) {
@@ -94,7 +88,7 @@ function parseLines(text) {
     const f = line.split('|').map(s => s.trim());
     if (f.length < 6) continue;
     const [subj, verb, prep, obj, fall, pron] = f;
-    if (!subj || !verb || !obj || !['akk', 'dat'].includes(fall)) continue;
+    if (!subj || !verb || !obj || fall !== 'akk') continue;
     out.push({ subj, verb, prep, obj, fall, pron });
   }
   return out;
@@ -134,8 +128,7 @@ function newSentence() {
   if (sentences.length > 1 && i === lastIdx) i = (i + 1) % sentences.length;
   lastIdx = i;
   current = sentences[i];
-  const list = POOLS[$('pronList').value];
-  items = list.map((t, k) => ({ id: 'p' + k, text: t, type: 'pron', where: null }))
+  items = PRON_POOL.map((t, k) => ({ id: 'p' + k, text: t, type: 'pron', where: null }))
     .concat([
       { id: 'c-akk', text: CASE_LABELS.akk, type: 'case', where: null, value: 'akk' },
       { id: 'c-dat', text: CASE_LABELS.dat, type: 'case', where: null, value: 'dat' }
@@ -320,7 +313,6 @@ async function chooseSentList(value) {
 }
 
 $('btnNew').addEventListener('click', newSentence);
-$('pronList').addEventListener('change', newSentence);
 $('sentList').addEventListener('change', e => chooseSentList(e.target.value));
 newSentence();
 </script>

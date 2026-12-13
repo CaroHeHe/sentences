@@ -1,8 +1,6 @@
 # Sätze aus den Nomen und Verben aus Kapitel 1-3 (automatisch erzeugt, nicht von Hand ändern)
 # Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen
-# Fall: akk oder dat. Pronomen (Grundform): le, la, les (Akkusativ) bzw. lui, leur (Dativ).
-je|pense|à|le nom|dat|lui
-tu|penses|à|le nom de famille|dat|lui
+# (nur Akkusativ; Dativ-Sätze stehen in dativ-saetze.txt)
 il|enterre||le prénom|akk|le
 nous|enterrons||l'âge|akk|le
 vous|passez||la date de naissance|akk|la
@@ -47,8 +45,6 @@ je|aime||la politesse|akk|la
 tu|aimes||le téléphone|akk|le
 il|prend||le bip sonore|akk|le
 nous|prenons||l'indicatif|akk|le
-vous|téléphonez|à|la ligne téléphonique|dat|lui
-ils|téléphonent|à|le mode silencieux|dat|lui
 je|réponds||le mode vibreur|akk|le
 tu|réponds||le mode avion|akk|le
 il|appelle||le courrier|akk|le
@@ -65,8 +61,6 @@ je|envoye||la vie de famille|akk|la
 tu|envoyes||le père|akk|le
 il|compose||la mère|akk|la
 nous|composons||le papa|akk|le
-vous|parlez|à|la maman|dat|lui
-ils|parlent|à|le bébé|dat|lui
 je|quitte||le fils|akk|le
 tu|quittes||la fille|akk|la
 il|met||le frère|akk|le
@@ -121,8 +115,6 @@ il|aide||la vengeance|akk|la
 nous|aidons||le mobbing|akk|le
 vous|aimez||le harcèlement scolaire|akk|le
 ils|aiment||le cyberharcèlement|akk|le
-je|appartiens|à|l'homme|dat|lui
-tu|appartiens|à|le sexe|dat|lui
 il|arrête||le genre|akk|le
 nous|arrêtons||le nom|akk|le
 vous|attaquez||le nom de famille|akk|le
@@ -201,8 +193,6 @@ vous|interrompez||la grand-mère|akk|la
 ils|interrompent||la mamie|akk|la
 je|intimide||le grand-père|akk|le
 tu|intimides||le papi|akk|le
-il|manque|à|la petite-fille|dat|lui
-nous|manquons|à|le petit-fils|dat|lui
 vous|menacez||la tante la tatie|akk|la
 ils|menacent||le neveu|akk|le
 je|méprise||la nièce|akk|la
@@ -211,16 +201,12 @@ il|met||le parrain|akk|le
 nous|mettons||la marraine|akk|la
 vous|motivez||le beau-père|akk|le
 ils|motivent||la belle-mère|akk|la
-je|obéis|à|le gendre|dat|lui
-tu|obéis|à|la belle-fille|dat|lui
 il|oblige||le mari|akk|le
 nous|obligeons||la femme|akk|la
 vous|pardonnez||le compagnon|akk|le
 ils|pardonnent||le mariage|akk|le
 je|partage||la séparation|akk|la
 tu|partages||le divorce|akk|le
-il|participe|à|l'amitié|dat|lui
-nous|participons|à|l'amour|dat|lui
 vous|piégez||la déception|akk|la
 ils|piègent||la jalousie|akk|la
 je|prends||le chagrin d'amour|akk|le

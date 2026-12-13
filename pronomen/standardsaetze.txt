@@ -1,17 +1,5 @@
-# Standardsätze mit einfachen Wörtern
+# Standardsätze mit einfachen Wörtern (Akkusativ)
 # Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen
-je|parle|à|mon frère|dat|lui
-tu|parles|à|ma mère|dat|lui
-il|parle|à|la fille|dat|lui
-elle|parle|à|le garçon|dat|lui
-nous|parlons|à|nos amis|dat|leur
-vous|parlez|à|les enfants|dat|leur
-ils|parlent|à|le professeur|dat|lui
-je|pense|à|ma sœur|dat|lui
-tu|penses|à|mes parents|dat|leur
-il|pense|à|son chien|dat|lui
-nous|téléphonons|à|la voisine|dat|lui
-vous|téléphonez|à|les grands-parents|dat|leur
 je|vois|mon frère|akk|le
 tu|vois|ma sœur|akk|la
 il|voit|le chat|akk|le

@@ -1,0 +1,27 @@
+# Dativ-Sätze: Verben mit Präposition à, Pronomen lui/leur
+je|parle|à|mon frère|dat|lui
+tu|parles|à|ma mère|dat|lui
+il|parle|à|la fille|dat|lui
+elle|parle|à|le garçon|dat|lui
+nous|parlons|à|nos amis|dat|leur
+vous|parlez|à|les enfants|dat|leur
+ils|parlent|à|le professeur|dat|lui
+je|pense|à|ma sœur|dat|lui
+tu|penses|à|mes parents|dat|leur
+il|pense|à|son chien|dat|lui
+nous|téléphonons|à|la voisine|dat|lui
+vous|téléphonez|à|les grands-parents|dat|leur
+je|pense|à|le nom|dat|lui
+tu|penses|à|le nom de famille|dat|lui
+vous|téléphonez|à|la ligne téléphonique|dat|lui
+ils|téléphonent|à|le mode silencieux|dat|lui
+vous|parlez|à|la maman|dat|lui
+ils|parlent|à|le bébé|dat|lui
+je|appartiens|à|l'homme|dat|lui
+tu|appartiens|à|le sexe|dat|lui
+il|manque|à|la petite-fille|dat|lui
+nous|manquons|à|le petit-fils|dat|lui
+je|obéis|à|le gendre|dat|lui
+tu|obéis|à|la belle-fille|dat|lui
+il|participe|à|l'amitié|dat|lui
+nous|participons|à|l'amour|dat|lui
