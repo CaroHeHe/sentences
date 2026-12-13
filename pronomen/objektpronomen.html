@@ -33,6 +33,10 @@
             padding:8px 16px; font-size:1.15rem; cursor:grab; user-select:none; touch-action:none; box-shadow:0 2px 0 rgba(0,0,0,.06); }
   .bubble.case { border-color:var(--muted); }
   .ghost { position:fixed; pointer-events:none; z-index:50; opacity:.9; transform:translate(-50%,-50%); }
+  .entry { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .entry-right { border-left:1px solid var(--border); padding-left:12px; }
+  .case-pool { display:flex; flex-wrap:wrap; gap:10px; min-height:52px; align-items:center; }
+  @media (max-width:560px) { .entry { grid-template-columns:1fr; } .entry-right { border-left:none; padding-left:0; } }
   .feedback { min-height:1.4em; font-weight:700; margin-top:10px; }
   .feedback.ok { color:var(--good); }
   .feedback.bad { color:var(--bad); }
@@ -62,8 +66,16 @@
   </section>
 
   <section class="card">
-    <div class="label">Eingeben</div>
-    <div class="line" id="line"></div>
+    <div class="entry">
+      <div class="entry-left">
+        <div class="label">Eingeben</div>
+        <div class="line" id="line"></div>
+      </div>
+      <div class="entry-right">
+        <div class="label">Wen oder was?</div>
+        <div class="case-pool" id="casePool"></div>
+      </div>
+    </div>
     <div class="feedback" id="feedback"></div>
     <p class="hint">Bubbles in die Felder ziehen oder antippen. Ein Feld leeren: Bubble antippen.</p>
   </section>
@@ -81,7 +93,7 @@ const DATIV_LINES = ["# Dativ-Sätze: Verben mit Präposition à, Pronomen lui/l
 const ELIDE = /^[aeiouyàâéèêëîïôœùûh]/i;
 // Pronomen: Akkusativ (le, la, les) und Dativ (lui, leur) plus Distraktoren
 const PRON_POOL = ['le', 'la', "l'", 'les', 'lui', 'leur'];
-const CASE_LABELS = { akk: 'akk', dat: 'dat' };
+const CASE_LABELS = { akk: 'wen', dat: 'wem' };
 
 function parseLines(text) {
   const out = [];
@@ -192,7 +204,9 @@ function render() {
   // Pool
   const pool = $('pool');
   pool.textContent = '';
-  items.filter(i => i.where === null).sort((a, b) => a.sort - b.sort).forEach(it => pool.appendChild(bubbleEl(it)));
+  const casePool = $('casePool');
+  casePool.textContent = '';
+  items.filter(i => i.where === null).sort((a, b) => a.sort - b.sort).forEach(it => (it.type === 'case' ? casePool : pool).appendChild(bubbleEl(it)));
 }
 function fieldEl(type, label) {
   const f = document.createElement('div');
