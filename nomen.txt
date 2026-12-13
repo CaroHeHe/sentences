@@ -1,4 +1,4 @@
-# Nomen: Deutsch=Französisch (mit Artikel). Plural automatisch oder explizit mit |
+# Nomen: Deutsch=Französisch (mit Artikel). Mehrzahl nur, wenn explizit mit |
 Frau=la femme||agens
 Mann=l'homme||agens
 Mädchen=la fille||agens

@@ -41,7 +41,7 @@ Ein Kind übt einfache französische Aussagesätze (Subjekt – Verb – Objekt)
 
 ## Subjekte
 
-- **Nomen** mit Artikel und Agens-Markierung, z. B. `la femme`, `l'homme`. Immer gemischt: Einzahl oder Mehrzahl, zufällig. Es gibt dafür keine Einstellung.
+- **Nomen** mit Artikel und Agens-Markierung, z. B. `la femme`, `l'homme`. Gemischt: Einzahl oder Mehrzahl, zufällig, aber nur wenn eine Mehrzahl in der Liste steht. Sonst nur Einzahl. Es gibt dafür keine Einstellung.
 - **Nominativpronomen:** je, tu, il, elle, on, nous, vous, ils, elles.
 - **j'** ist ein eigenes Subjekt-Bubble (Übersetzung „ich“). Es steht für „je“ vor Vokal oder stummem h.
 - Pronomen lassen sich in den Einstellungen ein- und ausschalten.
@@ -91,7 +91,7 @@ Ein Kind übt einfache französische Aussagesätze (Subjekt – Verb – Objekt)
 - Richtigen Satz vor dem Eintragen kurz zeigen: ein/aus (Standard aus)
 - Feldbezeichnungen (Subjekt/Verb/Objekt): ein/aus
 - Die Einstellungen werden im Browser gespeichert (localStorage).
-- Nomen-Numerus gibt es nicht. Nomen sind immer gemischt.
+- Nomen mit Mehrzahl in der Liste erscheinen gemischt in Ein- und Mehrzahl. Nomen ohne Mehrzahl erscheinen nur in der Einzahl.
 
 ## Kinderversion (`satzspiel-kinder.html`)
 
@@ -106,8 +106,8 @@ Ein Kind übt einfache französische Aussagesätze (Subjekt – Verb – Objekt)
 
 ## Verbliste und Wortlisten
 
-- **Nomen** (`nomen.txt`): `Deutsch=Französisch|Plural|Markierungen`, mit Artikel, z. B. `Frau=la femme`. Plural automatisch, sonst explizit mit `|` (`Auge=l'œil|les yeux`).
-  - Markierung `agens` (kommagetrennt, optional): das Nomen ist ein Agens, also kann es im aktiven Satz Subjekt sein. Gemeint sind handelnde Wesen: Menschen, Menschengruppen, Tiere, Fabelwesen, Roboter. Ohne Markierung kein Agens. Naturkräfte (Sonne, Wind), Fahrzeuge und Gegenstände sind kein Agens. Format: `Frau=la femme||agens` (Plural leer, weil automatisch).
+- **Nomen** (`nomen.txt`): `Deutsch=Französisch|Plural|Markierungen`, mit Artikel, z. B. `Frau=la femme`. Mehrzahl nur, wenn explizit mit `|` angegeben (`Auge=l'œil|les yeux`). Ohne Angabe nur Einzahl.
+  - Markierung `agens` (kommagetrennt, optional): das Nomen ist ein Agens, also kann es im aktiven Satz Subjekt sein. Gemeint sind handelnde Wesen: Menschen, Menschengruppen, Tiere, Fabelwesen, Roboter. Ohne Markierung kein Agens. Naturkräfte (Sonne, Wind), Fahrzeuge und Gegenstände sind kein Agens. Format: `Frau=la femme||agens` (Plural leer, weil keine Mehrzahl).
   - Im Spiel: Subjekte kommen nur aus Pronomen oder Agens-Nomen. Nomen ohne Markierung erscheinen nur als Objekt. Gibt es in einer Liste keine Agens-Nomen, gibt es nur Pronomen als Subjekt.
 - **Verben** (`verben.txt`): `Deutsch=Französisch|Gruppe|Markierungen`, z. B. `essen=manger|1|spelling`, `sprechen mit=parler avec|1`.
   - Gruppe: 1 (-er), 2 (-ir mit -iss-), 3 (unregelmäßig, -re, -oir, aller). Optional.

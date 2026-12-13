@@ -157,7 +157,7 @@ button.primary{background:var(--subj);color:#fff;border-color:var(--subj)}
   </div>
   <p class="hint" id="listStatus"></p>
   <p class="hint">Format pro Zeile: <code>Deutsch=Französisch</code>. Zeilen mit <code>#</code> sind Kommentare.
-    Nomen mit Artikel (<code>Frau=la femme</code>); Mehrzahl wird automatisch gebildet, sonst explizit mit <code>|</code> (<code>Auge=l'œil|les yeux</code>). Agens (Subjekt möglich): <code>Frau=la femme||agens</code>.
+    Nomen mit Artikel (<code>Frau=la femme</code>); Mehrzahl nur, wenn sie mit <code>|</code> angegeben ist (<code>Auge=l'œil|les yeux</code>). Agens (Subjekt möglich): <code>Frau=la femme||agens</code>.
     Verben in der Grundform (<code>essen=manger</code>); Präposition dahinter (<code>sprechen mit=parler avec</code>).
     Die Dateien <code>nomen.txt</code> und <code>verben.txt</code> im selben Ordner werden beim Start geladen, wenn die Seite über einen Webserver läuft.</p>
   <p class="hint"><button id="btnDefaults">Standardlisten verwenden</button> <button id="btnNew">Neues Spiel</button></p>
@@ -216,7 +216,7 @@ button.primary{background:var(--subj);color:#fff;border-color:var(--subj)}
 
 <script>
 const DEFAULT_NOUNS = `
-# Nomen: Deutsch=Französisch (mit Artikel). Plural automatisch oder explizit mit |
+# Nomen: Deutsch=Französisch (mit Artikel). Mehrzahl nur, wenn explizit mit |
 Frau=la femme||agens
 Mann=l'homme||agens
 Mädchen=la fille||agens
@@ -614,16 +614,6 @@ function parseList(text) {
   }
   return out;
 }
-function pluralizeWord(w) { return /[sxz]$/i.test(w) ? w : w + 's'; }
-function autoPlural(p) {
-  let m = p.match(/^(?:le|la|les)\s+(.+)$/i);
-  if (m) return 'les ' + pluralizeWord(m[1]);
-  m = p.match(/^l['’](.+)$/i);
-  if (m) return 'les ' + pluralizeWord(m[1]);
-  m = p.match(/^(?:un|une)\s+(.+)$/i);
-  if (m) return 'des ' + pluralizeWord(m[1]);
-  return p;
-}
 // Bereinigt Angaben wie "(m)", "(fpl)" oder "/ Alternative" aus den Nomen-Listen
 function cleanFr(s) {
   let t = s.split(' / ')[0];
@@ -636,11 +626,13 @@ function buildNoun(e) {
   // (fpl) / (mpl): das Nomen gibt es nur im Plural
   const pluralOnly = /\((m|f)pl\)/.test(parts[0]);
   const sg = cleanFr(parts[0]);
-  const pl = parts[1] ? cleanFr(parts[1]) : (pluralOnly ? sg : autoPlural(sg));
+  // Mehrzahl nur, wenn sie in der Liste steht (oder reines Mehrzahl-Nomen)
+  const explicit = parts[1] ? cleanFr(parts[1]) : '';
+  const pl = explicit || (pluralOnly ? sg : '');
   // Markierung im dritten Feld, z. B. Frau=la femme||agens
   const marks = (parts[2] || '').split(',').map(s => s.trim());
   const agens = marks.includes('agens');
-  return { de: e.de, sg, pl, pluralOnly, agens };
+  return { de: e.de, sg, pl, hasPl: !!pl, pluralOnly, agens };
 }
 function buildVerb(e) {
   // Format: Deutsch=Französisch|Gruppe|Markierungen  (Gruppe und Markierungen optional)
@@ -711,9 +703,10 @@ function makeVerb(p = Math.floor(Math.random() * 6)) {
   const v = pick(availableVerbs());
   return { type: 'verb', text: verbText(v.inf, v.suffix, p), gloss: v.de, inf: v.inf, suffix: v.suffix, group: v.group, marks: v.marks, fills: ['verb'] };
 }
-// Nomen sind immer gemischt: Einzahl oder Mehrzahl zufällig
+// Mehrzahl nur, wenn sie in der Liste steht: dann Einzahl oder Mehrzahl zufällig, sonst Einzahl
 function isPlural(n) {
   if (n && n.pluralOnly) return true;
+  if (!n || !n.hasPl) return false;
   return Math.random() < 0.5;
 }
 function makeWord(type) {
