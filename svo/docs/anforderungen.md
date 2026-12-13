@@ -76,7 +76,7 @@ Ein Kind übt einfache französische Aussagesätze (Subjekt – Verb – Objekt)
 ## Hilfsknöpfe Endungen
 
 - Eine senkrechte Spalte **rechts neben dem gesamten Spielbereich** (Wörter, Eingabefelder, Liste, Einstellungen). Sie bleibt beim Scrollen sichtbar. Auf schmalen Bildschirmen (unter 700px) rutscht sie unter den Spielbereich.
-- Drei Knöpfe: **-er**, **-iss-ir**, **-re**. Jeder hat einen farbigen Rand nach Verbtyp: **-er grün, -iss-ir blau, -re rot**, wie bei den Verb-Gruppen.
+- Drei Knöpfe: **-er**, **-iss-ir**, **-re**. Die Ränder von **-er** (grün) und **-iss-ir** (blau) zeigen den Verbtyp. **-re** hat keinen farbigen Rand (neutraler Knopf).
 - Jeder Knopf zeigt in einem Tooltip die Standardendungen des Verbtyps mit einem Beispiel (parler, finir, attendre). Der Tooltip öffnet sich nach links.
 - Anzeige bei Hover mit der Maus, bei Klick oder Tipp auf Touch-Geräten. Ein Klick außerhalb schließt den Tooltip.
 
