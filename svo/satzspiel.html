@@ -537,6 +537,8 @@ const IRREG = {
   'prendre': ['prends', 'prends', 'prend', 'prenons', 'prenez', 'prennent'],
   'voir': ['vois', 'vois', 'voit', 'voyons', 'voyez', 'voient'],
   'venir': ['viens', 'viens', 'vient', 'venons', 'venez', 'viennent'],
+  'devenir': ['deviens', 'deviens', 'devient', 'devenons', 'devenez', 'deviennent'],
+  'obtenir': ['obtiens', 'obtiens', 'obtient', 'obtenons', 'obtenez', 'obtiennent'],
   'vouloir': ['veux', 'veux', 'veut', 'voulons', 'voulez', 'veulent'],
   'pouvoir': ['peux', 'peux', 'peut', 'pouvons', 'pouvez', 'peuvent'],
   'savoir': ['sais', 'sais', 'sait', 'savons', 'savez', 'savent'],
@@ -672,6 +674,14 @@ function conjugate(inf, p) {
 }
 function verbText(inf, suffix, p) {
   return conjugate(inf, p) + (suffix ? ' ' + suffix : '');
+}
+// Präsens aller Personen für den Tooltip roter Verben, z. B. "je vais\ntu vas\n..."
+function presentLines(v) {
+  const pr = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
+  return pr.map((s, p) => {
+    const t = verbText(v.inf, v.suffix, p);
+    return s === 'je' && ELIDE.test(t) ? "j'" + t : s + ' ' + t;
+  }).join('\n');
 }
 
 /* ---------- Zufallswörter ---------- */
@@ -851,7 +861,9 @@ function bubble(word, origin) {
     // Verben: der französische Infinitiv steht immer im Tooltip.
     // Im Tooltip-Modus kommt optional die deutsche Übersetzung dazu.
     const inf = word.inf + (word.suffix ? ' ' + word.suffix : '');
-    el.title = settings.gloss === 'tooltip' && settings.verbGloss ? `${inf} = ${word.gloss}` : inf;
+    const head = settings.gloss === 'tooltip' && settings.verbGloss ? `${inf} = ${word.gloss}` : inf;
+    // Rote Verben (Gruppe 3): alle Präsensformen im Tooltip
+    el.title = word.group === 3 ? head + '\n' + presentLines(word) : head;
   }
   if (word.gloss) {
     if (settings.gloss === 'tooltip') {
