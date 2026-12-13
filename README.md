@@ -1,5 +1,7 @@
 # Satz-Baukasten Französisch
 
+[Zum Menü: index.html](index.html)
+
 Ein Lernspiel für einfache französische Aussagesätze: Subjekt – Verb – Objekt, z. B. `Je mange une pomme.` oder `La fille parle avec la femme.`
 
 Die Wörter werden als Bubbles angezeigt und per Drag & Drop (Maus, Touch, Stift) in die drei Felder gezogen. Ist der Satz korrekt, wird er in die Liste eingetragen.
