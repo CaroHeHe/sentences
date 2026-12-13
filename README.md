@@ -36,6 +36,7 @@ Danach im Browser `http://localhost:8000/satzspiel.html` öffnen.
 
 - Eine Zeile pro Eintrag, `#` leitet einen Kommentar ein.
 - Nomen mit Artikel: `Frau=la femme`. Mehrzahl wird automatisch gebildet, sonst mit `|`: `Auge=l'œil|les yeux`.
+- Agens (Nomen, das im aktiven Satz Subjekt sein kann, z. B. Menschen, Tiere, Fabelwesen): Markierung `agens` im dritten Feld, das zweite Feld bleibt für die Mehrzahl leer: `Frau=la femme||agens`. Ohne Markierung gilt das Nomen nicht als Agens (z. B. `Brot=le pain`).
 - Verben in der Grundform. Gruppe 1 (-er), 2 (-ir mit -iss-), 3 (unregelmäßig). Markierungen: `spelling`, `big4`.
 - Präpositionsverben mit der Präposition dahinter: `sprechen mit=parler avec|1`.
 

@@ -17,7 +17,7 @@ Ein Kind übt einfache französische Aussagesätze (Subjekt – Verb – Objekt)
 - **Unbenutzte austauschen** (Hauptversion) bzw. **Neue Ballone** (Kinderversion): ersetzt alle Bubbles im Pool, die gerade in keinem Feld liegen.
 - Es gibt **3 Eingabefelder**: Subjekt, Verb, Objekt.
 - **Wo ein Bubble hineinpasst:**
-  - Nomen können ins **Subjekt-** oder ins **Objekt-Feld**. Die Einteilung in Subjekt- und Objekt-Reihe dient nur der Anzeige bei getrennter Darstellung und dem Antippen.
+  - Nomen mit Agens-Markierung können ins **Subjekt-** oder ins **Objekt-Feld**. Nomen ohne Agens nur ins **Objekt-Feld**. Die Einteilung in Subjekt- und Objekt-Reihe dient nur der Anzeige bei getrennter Darstellung und dem Antippen.
   - Pronomen (je, tu, il, …) nur ins **Subjekt-Feld**.
   - Verben nur ins **Verb-Feld**.
   - Antippen legt ein Wort ins erste passende freie Feld.
@@ -41,7 +41,7 @@ Ein Kind übt einfache französische Aussagesätze (Subjekt – Verb – Objekt)
 
 ## Subjekte
 
-- **Nomen** mit Artikel, z. B. `la femme`, `l'homme`. Immer gemischt: Einzahl oder Mehrzahl, zufällig. Es gibt dafür keine Einstellung.
+- **Nomen** mit Artikel und Agens-Markierung, z. B. `la femme`, `l'homme`. Immer gemischt: Einzahl oder Mehrzahl, zufällig. Es gibt dafür keine Einstellung.
 - **Nominativpronomen:** je, tu, il, elle, on, nous, vous, ils, elles.
 - **j'** ist ein eigenes Subjekt-Bubble (Übersetzung „ich“). Es steht für „je“ vor Vokal oder stummem h.
 - Pronomen lassen sich in den Einstellungen ein- und ausschalten.
@@ -106,7 +106,9 @@ Ein Kind übt einfache französische Aussagesätze (Subjekt – Verb – Objekt)
 
 ## Verbliste und Wortlisten
 
-- **Nomen** (`nomen.txt`): `Deutsch=Französisch`, mit Artikel, z. B. `Frau=la femme`. Plural automatisch, sonst explizit mit `|` (`Auge=l'œil|les yeux`).
+- **Nomen** (`nomen.txt`): `Deutsch=Französisch|Plural|Markierungen`, mit Artikel, z. B. `Frau=la femme`. Plural automatisch, sonst explizit mit `|` (`Auge=l'œil|les yeux`).
+  - Markierung `agens` (kommagetrennt, optional): das Nomen ist ein Agens, also kann es im aktiven Satz Subjekt sein. Gemeint sind handelnde Wesen: Menschen, Menschengruppen, Tiere, Fabelwesen, Roboter. Ohne Markierung kein Agens. Naturkräfte (Sonne, Wind), Fahrzeuge und Gegenstände sind kein Agens. Format: `Frau=la femme||agens` (Plural leer, weil automatisch).
+  - Im Spiel: Subjekte kommen nur aus Pronomen oder Agens-Nomen. Nomen ohne Markierung erscheinen nur als Objekt. Gibt es in einer Liste keine Agens-Nomen, gibt es nur Pronomen als Subjekt.
 - **Verben** (`verben.txt`): `Deutsch=Französisch|Gruppe|Markierungen`, z. B. `essen=manger|1|spelling`, `sprechen mit=parler avec|1`.
   - Gruppe: 1 (-er), 2 (-ir mit -iss-), 3 (unregelmäßig, -re, -oir, aller). Optional.
   - Markierungen (kommagetrennt, optional): `spelling`, `big4`.

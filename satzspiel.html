@@ -155,7 +155,7 @@ button.primary{background:var(--subj);color:#fff;border-color:var(--subj)}
   </div>
   <p class="hint" id="listStatus"></p>
   <p class="hint">Format pro Zeile: <code>Deutsch=Französisch</code>. Zeilen mit <code>#</code> sind Kommentare.
-    Nomen mit Artikel (<code>Frau=la femme</code>); Mehrzahl wird automatisch gebildet, sonst explizit mit <code>|</code> (<code>Auge=l'œil|les yeux</code>).
+    Nomen mit Artikel (<code>Frau=la femme</code>); Mehrzahl wird automatisch gebildet, sonst explizit mit <code>|</code> (<code>Auge=l'œil|les yeux</code>). Agens (Subjekt möglich): <code>Frau=la femme||agens</code>.
     Verben in der Grundform (<code>essen=manger</code>); Präposition dahinter (<code>sprechen mit=parler avec</code>).
     Die Dateien <code>nomen.txt</code> und <code>verben.txt</code> im selben Ordner werden beim Start geladen, wenn die Seite über einen Webserver läuft.</p>
   <p class="hint"><button id="btnDefaults">Standardlisten verwenden</button> <button id="btnNew">Neues Spiel</button></p>
@@ -215,13 +215,13 @@ button.primary{background:var(--subj);color:#fff;border-color:var(--subj)}
 <script>
 const DEFAULT_NOUNS = `
 # Nomen: Deutsch=Französisch (mit Artikel). Plural automatisch oder explizit mit |
-Frau=la femme
-Mann=l'homme
-Mädchen=la fille
-Junge=le garçon
-Kind=l'enfant
-Katze=le chat
-Hund=le chien
+Frau=la femme||agens
+Mann=l'homme||agens
+Mädchen=la fille||agens
+Junge=le garçon||agens
+Kind=l'enfant||agens
+Katze=le chat||agens
+Hund=le chien||agens
 Apfel=la pomme
 Brot=le pain
 Buch=le livre
@@ -231,11 +231,11 @@ Brief=la lettre
 Wasser=l'eau|les eaux
 Blume=la fleur
 Auge=l'œil|les yeux
-Lehrer=le professeur
-Lehrerin=la professeure
-Freund=l'ami
-Schwester=la sœur
-Bruder=le frère
+Lehrer=le professeur||agens
+Lehrerin=la professeure||agens
+Freund=l'ami||agens
+Schwester=la sœur||agens
+Bruder=le frère||agens
 Stuhl=la chaise
 # Essen und Trinken
 Milch=le lait
@@ -335,20 +335,20 @@ Morgen=le matin
 Abend=le soir
 Nacht=la nuit
 # Menschen
-Student=l'étudiant
-Studentin=l'étudiante
-Arzt=le médecin
-Polizist=le policier
-Kellner=le serveur
-Verkäufer=le vendeur
-Freundin=l'amie
-Nachbar=le voisin
-Großmutter=la grand-mère
-Großvater=le grand-père
-Tante=la tante
-Onkel=l'oncle
-Cousin=le cousin
-Baby=le bébé
+Student=l'étudiant||agens
+Studentin=l'étudiante||agens
+Arzt=le médecin||agens
+Polizist=le policier||agens
+Kellner=le serveur||agens
+Verkäufer=le vendeur||agens
+Freundin=l'amie||agens
+Nachbar=le voisin||agens
+Großmutter=la grand-mère||agens
+Großvater=le grand-père||agens
+Tante=la tante||agens
+Onkel=l'oncle||agens
+Cousin=le cousin||agens
+Baby=le bébé||agens
 # Dinge und Begriffe
 Heft=le cahier
 Stift=le stylo
@@ -635,7 +635,10 @@ function buildNoun(e) {
   const pluralOnly = /\((m|f)pl\)/.test(parts[0]);
   const sg = cleanFr(parts[0]);
   const pl = parts[1] ? cleanFr(parts[1]) : (pluralOnly ? sg : autoPlural(sg));
-  return { de: e.de, sg, pl, pluralOnly };
+  // Markierung im dritten Feld, z. B. Frau=la femme||agens
+  const marks = (parts[2] || '').split(',').map(s => s.trim());
+  const agens = marks.includes('agens');
+  return { de: e.de, sg, pl, pluralOnly, agens };
 }
 function buildVerb(e) {
   // Format: Deutsch=Französisch|Gruppe|Markierungen  (Gruppe und Markierungen optional)
@@ -678,22 +681,25 @@ function verbText(inf, suffix, p) {
 }
 
 /* ---------- Zufallswörter ---------- */
+// Subjekt: nur Pronomen oder Nomen mit Agens-Markierung
 function makeSubject() {
-  const usePron = !nouns.length || (settings.pronouns && Math.random() < 0.4);
+  const agens = nouns.filter(n => n.agens);
+  const usePron = !agens.length || (settings.pronouns && Math.random() < 0.4);
   if (usePron) {
     const pr = pick(PRONOUNS);
     return { type: 'subj', text: pr.fr, gloss: pr.de, person: pr.p, fills: ['subj'] };
   }
-  const n = pick(nouns);
+  const n = pick(agens);
   const plural = isPlural(n);
-  // Nomen können ins Subjekt- oder ins Objektfeld
+  // Agens-Nomen können ins Subjekt- oder ins Objektfeld
   return { type: 'subj', text: plural ? n.pl : n.sg, gloss: n.de, person: plural ? 5 : 2, fills: ['subj', 'obj'] };
 }
 function makeObject() {
   const n = pick(nouns);
   const plural = isPlural(n);
   // person gilt für das Wort selbst, unabhängig davon, in welcher Reihe es liegt
-  return { type: 'obj', text: plural ? n.pl : n.sg, gloss: n.de, person: plural ? 5 : 2, fills: ['obj', 'subj'] };
+  // Nur Agens-Nomen dürfen ins Subjektfeld
+  return { type: 'obj', text: plural ? n.pl : n.sg, gloss: n.de, person: plural ? 5 : 2, fills: n.agens ? ['obj', 'subj'] : ['obj'] };
 }
 function availableVerbs() {
   const list = settings.prepVerbs ? verbs : verbs.filter(v => !v.suffix);
