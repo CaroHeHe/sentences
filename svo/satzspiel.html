@@ -539,6 +539,12 @@ const IRREG = {
   'venir': ['viens', 'viens', 'vient', 'venons', 'venez', 'viennent'],
   'devenir': ['deviens', 'deviens', 'devient', 'devenons', 'devenez', 'deviennent'],
   'obtenir': ['obtiens', 'obtiens', 'obtient', 'obtenons', 'obtenez', 'obtiennent'],
+  'accueillir': ['accueille', 'accueilles', 'accueille', 'accueillons', 'accueillez', 'accueillent'],
+  'revoir': ['revois', 'revois', 'revoit', 'revoyons', 'revoyez', 'revoient'],
+  'décevoir': ['déçois', 'déçois', 'déçoit', 'décevons', 'décevez', 'déçoivent'],
+  'appartenir': ['appartiens', 'appartiens', 'appartient', 'appartenons', 'appartenez', 'appartiennent'],
+  'interdire': ['interdis', 'interdis', 'interdit', 'interdisons', 'interdisez', 'interdisent'],
+  'promettre': ['promets', 'promets', 'promet', 'promettons', 'promettez', 'promettent'],
   'vouloir': ['veux', 'veux', 'veut', 'voulons', 'voulez', 'veulent'],
   'pouvoir': ['peux', 'peux', 'peut', 'pouvons', 'pouvez', 'peuvent'],
   'savoir': ['sais', 'sais', 'sait', 'savons', 'savez', 'savent'],
@@ -666,7 +672,10 @@ function conjugate(inf, p) {
   const end = inf.slice(-2);
   if (end === 'er') {
     const nousStem = stem.endsWith('g') ? stem + 'e' : stem.endsWith('c') ? stem.slice(0, -1) + 'ç' : stem;
-    return [stem + 'e', stem + 'es', stem + 'e', nousStem + 'ons', stem + 'ez', stem + 'ent'][p];
+    // Stummes e: e/é vor einfachem Konsonant am Stammende wird è (élever → élève, ramener → ramène); appeler, jeter verdoppeln
+    const DOUBLE = { appeler: 'l', rappeler: 'l', jeter: 't' };
+    const muteStem = DOUBLE[inf] ? stem + DOUBLE[inf] : stem.replace(/[eé](?=[^aeiouyéèêàùâîôûëïü]$)/, 'è');
+    return [muteStem + 'e', muteStem + 'es', muteStem + 'e', nousStem + 'ons', stem + 'ez', muteStem + 'ent'][p];
   }
   if (end === 'ir') return [stem + 'is', stem + 'is', stem + 'it', stem + 'issons', stem + 'issez', stem + 'issent'][p];
   if (end === 're') return [stem + 's', stem + 's', stem, stem + 'ons', stem + 'ez', stem + 'ent'][p];

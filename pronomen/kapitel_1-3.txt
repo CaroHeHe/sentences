@@ -1,0 +1,263 @@
+# Sätze aus den Nomen und Verben aus Kapitel 1-3 (automatisch erzeugt, nicht von Hand ändern)
+# Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen
+# Fall: akk oder dat. Pronomen (Grundform): le, la, les (Akkusativ) bzw. lui, leur (Dativ).
+je|pense|à|le nom|dat|lui
+tu|penses|à|le nom de famille|dat|lui
+il|enterre||le prénom|akk|le
+nous|enterrons||l'âge|akk|le
+vous|passez||la date de naissance|akk|la
+ils|passent||le jour|akk|le
+je|déménage||le mois|akk|le
+tu|déménages||l'année|akk|la
+il|élève||le lieu de naissance|akk|le
+nous|élevons||la nationalité|akk|la
+vous|gagnez||le sexe|akk|le
+ils|gagnent||l'adresse|akk|la
+je|obtiens||le code postal|akk|le
+tu|obtiens||le numéro|akk|le
+il|change||la situation de famille|akk|la
+nous|changeons||l'horoscope|akk|le
+vous|réalisez||le destin|akk|le
+ils|réalisent||l'avenir|akk|le
+je|salue||le futur|akk|le
+tu|salues||le hasard|akk|le
+il|présente||la chance|akk|la
+nous|présentons||le bonheur|akk|le
+vous|remerciez||le porte-bonheur|akk|le
+ils|remercient||la vie|akk|la
+je|aide||la naissance|akk|la
+tu|aides||le bébé|akk|le
+il|peut||le garçon|akk|le
+nous|pouvons||la fille|akk|la
+vous|épelez||l'enfance|akk|la
+ils|épèlent||la jeunesse|akk|la
+je|prie||l'adolescence|akk|la
+tu|pries||le troisième âge|akk|le
+il|excuse||la vieillesse|akk|la
+nous|excusons||la mort|akk|la
+vous|regrettez||le suicide|akk|le
+ils|regrettent||la tombe|akk|la
+je|vouvoye||l'enterrement|akk|le
+tu|vouvoyes||le mari|akk|le
+il|tutoye||la femme|akk|la
+nous|tutoyons||le succès|akk|le
+vous|voulez||la misère|akk|la
+ils|veulent||la bise|akk|la
+je|aime||la politesse|akk|la
+tu|aimes||le téléphone|akk|le
+il|prend||le bip sonore|akk|le
+nous|prenons||l'indicatif|akk|le
+vous|téléphonez|à|la ligne téléphonique|dat|lui
+ils|téléphonent|à|le mode silencieux|dat|lui
+je|réponds||le mode vibreur|akk|le
+tu|réponds||le mode avion|akk|le
+il|appelle||le courrier|akk|le
+nous|appelons||le code postal|akk|le
+vous|rappelez||l'expéditeur|akk|le
+ils|rappellent||le destinataire|akk|le
+je|reçois||la poste|akk|la
+tu|reçois||la distribution|akk|la
+il|coupe||le retard|akk|le
+nous|coupons||la rencontre|akk|la
+vous|laissez||l'arrivée|akk|la
+ils|laissent||la famille|akk|la
+je|envoye||la vie de famille|akk|la
+tu|envoyes||le père|akk|le
+il|compose||la mère|akk|la
+nous|composons||le papa|akk|le
+vous|parlez|à|la maman|dat|lui
+ils|parlent|à|le bébé|dat|lui
+je|quitte||le fils|akk|le
+tu|quittes||la fille|akk|la
+il|met||le frère|akk|le
+nous|mettons||le demi-frère|akk|le
+vous|écrivez||la sœur|akk|la
+ils|écrivent||la demi-sœur|akk|la
+je|envoye||le fils adoptif|akk|le
+tu|envoyes||la grand-mère|akk|la
+il|poste||la mamie|akk|la
+nous|postons||le grand-père|akk|le
+vous|distribuez||le papi|akk|le
+ils|distribuent||la petite-fille|akk|la
+je|trie||le petit-fils|akk|le
+tu|tries||la tante la tatie|akk|la
+il|embrasse||le neveu|akk|le
+nous|embrassons||la nièce|akk|la
+vous|invitez||le cousin|akk|le
+ils|invitent||le parrain|akk|le
+je|visite||la marraine|akk|la
+tu|visites||le beau-père|akk|le
+il|accueille||la belle-mère|akk|la
+nous|accueillons||le gendre|akk|le
+vous|hébergez||la belle-fille|akk|la
+ils|hébergent||le mari|akk|le
+je|ramène||la femme|akk|la
+tu|ramènes||le compagnon|akk|le
+il|annule||le mariage|akk|le
+nous|annulons||la séparation|akk|la
+vous|attendez||le divorce|akk|le
+ils|attendent||l'amitié|akk|la
+je|rencontre||l'amour|akk|le
+tu|rencontres||la déception|akk|la
+il|revoit||la jalousie|akk|la
+nous|revoyons||le chagrin d'amour|akk|le
+vous|retrouvez||la tendresse|akk|la
+ils|retrouvent||la passion|akk|la
+je|accompagne||le sexe|akk|le
+tu|accompagnes||la sexualité|akk|la
+il|amène||la grossesse|akk|la
+nous|amenons||la pilule|akk|la
+vous|emmenez||l'entraide|akk|la
+ils|emmènent||la confiance|akk|la
+je|aborde||le respect|akk|le
+tu|abordes||le mensonge|akk|le
+il|adopte||la trahison|akk|la
+nous|adoptons||la critique|akk|la
+vous|adorez||la colère|akk|la
+ils|adorent||l'agressivité|akk|la
+je|agresse||la réconciliation|akk|la
+tu|agresses||la violence|akk|la
+il|aide||la vengeance|akk|la
+nous|aidons||le mobbing|akk|le
+vous|aimez||le harcèlement scolaire|akk|le
+ils|aiment||le cyberharcèlement|akk|le
+je|appartiens|à|l'homme|dat|lui
+tu|appartiens|à|le sexe|dat|lui
+il|arrête||le genre|akk|le
+nous|arrêtons||le nom|akk|le
+vous|attaquez||le nom de famille|akk|le
+ils|attaquent||le prénom|akk|le
+je|attends||l'âge|akk|le
+tu|attends||la date de naissance|akk|la
+il|a||le jour|akk|le
+nous|avons||le mois|akk|le
+vous|battez||l'année|akk|la
+ils|battent||le lieu de naissance|akk|le
+je|blesse||la nationalité|akk|la
+tu|blesses||le sexe|akk|le
+il|brise||l'adresse|akk|la
+nous|brisons||le code postal|akk|le
+vous|caressez||le numéro|akk|le
+ils|caressent||la situation de famille|akk|la
+je|casse||l'horoscope|akk|le
+tu|casses||le destin|akk|le
+il|connaît||l'avenir|akk|le
+nous|connaissons||le futur|akk|le
+vous|consolez||le hasard|akk|le
+ils|consolent||la chance|akk|la
+je|critique||le bonheur|akk|le
+tu|critiques||le porte-bonheur|akk|le
+il|déçoit||la vie|akk|la
+nous|décevons||la naissance|akk|la
+vous|défendez||le bébé|akk|le
+ils|défendent||le garçon|akk|le
+je|dérange||la fille|akk|la
+tu|déranges||l'enfance|akk|la
+il|désire||la jeunesse|akk|la
+nous|désirons||l'adolescence|akk|la
+vous|détestez||le troisième âge|akk|le
+ils|détestent||la vieillesse|akk|la
+je|donne||la mort|akk|la
+tu|donnes||le suicide|akk|le
+il|drague||la tombe|akk|la
+nous|draguons||l'enterrement|akk|le
+vous|élevez||le mari|akk|le
+ils|élèvent||la femme|akk|la
+je|embrasse||le succès|akk|le
+tu|embrasses||la misère|akk|la
+il|embête||la bise|akk|la
+nous|embêtons||la politesse|akk|la
+vous|encouragez||le téléphone|akk|le
+ils|encouragent||le bip sonore|akk|le
+je|énerve||l'indicatif|akk|le
+tu|énerves||la ligne téléphonique|akk|la
+il|enferme||le mode silencieux|akk|le
+nous|enfermons||le mode vibreur|akk|le
+vous|épousez||le mode avion|akk|le
+ils|épousent||le courrier|akk|le
+je|étonne||le code postal|akk|le
+tu|étonnes||l'expéditeur|akk|le
+il|fait||le destinataire|akk|le
+nous|faisons||la poste|akk|la
+vous|fondez||la distribution|akk|la
+ils|fondent||le retard|akk|le
+je|force||la rencontre|akk|la
+tu|forces||l'arrivée|akk|la
+il|frappe||la famille|akk|la
+nous|frappons||la vie de famille|akk|la
+vous|gardez||le père|akk|le
+ils|gardent||la mère|akk|la
+je|gêne||le papa|akk|le
+tu|gênes||la maman|akk|la
+il|impressionne||le bébé|akk|le
+nous|impressionnons||le fils|akk|le
+vous|influencez||la fille|akk|la
+ils|influencent||le frère|akk|le
+je|insulte||le demi-frère|akk|le
+tu|insultes||la sœur|akk|la
+il|interdit||la demi-sœur|akk|la
+nous|interdisons||le fils adoptif|akk|le
+vous|interrompez||la grand-mère|akk|la
+ils|interrompent||la mamie|akk|la
+je|intimide||le grand-père|akk|le
+tu|intimides||le papi|akk|le
+il|manque|à|la petite-fille|dat|lui
+nous|manquons|à|le petit-fils|dat|lui
+vous|menacez||la tante la tatie|akk|la
+ils|menacent||le neveu|akk|le
+je|méprise||la nièce|akk|la
+tu|méprises||le cousin|akk|le
+il|met||le parrain|akk|le
+nous|mettons||la marraine|akk|la
+vous|motivez||le beau-père|akk|le
+ils|motivent||la belle-mère|akk|la
+je|obéis|à|le gendre|dat|lui
+tu|obéis|à|la belle-fille|dat|lui
+il|oblige||le mari|akk|le
+nous|obligeons||la femme|akk|la
+vous|pardonnez||le compagnon|akk|le
+ils|pardonnent||le mariage|akk|le
+je|partage||la séparation|akk|la
+tu|partages||le divorce|akk|le
+il|participe|à|l'amitié|dat|lui
+nous|participons|à|l'amour|dat|lui
+vous|piégez||la déception|akk|la
+ils|piègent||la jalousie|akk|la
+je|prends||le chagrin d'amour|akk|le
+tu|prends||la tendresse|akk|la
+il|promet||la passion|akk|la
+nous|promettons||le sexe|akk|le
+vous|protégez||la sexualité|akk|la
+ils|protègent||la grossesse|akk|la
+je|provoque||la pilule|akk|la
+tu|provoques||l'entraide|akk|la
+il|punit||la confiance|akk|la
+nous|punissons||le respect|akk|le
+vous|quittez||le mensonge|akk|le
+ils|quittent||la trahison|akk|la
+je|rassure||la critique|akk|la
+tu|rassures||la colère|akk|la
+il|rencontre||l'agressivité|akk|la
+nous|rencontrons||la réconciliation|akk|la
+vous|rendez||la violence|akk|la
+ils|rendent||la vengeance|akk|la
+je|reproche||le mobbing|akk|le
+tu|reproches||le harcèlement scolaire|akk|le
+il|respecte||le cyberharcèlement|akk|le
+nous|respectons||l'homme|akk|le
+vous|sauvez||le sexe|akk|le
+ils|sauvent||le genre|akk|le
+je|supporte||le nom|akk|le
+tu|supportes||le nom de famille|akk|le
+il|tape||le prénom|akk|le
+nous|tapons||l'âge|akk|le
+vous|tenez||la date de naissance|akk|la
+ils|tiennent||le jour|akk|le
+je|trahis||le mois|akk|le
+tu|trahis||l'année|akk|la
+il|traite||le lieu de naissance|akk|le
+nous|traitons||la nationalité|akk|la
+vous|trompez||le sexe|akk|le
+ils|trompent||l'adresse|akk|la
+je|veux||le code postal|akk|le
+tu|veux||le numéro|akk|le
