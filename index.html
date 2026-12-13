@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einfacher Aussagesatz</title>
+<link rel="icon" href="svo/icon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#f6f4ef; --text:#1f2a37; --muted:#5b6777; --blue:#3b7de0; --card:#ffffff; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         display:flex; flex-direction:column; align-items:center; padding:48px 20px; }
+  h1 { font-size:2rem; margin:0 0 8px; text-align:center; }
+  .sub { color:var(--muted); margin:0 0 36px; text-align:center; }
+  .menu { display:grid; gap:18px; width:100%; max-width:560px; }
+  .game { display:block; background:var(--card); border:2px solid #d9dde3; border-radius:16px;
+          padding:22px 24px; text-decoration:none; color:var(--text);
+          box-shadow:0 2px 6px rgba(0,0,0,.05); transition:border-color .15s, transform .15s; }
+  .game:hover, .game:focus-visible { border-color:var(--blue); transform:translateY(-2px); outline:none; }
+  .game strong { display:block; font-size:1.2rem; margin-bottom:4px; }
+  .game span { color:var(--muted); font-size:.95rem; }
+</style>
+</head>
+<body>
+  <h1>Einfacher Aussagesatz</h1>
+  <p class="sub">Subjekt – Verb – Objekt</p>
+  <nav class="menu">
+    <a class="game" href="svo/satzspiel.html">
+      <strong>Standard</strong>
+      <span>Hauptversion mit Rand-Stil und Einstellungen</span>
+    </a>
+    <a class="game" href="svo/satzspiel-kinder.html">
+      <strong>Für Kinder</strong>
+      <span>Bunte Version mit schwebenden Ballonen</span>
+    </a>
+  </nav>
+</body>
+</html>

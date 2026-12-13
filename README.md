@@ -8,25 +8,26 @@ Die Wörter werden als Bubbles angezeigt und per Drag & Drop (Maus, Touch, Stift
 
 | Datei | Inhalt |
 | --- | --- |
-| `satzspiel.html` | Hauptversion mit Rand-Stil, Einstellungen, Endungen-Hilfe |
-| `satzspiel-kinder.html` | Kinderversion mit schwebenden Ballonen |
-| `nomen.txt` | Nomen-Liste, Format `Deutsch=Französisch` (z. B. `Frau=la femme`) |
-| `verben.txt` | Verb-Liste, Format `Deutsch=Französisch\|Gruppe\|Markierungen` (z. B. `essen=manger\|1\|spelling`) |
-| `docs/anforderungen.md` | Alle Anforderungen und Entscheidungen |
-| `docs/verb-markierungen.md` | Verbgruppen und Markierungen |
-| `manifest.webmanifest`, `sw.js`, `icon.svg` | Installation als App und Offline-Betrieb (Hauptversion) |
+| `index.html` | Menü: links zu beiden Versionen |
+| `svo/satzspiel.html` | Hauptversion mit Rand-Stil, Einstellungen, Endungen-Hilfe |
+| `svo/satzspiel-kinder.html` | Kinderversion mit schwebenden Ballonen |
+| `svo/nomen.txt` | Nomen-Liste, Format `Deutsch=Französisch` (z. B. `Frau=la femme`) |
+| `svo/verben.txt` | Verb-Liste, Format `Deutsch=Französisch\|Gruppe\|Markierungen` (z. B. `essen=manger\|1\|spelling`) |
+| `svo/docs/anforderungen.md` | Alle Anforderungen und Entscheidungen |
+| `svo/docs/verb-markierungen.md` | Verbgruppen und Markierungen |
+| `svo/manifest.webmanifest`, `svo/sw.js`, `svo/icon.svg` | Installation als App und Offline-Betrieb (Hauptversion) |
 
 ## Starten
 
-**Am Computer:** Doppelklick auf `satzspiel.html` oder `satzspiel-kinder.html`. Die eingebaute Standardliste wird dann verwendet.
+**Am Computer:** Doppelklick auf `index.html` und dann die gewünschte Version wählen. Die eingebaute Standardliste wird dann verwendet.
 
-**Mit eigenen Wortlisten oder auf dem Handy:** Die Dateien über einen Webserver öffnen, dann werden `nomen.txt` und `verben.txt` beim Start geladen. Beispiel im Projektordner:
+**Mit eigenen Wortlisten oder auf dem Handy:** Die Dateien über einen Webserver öffnen, dann werden `svo/nomen.txt` und `svo/verben.txt` beim Start geladen. Beispiel im Projektordner:
 
 ```
 python -m http.server 8000
 ```
 
-Danach im Browser `http://localhost:8000/satzspiel.html` öffnen.
+Danach im Browser `http://localhost:8000/` öffnen (Menü) oder direkt `http://localhost:8000/svo/satzspiel.html`.
 
 **Auf dem Handy:** Die Dateien müssen über HTTPS erreichbar sein, z. B. über GitHub Pages oder Netlify.
 - iPhone (Safari): Teilen → „Zum Home-Bildschirm“.
