@@ -883,8 +883,8 @@ function bubble(word, origin) {
     // Im Tooltip-Modus kommt optional die deutsche Übersetzung dazu.
     const inf = word.inf + (word.suffix ? ' ' + word.suffix : '');
     const head = settings.gloss === 'tooltip' && settings.verbGloss ? `${inf} = ${word.gloss}` : inf;
-    // Rote Verben (Gruppe 3): alle Präsensformen im Tooltip
-    el.title = word.group === 3 ? head + '\n' + presentLines(word) : head;
+    // Alle Verben: Präsensformen von je bis ils im Tooltip
+    el.title = head + '\n' + presentLines(word);
   }
   if (word.gloss) {
     if (settings.gloss === 'tooltip') {
