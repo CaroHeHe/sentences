@@ -74,11 +74,13 @@ Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal f
 
 ## Regel 9: Stummes e am Wortende
 
+- **Grundregel:** Ein gesprochenes e wird in der Regel als ö ausgesprochen (Schwa [ə]).
+- **Ausnahme geschlossene Silbe:** Steht das e in einer geschlossenen Silbe (die Silbe endet auf einen Konsonanten), bleibt es ein e. Die Übung zeigt dann die Annotation e.
 - Normales **e** am Wortende ist stumm (table, porte, je parle, il parle). Es sorgt oft dafür, dass der Konsonant davor hörbar wird.
 - **e als ö:** Einsilbige Wörtchen **le** (der), **je** (ich), **me** (mich/mir), **te** (dich/dir), **se** (sich), **que** (dass/was) sprechen das e als ö (kurzes Schwa [ə]).
 - Vor einem Vokal fällt es oft weg (Elision: l’ami, j’ai).
 - **Wortinneres:** Zwischen Konsonanten fällt das e im schnellen Sprechen oft weg, sofern keine zu schwere Konsonantenhäufung entsteht (samedi → „sam’di“).
-- **e als ö in der Wortmitte:** Steht ein e zwischen Konsonanten und würde beim Weglassen eine Häufung von 3 oder mehr Konsonanten entstehen, wird es als ö gesprochen.
+- **Drei-Konsonanten-Regel (loi des trois consonnes):** Ein eigentlich stummes e in der Wortmitte wird nicht stumm, wenn es sonst eine Häufung von 3 oder mehr Konsonanten ergäbe. Die Regel sagt nur, dass das e nicht stumm wird. Wie es ausgesprochen wird, bestimmt eine andere Regel. Die Buchstabengruppe ch zählt dabei als ein Konsonant, ebenso doppelte Konsonanten (tt, nn, mm, ll).
 
 ## Regel 10: Nasalvokale
 

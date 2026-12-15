@@ -1,0 +1,141 @@
+# Übersetzungen der Wörter (Wort|Bedeutung). Jedes Wort aus woerter.txt braucht eine Zeile.
+grand|groß
+froid|kalt
+pied|Fuß
+chaud|warm, heiß
+tard|spät
+sud|Süden
+nid|Nest
+trop|zu, zu viel
+beaucoup|viel
+loup|Wolf
+champ|Feld
+sirop|Sirup
+salut|hallo, tschüss
+petit|klein
+chat|Katze
+tout|alles, ganz
+fils|Sohn, Faden
+mois|Monat
+gros|dick, groß
+bas|niedrig, Strumpf
+prix|Preis
+deux|zwei
+vieux|alt
+heureux|glücklich
+nez|Nase
+riz|Reis
+chez|bei, zu Hause bei
+assez|genug, ziemlich
+cap|Kap
+chats|Katzen
+amis|Freunde
+livres|Bücher
+maisons|Häuser
+chevaux|Pferde
+bijoux|Schmuck
+genoux|Knie
+bus|Bus
+amies|Freundinnen
+petites|kleine (Pl., f.)
+tables|Tische
+femmes|Frauen
+parler|sprechen
+manger|essen
+aimer|lieben, mögen
+habiter|wohnen
+chanter|singen
+donner|geben
+travailler|arbeiten
+écouter|zuhören
+regarder|anschauen
+chercher|suchen
+parlez|sprecht, sprechen Sie
+aimez|liebt, mögt
+avec|mit
+sac|Tasche
+lac|See
+tabac|Tabak
+public|Publikum, öffentlich
+bac|Fähre, Abitur
+sec|trocken
+banc|Bank
+blanc|weiß
+franc|frei, Franken
+chocolat|Schokolade
+orchestre|Orchester
+technique|Technik, technisch
+chronologie|Chronologie
+psychologue|Psychologe
+chœur|Chor
+sandwich|Sandwich
+match|Spiel, Match
+caoutchouc|Kautschuk, Gummi
+homme|Mann
+heure|Stunde, Uhr
+hôtel|Hotel
+hiver|Winter
+haut|hoch
+pain|Brot
+lion|Löwe
+vin|Wein
+plein|voll
+brun|braun
+lundi|Montag
+bon|gut
+nom|Name
+temps|Zeit, Wetter
+enfant|Kind
+bonne|gute (f.), Dienstmädchen
+ami|Freund
+pompier|Feuerwehrmann
+chien|Hund
+mon|mein
+chambre|Zimmer
+bien|gut, gut so
+faim|Hunger
+guerre|Krieg
+guitare|Gitarre
+guide|Führer, Reiseführer
+guichet|Schalter
+fatigue|Müdigkeit
+bateau|Boot, Schiff
+eau|Wasser
+maison|Haus
+vrai|wahr, echt
+faire|machen, tun
+mais|aber
+soeur|Schwester
+toi|du (betont)
+roi|König
+trois|drei
+boire|trinken
+lui|ihm, ihn, er (betont)
+nuit|Nacht
+huit|acht
+puis|dann
+mer|Meer
+fer|Eisen
+cher|teuer, lieb
+hier|gestern
+fier|stolz
+enfer|Hölle
+amer|bitter
+cancer|Krebs
+revolver|Revolver
+papier|Papier
+premier|erster
+dernier|letzter
+léger|leicht
+boulanger|Bäcker
+pullover|Pullover
+femme|Frau, Ehefrau
+ville|Stadt
+mille|tausend
+tranquille|ruhig
+fil|Faden
+il|er
+soleil|Sonne
+feuille|Blatt
+fille|Mädchen, Tochter
+famille|Familie

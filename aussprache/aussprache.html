@@ -16,7 +16,8 @@
   .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
   select, button { font:inherit; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#fff; }
   button { cursor:pointer; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:16px; }
+  .trans { position:absolute; top:10px; right:14px; font-size:.8rem; color:#6b7280; }
+  .card { position:relative; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:16px; }
   .label { color:var(--muted); font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
   .word { font-size:3rem; text-align:center; padding:24px 0; letter-spacing:.02em; min-height:110px; }
   .word .silent { color:var(--silent); }
@@ -61,6 +62,7 @@
 
   <section class="card">
     <div class="label">Wort</div>
+    <div class="trans" id="trans"></div>
     <div class="word" id="word"></div>
     <div class="rule" id="rule"></div>
   </section>
@@ -79,6 +81,7 @@
 <script>
 /* ---------- Daten ---------- */
 const WORDS = ["grand","froid","pied","chaud","tard","sud","nid","trop","beaucoup","loup","champ","sirop","salut","petit","chat","tout","fils","mois","gros","bas","prix","deux","vieux","heureux","nez","riz","chez","assez","cap","chats","amis","livres","maisons","chevaux","bijoux","genoux","bus","amies","petites","tables","femmes","parler","manger","aimer","habiter","chanter","donner","travailler","écouter","regarder","chercher","parlez","aimez","avec","sac","lac","tabac","public","bac","sec","banc","blanc","franc","chocolat","orchestre","technique","chronologie","psychologue","chœur","sandwich","match","caoutchouc","homme","heure","hôtel","hiver","haut","pain","lion","vin","plein","brun","lundi","bon","nom","temps","enfant","bonne","ami","pompier","chien","mon","chambre","bien","faim","guerre","guitare","guide","guichet","fatigue","bateau","eau","maison","vrai","faire","mais","soeur","toi","roi","trois","boire","lui","nuit","huit","puis","mer","fer","cher","hier","fier","enfer","amer","cancer","revolver","papier","premier","dernier","léger","boulanger","pullover","femme","ville","mille","tranquille","fil","il","soleil","feuille","fille","famille"];
+const TRANS = {"grand":"groß","froid":"kalt","pied":"Fuß","chaud":"warm, heiß","tard":"spät","sud":"Süden","nid":"Nest","trop":"zu, zu viel","beaucoup":"viel","loup":"Wolf","champ":"Feld","sirop":"Sirup","salut":"hallo, tschüss","petit":"klein","chat":"Katze","tout":"alles, ganz","fils":"Sohn, Faden","mois":"Monat","gros":"dick, groß","bas":"niedrig, Strumpf","prix":"Preis","deux":"zwei","vieux":"alt","heureux":"glücklich","nez":"Nase","riz":"Reis","chez":"bei, zu Hause bei","assez":"genug, ziemlich","cap":"Kap","chats":"Katzen","amis":"Freunde","livres":"Bücher","maisons":"Häuser","chevaux":"Pferde","bijoux":"Schmuck","genoux":"Knie","bus":"Bus","amies":"Freundinnen","petites":"kleine (Pl., f.)","tables":"Tische","femmes":"Frauen","parler":"sprechen","manger":"essen","aimer":"lieben, mögen","habiter":"wohnen","chanter":"singen","donner":"geben","travailler":"arbeiten","écouter":"zuhören","regarder":"anschauen","chercher":"suchen","parlez":"sprecht, sprechen Sie","aimez":"liebt, mögt","avec":"mit","sac":"Tasche","lac":"See","tabac":"Tabak","public":"Publikum, öffentlich","bac":"Fähre, Abitur","sec":"trocken","banc":"Bank","blanc":"weiß","franc":"frei, Franken","chocolat":"Schokolade","orchestre":"Orchester","technique":"Technik, technisch","chronologie":"Chronologie","psychologue":"Psychologe","chœur":"Chor","sandwich":"Sandwich","match":"Spiel, Match","caoutchouc":"Kautschuk, Gummi","homme":"Mann","heure":"Stunde, Uhr","hôtel":"Hotel","hiver":"Winter","haut":"hoch","pain":"Brot","lion":"Löwe","vin":"Wein","plein":"voll","brun":"braun","lundi":"Montag","bon":"gut","nom":"Name","temps":"Zeit, Wetter","enfant":"Kind","bonne":"gute (f.), Dienstmädchen","ami":"Freund","pompier":"Feuerwehrmann","chien":"Hund","mon":"mein","chambre":"Zimmer","bien":"gut, gut so","faim":"Hunger","guerre":"Krieg","guitare":"Gitarre","guide":"Führer, Reiseführer","guichet":"Schalter","fatigue":"Müdigkeit","bateau":"Boot, Schiff","eau":"Wasser","maison":"Haus","vrai":"wahr, echt","faire":"machen, tun","mais":"aber","soeur":"Schwester","toi":"du (betont)","roi":"König","trois":"drei","boire":"trinken","lui":"ihm, ihn, er (betont)","nuit":"Nacht","huit":"acht","puis":"dann","mer":"Meer","fer":"Eisen","cher":"teuer, lieb","hier":"gestern","fier":"stolz","enfer":"Hölle","amer":"bitter","cancer":"Krebs","revolver":"Revolver","papier":"Papier","premier":"erster","dernier":"letzter","léger":"leicht","boulanger":"Bäcker","pullover":"Pullover","femme":"Frau, Ehefrau","ville":"Stadt","mille":"tausend","tranquille":"ruhig","fil":"Faden","il":"er","soleil":"Sonne","feuille":"Blatt","fille":"Mädchen, Tochter","famille":"Familie"};   // Übersetzungen, oben rechts angezeigt
 const EXC = {"cap":"spoken","bus":"spoken","sud":"spoken","fils":"spoken","huit":"spoken"};          // Endkonsonant: spoken/silent
 const CH_EXC = {"orchestre":"k","psychologue":"k","chœur":"k","sandwich":"tsch","match":"tsch","caoutchouc":"tsch"};     // Laut ch: sch/k/tsch
 const NOMEN = ["mer","fer","cher","hier","fier","hiver","enfer","amer","cancer","revolver","pullover"];      // -er-Wörter, die kein Infinitiv sind
@@ -167,12 +170,15 @@ function analyze(word) {
       if (!isC(w[k - 1]) || !isC(w[k + 1])) continue;
       // Endungen -er, -es, -ez sind schon geregelt
       if (k === n - 2 && /(er|es|ez)$/.test(w)) continue;
-      let before = 0; for (let j = k - 1; j >= 0 && isC(w[j]); j--) before++;
-      let after = 0; for (let j = k + 1; j < n && isC(w[j]); j++) after++;
+      // Konsonantenhäufung: ch zählt als ein Konsonant, doppelte Konsonanten (tt, nn, mm, ll ...) ebenfalls
+      const units = s => { let c = 0; for (let i = 0; i < s.length;) { if (s.substr(i, 2) === 'ch' || s[i] === s[i + 1]) i += 2; else i += 1; c++; } return c; };
+      let bs = k - 1; while (bs >= 0 && isC(w[bs])) bs--;
+      let ae = k + 1; while (ae < n && isC(w[ae])) ae++;
+      const before = units(w.slice(bs + 1, k));
+      const after = units(w.slice(k + 1, ae));
       if (before + after >= 3) {
-        vokals.push({ from: k, to: k, text: 'ö' });
-        kinds.push('schwa');
-        rules.push({ pos: k, text: 'Inneres e wie ö (sonst 3+ Konsonanten)' });
+        kinds.push('drei');
+        rules.push({ pos: k, text: 'Drei-Konsonanten-Regel: e wird nicht stumm (sonst 3+ Konsonanten)' });
         continue;
       }
       if (k >= 2 && k < n - 2 && VOW.includes(w[k - 2]) && VOW.includes(w[k + 2])) {
@@ -373,6 +379,25 @@ function analyze(word) {
   if (uPos.length) rules.push({ pos: uPos[0], text: 'u als ü' });
 
   // Regeln in der Reihenfolge ihres Auftretens im Wort
+  // Grundregel: gesprochenes e in offener Silbe = ö, in geschlossener Silbe = e (nur einfache e, keine anderen Hinweise)
+  {
+    const covered = new Set();
+    const mark = (from, to) => { for (let j = from; j <= to; j++) covered.add(j); };
+    [...vokals, ...ees, ...eus, ...ais, ...aus, ...ous, ...ois, ...uis, ...gus].forEach(x => mark(x.from, x.to));
+    nasals.forEach(x => mark(x.from, x.to));
+    const cutsE = syllableCuts(w);
+    const isCons = c => c !== undefined && !VOW.includes(c);
+    for (let k = 1; k < n - 1; k++) {
+      if (w[k] !== 'e' || st[k] || covered.has(k)) continue;
+      if (VOW.includes(w[k - 1]) || VOW.includes(w[k + 1])) continue;
+      if (!isCons(w[k + 1])) continue;
+      const nextCut = cutsE.find(c => c > k);
+      const closed = nextCut === undefined ? true : nextCut > k + 1;
+      vokals.push({ from: k, to: k, text: closed ? 'e' : 'ö' });
+      kinds.push('schwa');
+      rules.push({ pos: k, text: closed ? 'e in geschlossener Silbe bleibt e' : 'e in offener Silbe: ö' });
+    }
+  }
   const ordered = rules.slice().sort((x, y) => x.pos - y.pos).map(r => r.text);
   return { st, kinds, ch, uPos, nasals, gus, ous, aus, ais, eus, ois, uis, ees, vokals, rules: ordered.filter((x, i) => ordered.indexOf(x) === i) };
 }
@@ -402,10 +427,16 @@ function syllableCuts(w) {
     if (isV(k)) { let e = k; while (e + 1 < n && isV(e + 1)) e++; groups.push([k, e]); k = e + 1; }
     else k++;
   }
+  // Stummes e am Wortende: bildet nur dann eine eigene Silbe, wenn davor 2 oder mehr Konsonanten stehen (ta|ble, or|ches|tre).
+  // Bei einem einzelnen Konsonanten (pe|tite, chose) oder doppelten Konsonanten (bonne) bleibt es an der Vorsilbe.
   if (groups.length > 1) {
-    const a = groups[groups.length - 1][0];
-    const mute = (w.endsWith('e') && a === n - 1) || (w.endsWith('es') && n > 3 && a === n - 2);
-    if (mute) groups.pop();
+    const last = groups[groups.length - 1][0];
+    const prevEnd = groups[groups.length - 2][1];
+    if (w.endsWith('e') && last === n - 1) {
+      const C = w.slice(prevEnd + 1, last);
+      const units = s => { let c = 0; for (let i = 0; i < s.length;) { if (s.substr(i, 2) === 'ch' || s[i] === s[i + 1]) i += 2; else i += 1; c++; } return c; };
+      if (units(C) < 2) groups.pop();
+    } else if (w.endsWith('es') && n > 3 && last === n - 2) groups.pop();
   }
   const cluster = /^[pbcdfgtv][lr]$|^(ch|ph|th|gn)$/;
   const cuts = [];
@@ -446,6 +477,7 @@ function showWord() {
   renderWord(w);
 }
 function renderWord(w) {
+  $('trans').textContent = TRANS[w] || '';
   const a = analyze(w);
   const cuts = syllableCuts(w);
   // Hinweise: jeder bekommt eine Gruppe aus Buchstaben, über der er mittig schwebt
@@ -454,7 +486,7 @@ function renderWord(w) {
   a.vokals.forEach(x => hints.push({ from: x.from, to: x.to, text: x.text, cls: 'acc acc-vokal', combo: true }));
   a.ch.forEach(c => hints.push({ from: c.k, to: c.k + 1, text: c.laut, cls: 'acc acc-ch', combo: true }));
   a.nasals.forEach(x => hints.push({ from: x.from, to: x.to, text: x.hint, cls: 'acc acc-nasal', combo: true }));
-  a.uPos.forEach(k => hints.push({ from: k, to: k, text: 'ü', cls: 'acc' }));
+  a.uPos.forEach(k => hints.push({ from: k, to: k, text: 'ü', cls: 'acc acc-ue', combo: true }));
   // gu vor e/i: Rahmen um gu mit schwebendem g
   a.gus.forEach(x => hints.push({ from: x.from, to: x.to, text: 'g', cls: 'acc acc-gu', combo: true }));
   // ou: Rahmen mit schwebendem u
