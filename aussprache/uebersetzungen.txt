@@ -139,3 +139,7 @@ soleil|Sonne
 feuille|Blatt
 fille|Mädchen, Tochter
 famille|Familie
+qui|wer, der, die, welcher
+quand|wann, wenn
+question|Frage
+quatre|vier

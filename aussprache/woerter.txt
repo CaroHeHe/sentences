@@ -141,3 +141,7 @@ soleil
 feuille
 fille
 famille
+qui
+quand
+question
+quatre
