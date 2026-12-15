@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aussprache Französisch</title>
+<link rel="icon" href="../svo/icon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --border:#cfcabe; --silent:#a4a4aa; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); min-height:100vh;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding:20px; }
+  main { max-width:760px; margin:0 auto; }
+  h1 { font-size:1.6rem; margin:4px 0; }
+  .lead { color:var(--muted); margin:0 0 16px; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
+  select, button { font:inherit; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#fff; }
+  button { cursor:pointer; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:16px; }
+  .label { color:var(--muted); font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+  .word { font-size:3rem; text-align:center; padding:24px 0; letter-spacing:.02em; min-height:110px; }
+  .word .silent { color:var(--silent); }
+  .word .hg { position:relative; display:inline-block; }
+  .word .hg.combo.frame { border:1px solid var(--text); border-radius:6px; padding:.55em 4px 2px; text-align:center; }
+  .word .hg.combo.frame .acc { top:.1em; }
+  .word .hg.combo.wide { min-width:2.6em; }
+  .word .hg.combo.tint { background:rgba(59,125,224,.16); border-radius:6px; padding:.55em 4px 2px; text-align:center; }
+  .word .hg.combo.tint .acc { top:.1em; }
+  .word .sep { color:var(--muted); font-weight:300; margin:0 .03em; }
+  .word .acc { position:absolute; left:50%; top:-.5em; transform:translateX(-50%); font-size:.42em; color:var(--text); font-weight:700; pointer-events:none; white-space:nowrap; }
+  .word .acc-nasal { top:-1.1em; font-size:.4em; }
+  .word .acc-ch { top:-1.1em; font-size:.4em; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; font-size:.95rem; color:var(--muted); }
+  .legend b { font-weight:700; }
+  .rule { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { display:inline-block; border:1px solid var(--border); border-radius:999px; padding:4px 12px; font-size:.9rem; background:#faf9f5; }
+  .rules p { margin:6px 0; line-height:1.5; }
+  @media (max-width:560px) { .word { font-size:2.2rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Aussprache</h1>
+  <p class="lead">Die Regeln werden auf jedes Wort angewendet. Die angewendeten Regeln stehen unter dem Wort.</p>
+  <p class="lead"><a href="../index.html">← Menü</a></p>
+
+  <div class="controls">
+    <label>Regel <select id="group">
+      <option value="all">Alle Regeln</option>
+      <option value="stumm">Stummer Endkonsonant</option>
+      <option value="inf">Infinitiv -er</option>
+      <option value="c">Auslaut c</option>
+      <option value="ch">Laut ch</option>
+    </select></label>
+    <label>Darstellung <select id="style">
+      <option value="frame">Rahmen</option>
+      <option value="tint">Farbe</option>
+    </select></label>
+    <button id="btnNext" type="button">Nächstes Wort</button>
+  </div>
+
+  <section class="card">
+    <div class="label">Wort</div>
+    <div class="word" id="word"></div>
+    <div class="rule" id="rule"></div>
+  </section>
+
+  <section class="card rules">
+    <div class="label">Regeln</div>
+    <p><b>Stummer Endkonsonant:</b> Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal folgt. Typisch sind -d, -p, -s, -t, -x, -z (z. B. salut, grand, trop, nez, prix). Das -s oder -x im Plural wird alleinstehend in der Regel nicht gesprochen. Endung -es: e und s sind stumm.</p>
+    <p><b>Endung -ez:</b> z ist stumm, das e klingt wie é.</p>
+    <p><b>Infinitiv -er:</b> Das -r wird meist nicht gesprochen, das -er klingt wie é.</p>
+    <p><b>Auslaut c:</b> Das c wird gesprochen, außer es folgt auf einen Nasal (n, m). Dann ist es stumm, und der Nasal davor (an, am, en, in, on, un ...) wird im Schild genannt.</p>
+    <p><b>u als ü:</b> u wird als ü gesprochen, außer in ou, eu, au und nach q.</p>
+    <p><b>Laut ch:</b> meist sch, oft k vor l, n, r; selten tsch (Fremdwörter, tch).</p>
+  </section>
+</main>
+
+<script>
+/* ---------- Daten ---------- */
+const WORDS = ["grand","froid","pied","chaud","tard","sud","nid","trop","beaucoup","loup","champ","sirop","salut","petit","chat","tout","fils","mois","gros","bas","prix","deux","vieux","heureux","nez","riz","chez","assez","cap","chats","amis","livres","maisons","chevaux","bijoux","genoux","bus","amies","petites","tables","femmes","parler","manger","aimer","habiter","chanter","donner","travailler","écouter","regarder","chercher","parlez","aimez","avec","sac","lac","tabac","public","bac","sec","banc","blanc","franc","chocolat","orchestre","technique","chronologie","psychologue","chœur","sandwich","match","caoutchouc","homme","heure","hôtel","hiver","haut","pain","lion","vin","plein","brun","lundi","bon","nom","temps","enfant","bonne","ami","pompier","chien","mon","chambre","bien","faim","guerre","guitare","guide","guichet","fatigue","bateau","eau","maison","vrai","faire","mais","soeur","toi","roi","trois","boire","lui","nuit","huit","puis","mer","fer","cher","hier","fier","enfer","amer","cancer","revolver","papier","premier","dernier","léger","boulanger","pullover","femme","ville","mille","tranquille","fil","il","soleil","feuille","fille","famille"];
+const EXC = {"cap":"spoken","bus":"spoken","sud":"spoken","fils":"spoken","huit":"spoken"};          // Endkonsonant: spoken/silent
+const CH_EXC = {"orchestre":"k","psychologue":"k","chœur":"k","sandwich":"tsch","match":"tsch","caoutchouc":"tsch"};     // Laut ch: sch/k/tsch
+const NOMEN = ["mer","fer","cher","hier","fier","hiver","enfer","amer","cancer","revolver","pullover"];      // -er-Wörter, die kein Infinitiv sind
+const LETTERS = {"fils":"l"};
+const REASON = {"cap":"stammt aus dem Okzitanischen (Süden Frankreichs)","bus":"modernes Lehrwort","sud":"aus einer germanischen Sprache (Altenglisch) entlehnt","orchestre":"altgriechisch","psychologue":"altgriechisch","chœur":"altgriechisch","sandwich":"Fremdwort aus dem Englischen","match":"Fremdwort aus dem Englischen","caoutchouc":"Fremdwort aus dem Quechua","fils":"Aussprache historisch vereinfacht, Schreibweise blieb","donner":"nn","homme":"mm","bonne":"nn","huit":"Zahl acht: t wird gesprochen, wenn es allein steht oder vor einem Vokal (Liaison)","mer":"Einsilbig","fer":"Einsilbig","cher":"Einsilbig","hier":"Einsilbig","fier":"Einsilbig","hiver":"Nomen, auf -ver","enfer":"Nomen, auf -fer","amer":"Adjektiv","cancer":"Nomen","revolver":"Nomen, aus dem Englischen","femme":"a aus dem Altfranzösischen (fame), Schreibweise mit e","pullover":"direkter Anglizismus","femmes":"a aus dem Altfranzösischen (fame), Schreibweise mit e","ville":"Ausnahme vom l mouillé","mille":"Ausnahme vom l mouillé","tranquille":"Ausnahme vom l mouillé","fil":"Ausnahme vom l mouillé","il":"Ausnahme vom l mouillé"};
+const ORAL = ["donner","homme","bonne"];
+const VOKAL = {"femme":{"from":"e","to":"a"},"femmes":{"from":"e","to":"a"}};
+const LNORMAL = ["ville","mille","tranquille","fil","il"];
+const EINS_E = ['le', 'je', 'me', 'te', 'se', 'que'];  // einsilbige Wörtchen: e wird als ö gesprochen  // Ausnahme vom l mouillé: normales l     // Ausnahme: ein Buchstabe wird anders gesprochen (z. B. e wie a)      // Wörter mit mm/nn: Vokal davor bleibt oral    // Begründung je Ausnahme  // Buchstaben, die im Wort stumm sind (z. B. l in fils)
+
+/* ---------- Regeln ----------
+   Die Regeln werden nur über die Wortform angewendet. Ergebnis:
+   st: je Buchstabe 'silent', 'spoken', 'nasal' oder null
+   kinds: welche Regeln gelten (inf, stumm, es, ez, c, ch)
+   ch: Positionen des ch mit Laut
+   rules: Text für die Anzeige */
+const VOW = 'aeiouy';
+function analyze(word) {
+  const w = word.toLowerCase();
+  const n = w.length;
+  const last = n - 1;
+  const st = Array(n).fill(null);
+  const kinds = [];
+  const rules = [];
+  const nasals = [];
+  const gus = [];
+  const ous = [];
+  const aus = [];
+  const ais = [];
+  const eus = [];
+  const ees = [];   // -er / -ez: Rahmen mit é
+  const vokals = []; // Ausnahme: Buchstabe wird als anderer Laut gesprochen
+  const ois = [];
+  const uis = [];
+  const ex = EXC[w];
+  const oralEx = ORAL.includes(w);
+
+  // Stummes h am Wortanfang
+  if (w[0] === 'h') {
+    st[0] = 'silent';
+    kinds.push('h');
+    rules.push({ pos: 0, text: 'Stummes h am Anfang' });
+  }
+
+  if (w.endsWith('er') && NOMEN.includes(w)) {
+    const silben = (w.match(/[aeiouyàâäéèêëîïôöùûüœ]+/g) || []).length;
+    vokals.push({ from: last - 1, to: last, text: 'er' });   // Rahmen mit Annotation er
+    kinds.push('nomen');
+    rules.push({ pos: last - 1, text: 'Ausnahme: er gesprochen (' + REASON[w] + ')' });
+  } else if (w.endsWith('er') && n > 2) {
+    ees.push({ from: last - 1, to: last });   // -er bleibt schwarz, Rahmen mit é
+    kinds.push('inf'); rules.push({ pos: last - 1, text: 'Endung -er: er wie é, r stumm' });
+  } else if (w.endsWith('ez')) {
+    ees.push({ from: last - 1, to: last });   // -ez bleibt schwarz, Rahmen mit é
+    kinds.push('ez'); rules.push({ pos: last - 1, text: 'Endung -ez: ez wie é, z stumm' });
+  } else if (w.endsWith('es') && n > 3) {
+    st[last - 1] = 'silent';
+    st[last] = 'silent';
+    kinds.push('es'); rules.push({ pos: last - 1, text: 'Endung -es: stumm' });
+  } else if (w.endsWith('c')) {
+    const nasal = /[nm]/.test(w[last - 1] || '');
+    st[last] = nasal ? 'silent' : 'spoken';
+    kinds.push('c');
+    if (nasal) {
+      st[last - 1] = 'nasal';
+      if (last >= 2 && VOW.includes(w[last - 2])) st[last - 2] = 'nasal';
+      rules.push({ pos: VOW.includes(w[last - 2] || '') ? last - 2 : last - 1, text: 'Auslaut c nach Nasal: stumm' });
+    } else rules.push({ pos: last, text: 'Auslaut c: gesprochen' });
+  } else if ('dpstxz'.includes(w[last])) {
+    // Alle Endkonsonanten d, p, s, t, x, z am Schluss sind stumm (z. B. -ts in chats)
+    // Ausnahme "spoken": der Endkonsonant wird gesprochen, dann gilt die Regel nicht
+    if (ex !== 'spoken' && !w.endsWith('ez')) {
+      let j = last;
+      while (j >= 0 && 'dpstxz'.includes(w[j])) { st[j] = 'silent'; j--; }
+      const end = w.slice(j + 1);
+      kinds.push('stumm');
+      rules.push({ pos: j + 1, text: (end.length > 1 ? 'Stumme Endkonsonanten: -' : 'Stummer Endkonsonant: -') + end });
+    }
+  }
+
+  // Inneres e zwischen Konsonanten: ö, wenn Weglassen 3+ Konsonanten ergäbe; sonst stumm, wenn Vokal davor und danach (samedi)
+  const isC = c => c !== undefined && !VOW.includes(c);
+  if (!VOKAL[w] && !EINS_E.includes(w)) {
+    for (let k = 1; k < n - 1; k++) {
+      if (w[k] !== 'e' || st[k]) continue;
+      if (!isC(w[k - 1]) || !isC(w[k + 1])) continue;
+      // Endungen -er, -es, -ez sind schon geregelt
+      if (k === n - 2 && /(er|es|ez)$/.test(w)) continue;
+      let before = 0; for (let j = k - 1; j >= 0 && isC(w[j]); j--) before++;
+      let after = 0; for (let j = k + 1; j < n && isC(w[j]); j++) after++;
+      if (before + after >= 3) {
+        vokals.push({ from: k, to: k, text: 'ö' });
+        kinds.push('schwa');
+        rules.push({ pos: k, text: 'Inneres e wie ö (sonst 3+ Konsonanten)' });
+        continue;
+      }
+      if (k >= 2 && k < n - 2 && VOW.includes(w[k - 2]) && VOW.includes(w[k + 2])) {
+        st[k] = 'silent';
+        kinds.push('stumm');
+        rules.push({ pos: k, text: 'Wortinneres: e stumm (schneller Sprechfluss)' });
+      }
+    }
+  }
+  // e als ö: einsilbige Wörtchen (le, je, me, te, se, que)
+  if (EINS_E.includes(w)) {
+    const p = w.lastIndexOf('e');
+    vokals.push({ from: p, to: p, text: 'ö' });
+    kinds.push('schwa');
+    rules.push({ pos: p, text: 'Einsilbiges Wort: e wie ö' });
+  }
+  // Regel 9: unbetontes e am Wortende ist stumm (einsilbige Wörtchen bleiben gesprochen)
+  if (w.endsWith('e') && n > 2 && !EINS_E.includes(w)) {
+    st[last] = 'silent';
+    kinds.push('stumm');
+    rules.push({ pos: last, text: 'Stummes e am Wortende' });
+  }
+
+  // Buchstaben-Ausnahme: diese Buchstaben sind im Wort stumm
+  if (LETTERS[w]) {
+    for (let k = 0; k < n; k++) {
+      if (LETTERS[w].includes(w[k])) st[k] = 'silent';
+    }
+    rules.push({ pos: w.indexOf(LETTERS[w][0]), text: 'Ausnahme: ' + LETTERS[w].split('').join(', ') + ' stumm (' + REASON[w] + ')' });
+  }
+
+  // Ausnahme für den Endkonsonanten
+  if ((ex === 'spoken' || ex === 'silent') && n > 0) {
+    st[last] = ex;
+    rules.push({ pos: last, text: 'Ausnahme: Endung ' + (ex === 'spoken' ? 'gesprochen' : 'stumm') + ' (' + REASON[w] + ')' });
+  }
+
+  // ch: sch, k (vor l, n, r) oder tsch (tch); Ausnahmen überschreiben
+  const ch = [];
+  for (let k = 0; k < n - 1; k++) {
+    if (w[k] === 'c' && w[k + 1] === 'h') {
+      let laut;
+      if (k > 0 && w[k - 1] === 't') laut = 'tsch';
+      else if (/[lnr]/.test(w[k + 2] || '')) laut = 'k';
+      else laut = 'sch';
+      if (CH_EXC[w]) laut = CH_EXC[w];
+      const chText = CH_EXC[w] ? ' (Ausnahme: ' + REASON[w] + ')' : '';
+      ch.push({ k, laut });
+      kinds.push('ch');
+      const CH_TEXT = {
+        sch: 'ch: sch (normal)',
+        k: 'ch: k (griechische Wörter, oder l, n, r nach ch)',
+        tsch: 'ch: tsch (fast nur bei Fremdwörtern)'
+      };
+      rules.push({ pos: k, text: CH_TEXT[laut] + chText });
+    }
+  }
+
+  // Nasalvokal: Vokal vor n oder m, wenn n/m am Wortende steht oder vor einem anderen Konsonanten.
+  // Folgt ein Vokal oder nn/mm, bleibt der Vokal oral.
+  // l mouillé (Regel 15): -il / -ill- nach Vokal: i stumm, ll wird j. -ille nach Konsonant: ij.
+  if (!LNORMAL.includes(w)) {
+    for (let k = 1; k < n - 1; k++) {
+      if (w[k] !== 'i' || w[k + 1] !== 'l') continue;
+      const lEnd = w[k + 2] === 'l' ? k + 2 : k + 1;
+      if (VOW.includes(w[k - 1])) {
+        st[k] = 'silent';
+        vokals.push({ from: k, to: lEnd, text: 'j' });
+        kinds.push('lmouille');
+        rules.push({ pos: k + 1, text: 'l mouillé: ' + (lEnd > k + 1 ? 'll' : 'l') + ' wird j, i stumm' });
+      } else if (lEnd === k + 2 && w.endsWith('ille') && k + 2 === n - 2) {
+        vokals.push({ from: k, to: lEnd, text: 'ij' });
+        kinds.push('lmouille');
+        rules.push({ pos: k, text: 'l mouillé: -ille wie ij' });
+      }
+    }
+  }
+  if (LNORMAL.includes(w)) {
+    const p = w.indexOf('l');
+    kinds.push('lnormal');
+    rules.push({ pos: p, text: 'Ausnahme: l normal (' + REASON[w] + ')' });
+  }
+  if (VOKAL[w]) {
+    const p = w.indexOf(VOKAL[w].from);   // erster Treffer: e vor mm
+    if (p >= 0) {
+      vokals.push({ from: p, to: p, text: VOKAL[w].to });
+      kinds.push('vokal');
+      rules.push({ pos: p, text: 'Ausnahme: ' + VOKAL[w].from + ' wird ' + VOKAL[w].to + ' gesprochen (' + REASON[w] + ')' });
+    }
+  }
+  if (oralEx) {
+    const p = w.search(/nn|mm/);
+    kinds.push('oral');
+    rules.push({ pos: p, text: 'Ausnahme: Vokal offen, kein Nasal wegen ' + REASON[w] + ' (nn/mm gesprochen)' });
+  }
+  const cutsHere = syllableCuts(w);
+  for (let k = 1; k < n; k++) {
+    if (w[k] !== 'n' && w[k] !== 'm') continue;
+    const next = w[k + 1];
+    const endsHere = k === n - 1;
+    const beforeCons = next !== undefined && !VOW.includes(next) && next !== 'n' && next !== 'm';
+    if (!(endsHere || beforeCons)) continue;
+    if (!VOW.includes(w[k - 1])) continue;
+    // n/m in einer neuen Silbe: Vokal bleibt oral (z. B. ami)
+    if (cutsHere.includes(k)) continue;
+    // Vokalbeginn: ai, ei (ain, ein, aim, eim) gehören zum Nasal
+    let s0 = k - 1;
+    if (w[k - 1] === 'i' && k >= 2 && 'ae'.includes(w[k - 2])) s0 = k - 2;
+    for (let j = s0; j < k; j++) st[j] = 'nasal';
+    st[k] = 'nasal';   // n/m bleibt schwarz
+    const group = w.slice(s0, k + 1);
+    kinds.push('nasal');
+    rules.push({ pos: s0, text: 'Nasalvokal: ' + group });
+    nasals.push({ from: s0, to: k, hint: nasalHint(w, s0, k) });
+  }
+
+  // ui wird als üi gesprochen; das u gehört dann zu ui (kein eigenes ü). Stummes u (gu) bleibt aus.
+  for (let k = 0; k < n - 1; k++) {
+    if (w.substr(k, 2) === 'ui' && !(k > 0 && w[k - 1] === 'g') && w[k + 2] !== 'l' && st[k] !== 'nasal') {
+      uis.push({ from: k, to: k + 1 });
+      kinds.push('ui');
+      rules.push({ pos: k, text: 'ui wird üi' });
+      k += 1;
+    }
+  }
+
+  // oi wird als oa gesprochen (wie in Koala)
+  for (let k = 0; k < n - 1; k++) {
+    if (w.substr(k, 2) === 'oi') {
+      ois.push({ from: k, to: k + 1 });
+      kinds.push('oi');
+      rules.push({ pos: k, text: 'oi wird oa (wie in Koala)' });
+      k += 1;
+    }
+  }
+
+  // eu, œu und oeu werden als ö gesprochen (wie in schön, Hölle, bœuf)
+  for (let k = 0; k < n - 1; k++) {
+    if (w.substr(k, 3) === 'oeu') {
+      eus.push({ from: k, to: k + 2 });
+      kinds.push('eu');
+      rules.push({ pos: k, text: 'oeu wird ö (wie in bœuf)' });
+      k += 2;
+      continue;
+    }
+    const pair = w.substr(k, 2);
+    if (pair === 'eu' || pair === 'œu') {
+      eus.push({ from: k, to: k + 1 });
+      kinds.push('eu');
+      rules.push({ pos: k, text: 'eu/œu wird ö (wie in schön)' });
+      k += 1;
+    }
+  }
+
+  // ai und ei werden als offenes ä gesprochen (wie in Bär); Nasale (ain, ein) bleiben beim Nasal-Hinweis
+  for (let k = 0; k < n - 1; k++) {
+    const pair = w.substr(k, 2);
+    if ((pair === 'ai' || pair === 'ei') && st[k] !== 'nasal' && st[k + 1] !== 'nasal' && w[k + 2] !== 'l') {
+      ais.push({ from: k, to: k + 1 });
+      kinds.push('ai');
+      rules.push({ pos: k, text: 'ai/ei wird offenes ä (wie in Bär)' });
+      k += 1;
+    }
+  }
+
+  // au und eau werden als geschlossenes o gesprochen: Rahmen mit schwebendem o
+  for (let k = 0; k < n; ) {
+    if (w.substr(k, 3) === 'eau') { aus.push({ from: k, to: k + 2 }); kinds.push('au'); rules.push({ pos: k, text: 'eau/au wird o gesprochen (wie in Boot)' }); k += 3; }
+    else if (w.substr(k, 2) === 'au') { aus.push({ from: k, to: k + 1 }); kinds.push('au'); rules.push({ pos: k, text: 'eau/au wird o gesprochen (wie in Boot)' }); k += 2; }
+    else k++;
+  }
+
+  // ou wird als u gesprochen: Rahmen um ou mit schwebendem u
+  for (let k = 0; k < n - 1; k++) {
+    if (w[k] === 'o' && w[k + 1] === 'u') {
+      ous.push({ from: k, to: k + 1 });
+      kinds.push('ou');
+      rules.push({ pos: k, text: 'ou wird u gesprochen (wie in Buch)' });
+    }
+  }
+
+  // gu vor e oder i: das u ist stumm und macht das g hart (Garten)
+  for (let k = 1; k < n - 1; k++) {
+    if (w[k] === 'u' && w[k - 1] === 'g' && 'eiéèêy'.includes(w[k + 1])) {
+      st[k] = 'silent';
+      kinds.push('gu');
+      gus.push({ from: k - 1, to: k });
+      rules.push({ pos: k, text: 'gu vor e/i: u stumm (g hart)' });
+    }
+  }
+
+  // u als ü, außer in ou, eu, au und nach q
+  const uPos = [];
+  for (let k = 0; k < n; k++) {
+    // u im Nasal (un, um) ist kein ü
+    if (w[k] === 'u' && st[k] !== 'nasal' && st[k] !== 'silent' && w[k + 1] !== 'i' && !(k > 0 && 'oeaqœ'.includes(w[k - 1]))) uPos.push(k);
+  }
+  if (uPos.length) rules.push({ pos: uPos[0], text: 'u als ü' });
+
+  // Regeln in der Reihenfolge ihres Auftretens im Wort
+  const ordered = rules.slice().sort((x, y) => x.pos - y.pos).map(r => r.text);
+  return { st, kinds, ch, uPos, nasals, gus, ous, aus, ais, eus, ois, uis, ees, vokals, rules: ordered.filter((x, i) => ordered.indexOf(x) === i) };
+}
+
+/* ---------- Nasale: Lautangabe über dem Nasalvokal ----------
+   o(ng): on, om | a(ng): an, am, en, em | ä(ng): in, im, ain, aim, ein, eim, yn, ym, en nach i/é/y | ö(ng): un, um */
+function nasalHint(w, s0, k) {
+  const g = w.slice(s0, k + 1);
+  if (g === 'on' || g === 'om') return 'o(ng)';
+  if (g === 'un' || g === 'um') return 'ö(ng)';
+  if (['in', 'im', 'ain', 'aim', 'ein', 'eim', 'yn', 'ym'].includes(g)) return 'ä(ng)';
+  if (g === 'en' || g === 'em') return s0 > 0 && 'iéy'.includes(w[s0 - 1]) ? 'ä(ng)' : 'a(ng)';
+  if (g === 'an' || g === 'am') return 'a(ng)';
+  return '';
+}
+
+/* ---------- Silben ----------
+   Heuristik: Vokalgruppen sind Silbenkerne. Ein stummes e am Wortende (und stummes es) bildet keine Silbe.
+   Zwischen zwei Kernen: ein Konsonant geht zur nächsten Silbe; bei zwei oder mehr Konsonanten
+   bleibt der letzte Konsonant (oder die Gruppe pl, bl, cl, fl, gl, pr, br, cr, dr, fr, gr, tr, vr, ch, ph, th, gn)
+   bei der nächsten Silbe. Gibt die Start-Positionen einer neuen Silbe zurück. */
+function syllableCuts(w) {
+  const n = w.length;
+  const isV = k => 'aeiouyàâéèêëîïôùûœ'.includes(w[k]) && !(w[k] === 'u' && k > 0 && w[k - 1] === 'q');
+  const groups = [];
+  for (let k = 0; k < n; ) {
+    if (isV(k)) { let e = k; while (e + 1 < n && isV(e + 1)) e++; groups.push([k, e]); k = e + 1; }
+    else k++;
+  }
+  if (groups.length > 1) {
+    const a = groups[groups.length - 1][0];
+    const mute = (w.endsWith('e') && a === n - 1) || (w.endsWith('es') && n > 3 && a === n - 2);
+    if (mute) groups.pop();
+  }
+  const cluster = /^[pbcdfgtv][lr]$|^(ch|ph|th|gn)$/;
+  const cuts = [];
+  for (let g = 0; g < groups.length - 1; g++) {
+    const a = groups[g][1] + 1, b = groups[g + 1][0];
+    const C = w.slice(a, b);
+    let cut;
+    if (C.length === 0) cut = b;
+    else if (C.length === 1) cut = a;
+    else if (C.length === 2) cut = cluster.test(C) ? a : a + 1;
+    else cut = cluster.test(C.slice(-2)) ? b - 2 : b - 1;
+    cuts.push(cut);
+  }
+  return cuts;
+}
+
+/* ---------- Anzeige ---------- */
+const $ = id => document.getElementById(id);
+let lastWord = null;
+
+function groupMatches(kinds, g) {
+  if (g === 'all') return true;
+  if (g === 'stumm') return kinds.some(k => k === 'stumm' || k === 'es' || k === 'ez');
+  return kinds.includes(g);
+}
+function groupMatches(kinds, g) {
+  if (g === 'all') return true;
+  if (g === 'stumm') return kinds.some(k => k === 'stumm' || k === 'es' || k === 'ez');
+  return kinds.includes(g);
+}
+function showWord() {
+  const g = $('group').value;
+  const pool = WORDS.filter(x => groupMatches(analyze(x).kinds, g));
+  if (!pool.length) { $('word').textContent = ''; $('rule').textContent = 'Keine Wörter für diese Regel.'; return; }
+  let w = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && w === lastWord) w = pool[(pool.indexOf(w) + 1) % pool.length];
+  lastWord = w;
+  renderWord(w);
+}
+function renderWord(w) {
+  const a = analyze(w);
+  const cuts = syllableCuts(w);
+  // Hinweise: jeder bekommt eine Gruppe aus Buchstaben, über der er mittig schwebt
+  const hints = [];
+  a.ees.forEach(x => hints.push({ from: x.from, to: x.to, text: 'é -> e', cls: 'acc acc-ee', combo: true }));
+  a.vokals.forEach(x => hints.push({ from: x.from, to: x.to, text: x.text, cls: 'acc acc-vokal', combo: true }));
+  a.ch.forEach(c => hints.push({ from: c.k, to: c.k + 1, text: c.laut, cls: 'acc acc-ch', combo: true }));
+  a.nasals.forEach(x => hints.push({ from: x.from, to: x.to, text: x.hint, cls: 'acc acc-nasal', combo: true }));
+  a.uPos.forEach(k => hints.push({ from: k, to: k, text: 'ü', cls: 'acc' }));
+  // gu vor e/i: Rahmen um gu mit schwebendem g
+  a.gus.forEach(x => hints.push({ from: x.from, to: x.to, text: 'g', cls: 'acc acc-gu', combo: true }));
+  // ou: Rahmen mit schwebendem u
+  a.ous.forEach(x => hints.push({ from: x.from, to: x.to, text: 'u', cls: 'acc acc-ou', combo: true }));
+  // au / eau: Rahmen mit schwebendem o
+  a.aus.forEach(x => hints.push({ from: x.from, to: x.to, text: 'o', cls: 'acc acc-au', combo: true }));
+  // ai / ei: Rahmen mit schwebendem ä
+  a.ais.forEach(x => hints.push({ from: x.from, to: x.to, text: w.substr(x.from, 2) === 'ai' ? 'ä/e' : 'ä', cls: 'acc acc-ai', combo: true }));
+  // eu / œu: Rahmen mit schwebendem ö
+  a.eus.forEach(x => hints.push({ from: x.from, to: x.to, text: 'ö', cls: 'acc acc-eu', combo: true }));
+  // oi: Rahmen mit schwebendem oa
+  a.ois.forEach(x => hints.push({ from: x.from, to: x.to, text: 'oa/ua', cls: 'acc acc-oi', combo: true }));
+  // ui: Rahmen mit schwebendem üi
+  a.uis.forEach(x => hints.push({ from: x.from, to: x.to, text: 'üi', cls: 'acc acc-ui', combo: true }));
+  const startAt = new Map();
+  hints.forEach(h => { if (!startAt.has(h.from)) startAt.set(h.from, h); });
+
+  const el = $('word');
+  el.textContent = '';
+  const letter = (idx, parent) => {
+    const span = document.createElement('span');
+    span.textContent = w[idx];
+    if (a.st[idx]) span.className = a.st[idx];
+    parent.appendChild(span);
+  };
+  let k = 0;
+  while (k < w.length) {
+    if (cuts.includes(k) && k > 0) {
+      const sep = document.createElement('span');
+      sep.className = 'sep';
+      sep.textContent = '|';
+      el.appendChild(sep);
+    }
+    const h = startAt.get(k);
+    if (h) {
+      const wrap = document.createElement('span');
+      wrap.className = 'hg' + (h.combo ? ' combo ' + $('style').value + (h.text && h.text.length > 3 ? ' wide' : '') : '');
+      for (let j = h.from; j <= h.to; j++) letter(j, wrap);
+      if (h.text) {
+        const acc = document.createElement('span');
+        acc.className = h.cls;
+        acc.textContent = h.text;
+        wrap.appendChild(acc);
+      }
+      el.appendChild(wrap);
+      k = h.to + 1;
+    } else {
+      letter(k, el);
+      k++;
+    }
+  }
+  // Angewendete Regeln als Schilder
+  const box = $('rule');
+  box.textContent = '';
+  if (!a.rules.length) {
+    const none = document.createElement('span');
+    none.className = 'chip';
+    none.textContent = 'Keine Regel angewendet';
+    box.appendChild(none);
+  }
+  a.rules.forEach(r => {
+    const chip = document.createElement('span');
+    chip.className = 'chip';
+    chip.textContent = r;
+    box.appendChild(chip);
+  });
+}
+
+$('btnNext').addEventListener('click', showWord);
+$('group').addEventListener('change', showWord);
+$('style').addEventListener('change', () => { if (lastWord) renderWord(lastWord); });
+showWord();
+</script>
+</body>
+</html>

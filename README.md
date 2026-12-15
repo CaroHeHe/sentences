@@ -20,6 +20,11 @@ Die Wörter werden als Bubbles angezeigt und per Drag & Drop (Maus, Touch, Stift
 | `pronomen/objektpronomen.html` | Übung Objektpronomen: Pronomen (Akkusativ oder Dativ) ersetzt das Objekt |
 | `pronomen/akkusativ-beispiele.txt` | Beispielsätze Akkusativ (le, la, les) |
 | `pronomen/dativ-beispiele.txt` | Beispielsätze Dativ mit à (lui, leur), nur Personen |
+| `aussprache/aussprache.html` | Übung Aussprache: Endungen werden nach den Regeln eingefärbt |
+| `aussprache/regeln.md` | Ausspracheregeln und Vorgehen für neue Wörter und Texte |
+| `aussprache/woerter.txt`, `aussprache/ausnahmen.txt` | Wortliste der Übung und Ausnahmen (Regeln stehen in regeln.md) |
+| `pronomen/satzbau.html` | Übung Satzbau: deutscher Satz, Subjekt-, Objektpronomen und konjugiertes Verb per Bubbles |
+| `pronomen/satzbau.txt` | Sätze für die Satzbau-Übung: Deutsch\|Subjekt\|Objektpronomen\|Verb |
 | `pronomen/kapitel_1-3.txt` | Sätze aus Nomen und Verben aus Kapitel 1–3, Akkusativ und Dativ (erzeugt, Webserver nötig) |
 | `svo/manifest.webmanifest`, `svo/sw.js`, `svo/icon.svg` | Installation als App und Offline-Betrieb (Hauptversion) |
 

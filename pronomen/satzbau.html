@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satzbau mit Pronomen Französisch</title>
+<link rel="icon" href="../svo/icon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --border:#cfcabe;
+          --violet:#8e44ad; --obj:#3b7de0; --verb:#2f9e6a; --bad:#d9423a; --good:#2f9e6a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); min-height:100vh;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding:20px; }
+  main { max-width:760px; margin:0 auto; }
+  h1 { font-size:1.6rem; margin:4px 0 4px; }
+  .lead { color:var(--muted); margin:0 0 16px; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
+  button { font:inherit; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#fff; cursor:pointer; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:16px; }
+  .label { color:var(--muted); font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+  .de { font-size:1.45rem; }
+  .line { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .field { min-width:130px; min-height:58px; border:2px dashed var(--border); border-radius:14px;
+           display:flex; align-items:center; justify-content:center; padding:4px 8px; transition:border-color .15s; }
+  .field.subj, .field.verb { border:2px solid var(--violet); }
+  .field.over { border-style:solid; border-color:var(--text); }
+  .field.ok { border:2px solid var(--good); }
+  .field.bad { border:2px solid var(--bad); }
+  .field .empty { color:var(--muted); font-size:.9rem; }
+  .pool { display:flex; flex-wrap:wrap; gap:10px; min-height:52px; margin-bottom:12px; }
+  .bubble { display:inline-block; background:#fff; border:2px solid var(--obj); border-radius:999px;
+            padding:8px 16px; font-size:1.15rem; cursor:grab; user-select:none; touch-action:none; box-shadow:0 2px 0 rgba(0,0,0,.06); }
+  .bubble.subj { border-color:var(--violet); }
+  .bubble.verb { border-color:var(--verb); }
+  .ghost { position:fixed; pointer-events:none; z-index:50; opacity:.9; transform:translate(-50%,-50%); }
+  .sentences { line-height:1.7; font-size:1.1rem; padding-left:1.4em; margin:0 0 10px; }
+  dialog { border:none; border-radius:16px; padding:20px; max-width:420px; width:calc(100% - 32px); box-shadow:0 10px 30px rgba(0,0,0,.2); }
+  dialog::backdrop { background:rgba(0,0,0,.35); }
+  .confirm-text { font-size:1.35rem; font-weight:700; margin:6px 0 0; }
+  .feedback { min-height:1.4em; font-weight:700; margin-top:12px; }
+  .feedback.ok { color:var(--good); }
+  .feedback.bad { color:var(--bad); }
+  .hint { color:var(--muted); font-size:.9rem; margin-top:6px; }
+  @media (max-width:560px) { .de { font-size:1.2rem; } .field { min-width:100px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Satzbau mit Pronomen</h1>
+  <p class="lead">Ersetze das Objekt durch ein Pronomen und setze das konjugierte Verb ein.</p>
+  <p class="lead"><a href="../index.html">← Menü</a></p>
+
+  <div class="controls">
+    <button id="btnNew" type="button">Neuer Satz</button>
+  </div>
+
+  <section class="card">
+    <div class="label">Deutsch</div>
+    <div class="de" id="de"></div>
+  </section>
+
+  <section class="card">
+    <div class="label">Eingeben</div>
+    <div class="line" id="line"></div>
+    <div class="feedback" id="feedback"></div>
+    <p class="hint">Bubbles in die Felder ziehen oder antippen. Ein Feld leeren: Bubble antippen.</p>
+  </section>
+
+  <section class="card">
+    <div class="label">Subjekt</div>
+    <div class="pool" id="poolSubj"></div>
+    <div class="label">Objekt</div>
+    <div class="pool" id="poolObj"></div>
+    <div class="label">Verb</div>
+    <div class="pool" id="poolVerb"></div>
+  </section>
+
+  <section class="card">
+    <div class="label">Richtige Sätze (<span id="count">0</span>)</div>
+    <ol class="sentences" id="sentences"></ol>
+    <p><button id="btnClear" type="button">Liste leeren</button></p>
+  </section>
+</main>
+
+<dialog id="confirmDlg">
+  <p class="hint">Richtig!</p>
+  <p id="confirmText" class="confirm-text"></p>
+</dialog>
+
+<script>
+/* ---------- Daten ---------- */
+const DATA = [{"de":"Ich sehe dich.","subj":"je","obj":"te","verb":"vois","forms":["vois","voit","voyons","voyez","voient"]},{"de":"Du hörst mich.","subj":"tu","obj":"me","verb":"entends","forms":["entends","entend","entendons","entendez","entendent"]},{"de":"Ich liebe dich.","subj":"je","obj":"te","verb":"aime","forms":["aime","aimes","aimons","aimez","aiment"]},{"de":"Er liebt die Frau.","subj":"il","obj":"la","verb":"aime","forms":["aime","aimes","aimons","aimez","aiment"]},{"de":"Die Frau kennt ihn.","subj":"elle","obj":"le","verb":"connaît","forms":["connais","connaît","connaissons","connaissez","connaissent"]},{"de":"Wir sehen euch.","subj":"nous","obj":"vous","verb":"voyons","forms":["vois","voit","voyons","voyez","voient"]},{"de":"Ihr kennt uns.","subj":"vous","obj":"nous","verb":"connaissez","forms":["connais","connaît","connaissons","connaissez","connaissent"]},{"de":"Die Frauen sehen uns.","subj":"elles","obj":"nous","verb":"voient","forms":["vois","voit","voyons","voyez","voient"]},{"de":"Die Männer hören die Kinder.","subj":"ils","obj":"les","verb":"entendent","forms":["entends","entend","entendons","entendez","entendent"]},{"de":"Man sieht dich.","subj":"on","obj":"te","verb":"voit","forms":["vois","voit","voyons","voyez","voient"]},{"de":"Ich antworte dir.","subj":"je","obj":"te","verb":"réponds","forms":["réponds","répond","répondons","répondez","répondent"]},{"de":"Du antwortest mir.","subj":"tu","obj":"me","verb":"réponds","forms":["réponds","répond","répondons","répondez","répondent"]},{"de":"Er antwortet ihr.","subj":"il","obj":"lui","verb":"répond","forms":["réponds","répond","répondons","répondez","répondent"]},{"de":"Sie schreibt ihnen.","subj":"elle","obj":"leur","verb":"écrit","forms":["écris","écrit","écrivons","écrivez","écrivent"]},{"de":"Wir schreiben euch.","subj":"nous","obj":"vous","verb":"écrivons","forms":["écris","écrit","écrivons","écrivez","écrivent"]},{"de":"Ihr sprecht mit mir.","subj":"vous","obj":"me","verb":"parlez","forms":["parle","parles","parlons","parlez","parlent"]},{"de":"Ich nehme die Tasche.","subj":"je","obj":"la","verb":"prends","forms":["prends","prend","prenons","prenez","prennent"]},{"de":"Wir kaufen das Buch.","subj":"nous","obj":"le","verb":"achetons","forms":["achète","achètes","achetons","achetez","achètent"]},{"de":"Er hört dich.","subj":"il","obj":"te","verb":"entend","forms":["entends","entend","entendons","entendez","entendent"]},{"de":"Die Männer hören mich.","subj":"ils","obj":"me","verb":"entendent","forms":["entends","entend","entendons","entendez","entendent"]},{"de":"Ich sehe die Kinder.","subj":"je","obj":"les","verb":"vois","forms":["vois","voit","voyons","voyez","voient"]},{"de":"Wir sehen die Frau.","subj":"nous","obj":"la","verb":"voyons","forms":["vois","voit","voyons","voyez","voient"]},{"de":"Du liebst den Mann.","subj":"tu","obj":"le","verb":"aimes","forms":["aime","aimes","aimons","aimez","aiment"]},{"de":"Sie nimmt den Zug.","subj":"elle","obj":"le","verb":"prend","forms":["prends","prend","prenons","prenez","prennent"]}];
+const SUBJ = ['je', 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles'];
+const OBJ = ['me', "m'", 'te', "t'", 'le', "l'", 'la', 'nous', 'vous', 'les', 'lui', 'leur'];
+// Richtige Objektform: vor Vokal- oder h-Verb wird me/te/le/la elidiert (m', t', l')
+function expObj(s) { return ELIDE.test(s.verb) && ['me', 'te', 'le', 'la'].includes(s.obj) ? s.obj[0] + "'" : s.obj; }
+const ELIDE = /^[aeiouyàâéèêëîïôœùûh]/i;
+const KINDS = { subj: 'Subjekt', obj: 'Objekt', verb: 'Verb' };
+
+/* ---------- Zustand ---------- */
+const $ = id => document.getElementById(id);
+let current = null;   // aktueller Satz
+let items = [];       // alle Bubbles: {id, text, kind, where, sort}
+let result = null;    // nach Prüfung: {subj, obj, verb} mit true/false
+let lastIdx = -1;
+let nextTimer = null;
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function placed(kind) { return items.find(i => i.where === kind) || null; }
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+// Französischer Satz mit Elision: je + Vokal → j', me/te/le/la + Vokal → m'/t'/l'
+function joinFr(subj, obj, verb) {
+  let s = subj, o = obj;
+  if (ELIDE.test(verb)) {
+    if (s === 'je') s = "j'";
+    if (['me', 'te', 'le', 'la'].includes(o)) o = o[0] + "'";
+  }
+  const sep1 = s.endsWith("'") ? '' : ' ';
+  const sep2 = o.endsWith("'") ? '' : ' ';
+  return cap(s + sep1 + o + sep2 + verb) + '.';
+}
+
+/* ---------- Satz ---------- */
+function newSentence() {
+  clearTimeout(nextTimer);
+  let i = Math.floor(Math.random() * DATA.length);
+  if (DATA.length > 1 && i === lastIdx) i = (i + 1) % DATA.length;
+  lastIdx = i;
+  current = DATA[i];
+  // Verb-Bubbles: nur das richtige Verb in allen Formen (je, tu, il, nous, vous, ils)
+  items = [
+    ...SUBJ.map((t, k) => ({ id: 's' + k, text: t, kind: 'subj', ord: k })),
+    ...OBJ.map((t, k) => ({ id: 'o' + k, text: t, kind: 'obj', ord: k })),
+    ...current.forms.map((t, k) => ({ id: 'v' + k, text: t, kind: 'verb' }))
+  ];
+  // Subjekt und Objekt in fester Reihenfolge, Verbformen zufällig
+  items.forEach(it => { it.where = null; it.sort = it.kind === 'verb' ? Math.random() : it.ord; });
+  result = null;
+  $('feedback').textContent = '';
+  $('feedback').className = 'feedback';
+  render();
+}
+
+/* ---------- Anzeige ---------- */
+function bubbleEl(it) {
+  const el = document.createElement('div');
+  el.className = 'bubble ' + it.kind;
+  el.textContent = it.text;
+  el.dataset.id = it.id;
+  el.addEventListener('pointerdown', e => { e.preventDefault(); startDrag(e, it); });
+  return el;
+}
+function fieldEl(kind) {
+  const f = document.createElement('div');
+  f.className = 'field ' + kind;
+  f.dataset.kind = kind;
+  f.title = KINDS[kind];
+  const it = placed(kind);
+  if (it) {
+    f.appendChild(bubbleEl(it));
+    if (result) f.classList.add(result[kind] ? 'ok' : 'bad');
+  } else {
+    const e = document.createElement('span');
+    e.className = 'empty';
+    e.textContent = KINDS[kind];
+    f.appendChild(e);
+  }
+  return f;
+}
+function render() {
+  if (!current) return;
+  $('de').textContent = current.de;
+  const line = $('line');
+  line.textContent = '';
+  ['subj', 'obj', 'verb'].forEach(k => line.appendChild(fieldEl(k)));
+  const pools = { subj: $('poolSubj'), obj: $('poolObj'), verb: $('poolVerb') };
+  Object.values(pools).forEach(p => p.textContent = '');
+  items.filter(i => i.where === null).sort((a, b) => a.sort - b.sort)
+    .forEach(it => pools[it.kind].appendChild(bubbleEl(it)));
+}
+
+/* ---------- Prüfung ---------- */
+function changed() {
+  result = null;
+  render();
+  if (placed('subj') && placed('obj') && placed('verb')) check();
+}
+function check() {
+  const s = placed('subj'), o = placed('obj'), v = placed('verb');
+  if (!s || !o || !v || !current) return;
+  result = {
+    subj: s.text === current.subj,
+    obj: o.text === expObj(current),
+    verb: v.text === current.verb
+  };
+  const fb = $('feedback');
+  if (result.subj && result.obj && result.verb) {
+    fb.textContent = '';
+    fb.className = 'feedback';
+    render();
+    askConfirm(joinFr(current.subj, current.obj, current.verb));
+    return;
+  }
+  const msgs = [];
+  if (!result.subj) msgs.push('Subjekt stimmt nicht');
+  if (!result.obj) msgs.push('Objekt stimmt nicht');
+  if (!result.verb) msgs.push('Verb stimmt nicht');
+  fb.textContent = msgs.join(' · ');
+  fb.className = 'feedback bad';
+  render();
+}
+
+/* ---------- Ziehen und Antippen ---------- */
+let drag = null;
+function startDrag(e, it) {
+  if (e.button && e.button !== 0) return;
+  drag = { it, x0: e.clientX, y0: e.clientY, moved: false, ghost: null };
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', end);
+}
+function onMove(e) {
+  if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6) {
+    drag.moved = true;
+    const g = bubbleEl(drag.it);
+    g.classList.add('ghost');
+    document.body.appendChild(g);
+    drag.ghost = g;
+  }
+  if (drag.moved) {
+    drag.ghost.style.left = e.clientX + 'px';
+    drag.ghost.style.top = e.clientY + 'px';
+    document.querySelectorAll('.field.over').forEach(f => f.classList.remove('over'));
+    const f = fieldAt(e.clientX, e.clientY);
+    if (f && f.dataset.kind === drag.it.kind) f.classList.add('over');
+  }
+}
+function fieldAt(x, y) {
+  const el = document.elementFromPoint(x, y);
+  return el ? el.closest('.field') : null;
+}
+function onUp(e) {
+  if (!drag) return;
+  const d = drag;
+  end();
+  if (d.moved) {
+    const f = fieldAt(e.clientX, e.clientY);
+    if (f && f.dataset.kind === d.it.kind) place(d.it);
+    else if (d.it.where) { d.it.where = null; changed(); }
+  } else if (d.it.where) {
+    d.it.where = null;
+    changed();
+  } else {
+    place(d.it);
+  }
+}
+function end() {
+  if (drag && drag.ghost) drag.ghost.remove();
+  document.querySelectorAll('.field.over').forEach(f => f.classList.remove('over'));
+  window.removeEventListener('pointermove', onMove);
+  window.removeEventListener('pointerup', onUp);
+  window.removeEventListener('pointercancel', end);
+  drag = null;
+}
+function place(it) {
+  items.filter(i => i.where === it.kind).forEach(i => { i.where = null; });
+  it.where = it.kind;
+  changed();
+}
+
+let pendingSentence = null;
+let confirmTimer = null;
+// Richtiger Satz kurz im Dialog, dann in die Liste und weiter
+function askConfirm(sentence) {
+  pendingSentence = sentence;
+  $('confirmText').textContent = sentence;
+  $('confirmDlg').showModal();
+  clearTimeout(confirmTimer);
+  confirmTimer = setTimeout(closeConfirm, 3000);
+}
+function closeConfirm() {
+  clearTimeout(confirmTimer);
+  const dlg = $('confirmDlg');
+  if (dlg.open) dlg.close();
+  if (pendingSentence) { commitSentence(pendingSentence); pendingSentence = null; }
+  newSentence();
+}
+function commitSentence(s) {
+  const li = document.createElement('li');
+  li.textContent = s;
+  $('sentences').appendChild(li);
+  $('count').textContent = $('sentences').children.length;
+}
+$('confirmDlg').addEventListener('click', closeConfirm);
+$('btnClear').addEventListener('click', () => { $('sentences').textContent = ''; $('count').textContent = '0'; });
+
+$('btnNew').addEventListener('click', newSentence);
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSolutions(); });
+newSentence();
+</script>
+</body>
+</html>

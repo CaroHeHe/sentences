@@ -1,0 +1,45 @@
+# Ausnahmen: Wort|Wert|Begründung
+# Wert spoken/silent: Endkonsonant wird gesprochen/stumm (überschreibt die Regel)
+# Wert sch/k/tsch: Laut des ch (überschreibt die Regel für ch)
+# Wert nomen: Wort auf -er ist kein Infinitiv
+# Wert oral: bei mm/nn bleibt der Vokal davor offen (kein Nasal)
+# Wert stumm:<buchstaben>: diese Buchstaben im Wort sind stumm (z. B. stumm:l)
+# Jede Ausnahme braucht eine Begründung.
+cap|spoken|stammt aus dem Okzitanischen (Süden Frankreichs)
+bus|spoken|modernes Lehrwort
+sud|spoken|aus einer germanischen Sprache (Altenglisch) entlehnt
+orchestre|k|altgriechisch
+psychologue|k|altgriechisch
+chœur|k|altgriechisch
+sandwich|tsch|Fremdwort aus dem Englischen
+match|tsch|Fremdwort aus dem Englischen
+caoutchouc|tsch|Fremdwort aus dem Quechua
+# Historisch vereinfachte Aussprache, die Schreibweise blieb
+fils|stumm:l+spoken|Aussprache historisch vereinfacht, Schreibweise blieb
+# mm/nn: kein Nasal, der Vokal davor bleibt offen
+donner|oral|nn
+homme|oral|mm
+bonne|oral|nn
+# Zahl: alleinstehend wird das t gesprochen
+huit|spoken|Zahl acht: t wird gesprochen, wenn es allein steht oder vor einem Vokal (Liaison)
+# Endung -er bei Nomen und Adjektiven: er wird gesprochen, kein é
+mer|nomen|Einsilbig
+fer|nomen|Einsilbig
+cher|nomen|Einsilbig
+hier|nomen|Einsilbig
+fier|nomen|Einsilbig
+hiver|nomen|Nomen, auf -ver
+enfer|nomen|Nomen, auf -fer
+amer|nomen|Adjektiv
+cancer|nomen|Nomen
+revolver|nomen|Nomen, aus dem Englischen
+# Historische Verschiebung: der Buchstabe wird anders gesprochen
+femme|vokal:e=a|a aus dem Altfranzösischen (fame), Schreibweise mit e
+pullover|nomen|direkter Anglizismus
+femmes|vokal:e=a|a aus dem Altfranzösischen (fame), Schreibweise mit e
+# Ausnahme vom l mouillé: normales l
+ville|lnormal|Ausnahme vom l mouillé
+mille|lnormal|Ausnahme vom l mouillé
+tranquille|lnormal|Ausnahme vom l mouillé
+fil|lnormal|Ausnahme vom l mouillé
+il|lnormal|Ausnahme vom l mouillé

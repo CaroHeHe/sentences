@@ -1,0 +1,26 @@
+# Satzbau mit Pronomen: deutscher Satz, Subjekt, Objektpronomen, konjugiertes Verb, Infinitiv
+# Format: Deutsch|Subjekt|Objektpronomen|Verb (konjugiert)|Infinitiv
+Ich sehe dich.|je|te|vois|voir
+Du hörst mich.|tu|me|entends|entendre
+Ich liebe dich.|je|te|aime|aimer
+Er liebt die Frau.|il|la|aime|aimer
+Die Frau kennt ihn.|elle|le|connaît|connaître
+Wir sehen euch.|nous|vous|voyons|voir
+Ihr kennt uns.|vous|nous|connaissez|connaître
+Die Frauen sehen uns.|elles|nous|voient|voir
+Die Männer hören die Kinder.|ils|les|entendent|entendre
+Man sieht dich.|on|te|voit|voir
+Ich antworte dir.|je|te|réponds|répondre
+Du antwortest mir.|tu|me|réponds|répondre
+Er antwortet ihr.|il|lui|répond|répondre
+Sie schreibt ihnen.|elle|leur|écrit|écrire
+Wir schreiben euch.|nous|vous|écrivons|écrire
+Ihr sprecht mit mir.|vous|me|parlez|parler
+Ich nehme die Tasche.|je|la|prends|prendre
+Wir kaufen das Buch.|nous|le|achetons|acheter
+Er hört dich.|il|te|entend|entendre
+Die Männer hören mich.|ils|me|entendent|entendre
+Ich sehe die Kinder.|je|les|vois|voir
+Wir sehen die Frau.|nous|la|voyons|voir
+Du liebst den Mann.|tu|le|aimes|aimer
+Sie nimmt den Zug.|elle|le|prend|prendre
