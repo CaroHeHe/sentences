@@ -53,7 +53,7 @@ Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal f
 
 - Ein **u** wird als **ü** gesprochen (sud, bus, public, salut).
 - **Ausnahme:** u in den Lauten **ou, eu, au** und **u nach q** wird nicht als ü gesprochen (tout, deux, chaud, quand).
-- **Nasal:** u in un und um ist Teil des Nasals (ö(ng)), kein ü (un, parfum, lundi).
+- **Nasal:** u in un und um ist Teil des Nasals (ä(ng)), kein ü (un, parfum, lundi).
 
 **Anwendung:** Im Wort jedes u prüfen. Steht davor o, e, a oder q, kein ü. Sonst ü. Über dem u schwebt ein ü.
 
@@ -105,7 +105,7 @@ Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal f
 - **o(ng):** on, om (bon, nom, lion, pompier)
 - **a(ng):** an, am, en, em (blanc, chambre, enfant, temps)
 - **ä(ng):** in, im, ain, aim, ein, eim, yn, ym, en nach i, é, y (vin, pain, faim, plein, bien)
-- **ö(ng):** un, um (un, parfum)
+- **ä(ng):** un, um (un, parfum)
 
 **Kein Nasal:**
 

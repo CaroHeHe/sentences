@@ -378,11 +378,11 @@ function analyze(word) {
 }
 
 /* ---------- Nasale: Lautangabe über dem Nasalvokal ----------
-   o(ng): on, om | a(ng): an, am, en, em | ä(ng): in, im, ain, aim, ein, eim, yn, ym, en nach i/é/y | ö(ng): un, um */
+   o(ng): on, om | a(ng): an, am, en, em | ä(ng): in, im, ain, aim, ein, eim, yn, ym, en nach i/é/y | ä(ng): un, um */
 function nasalHint(w, s0, k) {
   const g = w.slice(s0, k + 1);
   if (g === 'on' || g === 'om') return 'o(ng)';
-  if (g === 'un' || g === 'um') return 'ö(ng)';
+  if (g === 'un' || g === 'um') return 'ä(ng)';
   if (['in', 'im', 'ain', 'aim', 'ein', 'eim', 'yn', 'ym'].includes(g)) return 'ä(ng)';
   if (g === 'en' || g === 'em') return s0 > 0 && 'iéy'.includes(w[s0 - 1]) ? 'ä(ng)' : 'a(ng)';
   if (g === 'an' || g === 'am') return 'a(ng)';
