@@ -143,3 +143,284 @@ qui|wer, der, die, welcher
 quand|wann, wenn
 question|Frage
 quatre|vier
+avoir|haben
+être|sein
+aller|gehen
+venir|kommen
+voir|sehen
+dire|sagen
+savoir|wissen
+pouvoir|können
+vouloir|wollen
+prendre|nehmen
+mettre|setzen, stellen
+partir|abreisen, weggehen
+sortir|hinausgehen
+dormir|schlafen
+lire|lesen
+écrire|schreiben
+ouvrir|öffnen
+fermer|schließen
+acheter|kaufen
+vendre|verkaufen
+jouer|spielen
+penser|denken
+croire|glauben
+comprendre|verstehen
+apprendre|lernen
+attendre|warten
+entendre|hören
+répondre|antworten
+demander|fragen
+montrer|zeigen
+appeler|rufen
+marcher|gehen, laufen
+courir|laufen, rennen
+monter|steigen, hinaufgehen
+tomber|fallen
+rester|bleiben
+arriver|ankommen
+changer|wechseln
+finir|beenden
+réussir|gelingen
+choisir|wählen
+nager|schwimmen
+danser|tanzen
+étudier|studieren
+école|Schule
+crayon|Bleistift
+porte|Tür
+fenêtre|Fenster
+rue|Straße
+voiture|Auto
+train|Zug
+avion|Flugzeug
+gare|Bahnhof
+pays|Land
+monde|Welt
+jour|Tag
+semaine|Woche
+année|Jahr
+matin|Morgen
+soir|Abend
+minute|Minute
+moment|Moment
+argent|Geld
+main|Hand
+tête|Kopf
+yeux|Augen
+bouche|Mund
+corps|Körper
+cœur|Herz
+jambe|Bein
+dos|Rücken
+lait|Milch
+fromage|Käse
+viande|Fleisch
+poisson|Fisch
+pomme|Apfel
+poire|Birne
+fraise|Erdbeere
+orange|Orange, Apfelsine
+banane|Banane
+légume|Gemüse
+fruit|Frucht, Obst
+soupe|Suppe
+gâteau|Kuchen
+café|Kaffee
+thé|Tee
+restaurant|Restaurant
+cuisine|Küche
+amour|Liebe
+père|Vater
+mère|Mutter
+frère|Bruder
+mari|Ehemann
+garçon|Junge
+bébé|Baby
+parent|Elternteil
+beau|schön
+belle|schön (f.)
+nouveau|neu
+jeune|jung
+mauvais|schlecht
+méchant|böse
+gentil|nett
+triste|traurig
+content|zufrieden
+fatigué|müde
+malade|krank
+rapide|schnell
+lent|langsam
+facile|leicht, einfach
+difficile|schwer
+loin|weit
+près|nahe
+ici|hier
+là|dort
+demain|morgen
+toujours|immer
+jamais|nie
+souvent|oft
+parfois|manchmal
+très|sehr
+peu|wenig
+mal|schlecht, Übel
+oui|ja
+non|nein
+merci|danke
+bonjour|guten Tag
+bonsoir|guten Abend
+pardon|Entschuldigung
+sans|ohne
+pour|für
+dans|in
+sur|auf
+sous|unter
+entre|zwischen
+devant|vor, vorne
+derrière|hinter
+contre|gegen
+pendant|während
+depuis|seit
+avant|vor (zeitlich)
+après|nach
+ou|oder
+et|und
+donc|also
+car|denn
+ni|weder
+que|dass, was
+comment|wie
+pourquoi|warum
+où|wo
+quel|welcher
+ce|dieser
+cette|diese
+ces|diese
+ma|meine
+mes|meine
+ta|deine
+ton|dein
+son|sein, ihr
+sa|seine, ihre
+ses|seine, ihre
+notre|unser
+votre|euer, Ihr
+leur|ihr
+un|ein
+une|eine
+cinq|fünf
+six|sechs
+sept|sieben
+dix|zehn
+cent|hundert
+seul|allein
+autre|andere
+même|selbe
+rien|nichts
+personne|niemand
+quelque|etwas
+chaque|jede
+plusieurs|mehrere
+couleur|Farbe
+rouge|rot
+bleu|blau
+vert|grün
+jaune|gelb
+noir|schwarz
+gris|grau
+ciel|Himmel
+lune|Mond
+étoile|Stern
+montagne|Berg
+forêt|Wald
+arbre|Baum
+fleur|Blume
+herbe|Gras
+oiseau|Vogel
+mouche|Fliege
+souris|Maus
+vache|Kuh
+mouton|Schaf
+cochon|Schwein
+lapin|Kaninchen
+poule|Huhn
+animal|Tier
+salle|Raum, Saal
+bureau|Büro
+entrée|Eingang
+sortie|Ausgang
+toilette|Toilette
+lit|Bett
+chaise|Stuhl
+canapé|Sofa
+parc|Park
+marché|Markt
+magasin|Laden
+banque|Bank
+poste|Post
+travail|Arbeit
+je|ich
+te|dich, dir
+me|mich, mir
+se|sich
+le|der, die, das (ihn, es)
+la|die, das (sie, es)
+les|die (Pl.)
+des|von den, einige (Pl.)
+de|von, aus
+du|von dem, des
+voyage|Reise
+génial|genial, großartig
+pigeon|Taube
+mangeons|wir essen
+mangez|ihr esst
+nageons|wir schwimmen
+bougie|Kerze
+géant|Riese
+girafe|Giraffe
+gilet|Weste
+gorge|Kehle, Schlucht
+gomme|Radiergummi
+gauche|links
+goût|Geschmack
+gazon|Rasen
+garage|Garage
+bagage|Gepäck
+plage|Strand
+image|Bild
+âge|Alter
+voyager|reisen
+général|allgemein
+gymnase|Turnhalle
+gymnastique|Gymnastik
+géographie|Geografie
+gelée|Gelee
+geste|Geste
+glace|Eis
+gant|Handschuh
+gouvernement|Regierung
+langue|Sprache, Zunge
+payer|bezahlen
+moyen|mittel
+noyau|Kern
+joyeux|fröhlich
+essayer|versuchen
+royal|königlich
+citoyen|Bürger
+employer|benutzen
+appuyer|stützen, drücken
+ennuyer|langweilen
+essuyer|abwischen
+bruyant|laut
+ennuyeux|langweilig
+rayer|kratzen, linieren
+cerise|Kirsche
+citron|Zitrone
+français|französisch
+leçon|Lektion
+ceci|dies
+cirque|Zirkus
+recevoir|erhalten
+simple|einfach

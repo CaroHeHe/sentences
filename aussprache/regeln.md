@@ -86,8 +86,8 @@ Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal f
 
 ### Einsilbige Wörter und Ausnahmen auf -er
 
-- Einsilbige Wörter: das er wird ausgesprochen: la mer (das Meer), le fer (das Eisen), cher (teuer/lieb), hier (gestern), fier (stolz).
-- Wörter mit -ver oder -fer am Ende: l’hiver (der Winter), l’enfer (die Hölle).
+- Einsilbige Wörter auf -er: das er wird ausgesprochen (allgemeine Regel): la mer (das Meer), le fer (das Eisen), cher (teuer/lieb), hier (gestern), fier (stolz).
+- Wörter mit -ver oder -fer am Ende: das er wird gesprochen (l’hiver, l’enfer). Das gilt als allgemeine Regel.
 - Einige weitere Wörter: amer (bitter), le cancer (Krebs), le revolver (Revolver), le pullover (Pullover, direkter Anglizismus).
 - Diese Wörter stehen in der Ausnahmeliste mit Wert `nomen`. Das er wird gesprochen, sie bekommen keinen é-Rahmen.
 
@@ -109,6 +109,26 @@ Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal f
 
 **Anwendung:** Im Wort jedes u prüfen. Steht davor o, e, a oder q, kein ü. Sonst ü. Über dem u schwebt ein ü.
 
+### c vor e, i, y und ç
+
+- **c vor e, é, è, ê, ë, i, î, ï, y** klingt weich wie **s** (difficile, cerise, citron). Die Übung zeigt die Annotation s (weich) nur über dem c; der Vokal danach liegt außerhalb des Rahmens.
+- **ç** steht nur vor a, o, u und klingt **s** (leçon, français). Ohne Cedille wäre c vor a, o, u ein **k** (garçon wäre sonst gar-kon).
+
+### y zwischen Vokalen
+
+- **ay** führt zu aij, ai wird zu ä/e → **ej** (payer, rayer, essayer). Die Übung zeigt die Annotation ej über dem Rahmen aus a und y.
+- **oy** führt zu oij, oi wird zu ua → **uaj** (voyage, joyeux, noyau). Die Übung zeigt die Annotation uaj.
+- **uy** führt zu uij, ui wird zu üi → **üij** (appuyer, bruyant, ennuyer). Die Übung zeigt die Annotation üij.
+- **Andere y zwischen zwei Vokalen** werden als **i + j** gedacht: das erste i gehört zum Vokal davor, das zweite klingt wie deutsches j vor dem folgenden Vokal.
+
+### g vor e, i, y
+
+- **g vor e, é, è, ê, i, y** klingt weich wie **sch** (voyage, rouge, génial). Die Übung zeigt die Annotation sch (weich).
+- **geo und gea:** Das g klingt weich wie sch, das e wird nicht ausgesprochen (pigeon: Taube; nous mangeons: wir essen).
+- **ga, go, gu:** das g klingt hart wie deutsch g (gare, gorge, gros). Die Übung zeigt die Annotation g (hart).
+- **gue:** das u wird nicht ausgesprochen, das g klingt hart, das e wird nicht ausgesprochen (langue, fatigue).
+- **gu vor e oder i:** das g bleibt hart, das u ist stumm (siehe Gruppe 4).
+
 ### v als w
 
 - **v** wird wie deutsch **w** gesprochen (wie in Wasser): vous, avec, vrai.
@@ -118,7 +138,8 @@ Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal f
 ### Vokale am Wortende
 
 - **a, i, o, u, y** werden am Wortende deutlich gesprochen (ça, ici, moto, menu).
-- **é** (oft auch è) am Wortende wird gesprochen (café, marché).
+- **é** wird als **e** gesprochen (café, été, élève). Die Übung zeigt die Annotation e über dem é.
+- **è** am Wortende wird gesprochen (marché, père).
 
 ### e als ö oder e
 
@@ -140,7 +161,8 @@ Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal f
 
 - **ch: sch** (normal) [ʃ], besonders wenn ein Vokal folgt (chat, chaud, chocolat, chercher).
 - **ch: k** [k] bei griechischen Wörtern, oder wenn l, n oder r nach ch folgt (chronologie, technique, chœur).
-- **ch: tsch** [tʃ], fast nur bei Fremdwörtern (sandwich, match, caoutchouc).
+- **tch: tsch** [tʃ]: die Gruppe tch wird immer als tsch gesprochen (match, tchèque, tchat).
+- **ch: tsch** [tʃ], sonst fast nur bei Fremdwörtern (sandwich, caoutchouc).
 
 **Anwendung:** Standardmäßig: vor l, n, r → k; nach t (tch) → tsch; sonst sch. Abweichungen stehen in den Ausnahmen (Werte `sch`, `k`, `tsch`). Der Laut steht als kleiner Text über dem ch.
 
@@ -168,7 +190,7 @@ Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal f
 
 **Kein Nasal:**
 
-- bei doppeltem nn oder mm (bonne, femmes, homme, donner)
+- bei doppeltem nn oder mm: der Vokal davor bleibt offen (bonne, femmes, homme, donner). Das gilt als allgemeine Regel, nicht als Ausnahme.
 - wenn ein Selbstlaut (a, e, i, o, u) auf das n oder m folgt (ami)
 - wenn Vokal und n oder m in getrennten Silben stehen (ami, a|mi)
 
@@ -210,7 +232,6 @@ Datei `aussprache/ausnahmen.txt`, Format `wort|wert|Begründung`. Jede Ausnahme 
 - `spoken` / `silent`: Endkonsonant wird gesprochen / ist stumm (überschreibt die Regel für den Endkonsonanten)
 - `sch` / `k` / `tsch`: Laut des ch (überschreibt die Regel für ch)
 - `nomen`: Wort auf -er wird als er gesprochen (kein é)
-- `oral`: bei mm oder nn bleibt der Vokal davor offen, kein Nasal (femmes, donner, homme, bonne)
 - `lnormal`: normales l, Ausnahme vom l mouillé (ville, mille, tranquille, fil, il)
 - `vokal:e=a`: ein Buchstabe wird als anderer Laut gesprochen (femme, femmes: e wird a)
 - `stumm:<buchstaben>`: diese Buchstaben sind im Wort stumm, z. B. `stumm:l` für fils. Die Werte lassen sich mit + verbinden, z. B. `stumm:l+spoken` (fils: l stumm, s gesprochen)

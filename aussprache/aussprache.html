@@ -25,10 +25,10 @@
   .word { font-size:3rem; text-align:center; padding:24px 0; letter-spacing:.02em; min-height:110px; }
   .word .silent { color:var(--silent); }
   .word .hg { position:relative; display:inline-block; }
-  .word .hg.combo.frame { border:1px solid var(--text); border-radius:6px; padding:.55em 4px 2px; text-align:center; }
+  .word .hg.combo.frame { border:1px solid var(--text); border-radius:6px; padding:calc(.55em * var(--as, 1)) calc(4px * var(--as, 1)) calc(2px * var(--as, 1)); text-align:center; }
   .word .hg.combo.frame .acc { top:.1em; }
-  .word .hg.combo.wide { min-width:2.6em; }
-  .word .hg.combo.tint { background:rgba(59,125,224,.16); border-radius:6px; padding:.55em 4px 2px; text-align:center; }
+  .word .hg.combo.frame::before { content:attr(data-label); display:block; height:0; visibility:hidden; font-size:calc(.42em * var(--as, 1)); font-weight:700; white-space:nowrap; }
+  .word .hg.combo.tint { background:rgba(59,125,224,.16); border-radius:6px; padding:calc(.55em * var(--as, 1)) calc(4px * var(--as, 1)) calc(2px * var(--as, 1)); text-align:center; }
   .word .hg.combo.tint .acc { top:.1em; }
   .word .sep { color:var(--muted); font-weight:300; margin:0 .03em; }
   .word.as-xs { --as:.5; }
@@ -57,7 +57,10 @@
       <option value="stumm">Stummer Endkonsonant</option>
       <option value="inf">Infinitiv -er</option>
       <option value="c">Auslaut c</option>
+      <option value="c-weich">c weich (s) und ç</option>
       <option value="ch">Laut ch</option>
+      <option value="g">g (weich und hart)</option>
+      <option value="y">y zwischen Vokalen (i + j)</option>
     </select></label>
     <label>Darstellung <select id="style">
       <option value="frame">Rahmen</option>
@@ -110,20 +113,23 @@
     <p><b>Nasale:</b> an, am, en, em (a(ng)); on, om (o(ng)); in, im, ain, aim, ein, eim (ä(ng)); un, um (ä(ng)). Vor nn/mm oder einem Vokal bleibt der Vokal offen.</p>
     <p><b>ou:</b> u (Buch). <b>au, eau:</b> o (Boot). <b>ai, ei:</b> ä (Bär). <b>eu, œu, oeu:</b> ö (schön). <b>oi:</b> oa (Koala). <b>ui:</b> üi.</p>
     <p><b>gu vor e/i:</b> u stumm, g hart (Garten). <b>qu:</b> k (hart), u stumm.</p>
+    <p><b>c vor e, i, y:</b> klingt weich wie s (difficile, cerise). <b>ç</b> steht vor a, o, u und klingt s (leçon, français). Ohne Cedille wäre c vor a, o, u ein k.</p>
+    <p><b>y zwischen zwei Vokalen:</b> das y wird wie doppeltes i gedacht (i + i). Das erste i gehört zum Vokal davor, das zweite klingt wie deutsches j.</p>
+    <p><b>ay:</b> ay führt zu aij, ai wird zu ä/e → <b>ej</b> (payer, rayer). <b>oy:</b> oy führt zu oij, oi wird zu ua → <b>uaj</b> (voyage, joyeux). <b>uy:</b> uy führt zu uij, ui wird zu üi → <b>üij</b> (appuyer, bruyant).</p>
     <p><b>l mouillé:</b> -il, -ill nach Vokal wird j (soleil, feuille). -ille nach Konsonant: ij (fille). Ausnahmen: ville, mille, tranquille, fil, il.</p>
   </section>
 </main>
 
 <script>
 /* ---------- Daten ---------- */
-const WORDS = ["grand","froid","pied","chaud","tard","sud","nid","trop","beaucoup","loup","champ","sirop","salut","petit","chat","tout","fils","mois","gros","bas","prix","deux","vieux","heureux","nez","riz","chez","assez","cap","chats","amis","livres","maisons","chevaux","bijoux","genoux","bus","amies","petites","tables","femmes","parler","manger","aimer","habiter","chanter","donner","travailler","écouter","regarder","chercher","parlez","aimez","avec","sac","lac","tabac","public","bac","sec","banc","blanc","franc","chocolat","orchestre","technique","chronologie","psychologue","chœur","sandwich","match","caoutchouc","homme","heure","hôtel","hiver","haut","pain","lion","vin","plein","brun","lundi","bon","nom","temps","enfant","bonne","ami","pompier","chien","mon","chambre","bien","faim","guerre","guitare","guide","guichet","fatigue","bateau","eau","maison","vrai","faire","mais","soeur","toi","roi","trois","boire","lui","nuit","huit","puis","mer","fer","cher","hier","fier","enfer","amer","cancer","revolver","papier","premier","dernier","léger","boulanger","pullover","femme","ville","mille","tranquille","fil","il","soleil","feuille","fille","famille","qui","quand","question","quatre"];
-const TRANS = {"grand":"groß","froid":"kalt","pied":"Fuß","chaud":"warm, heiß","tard":"spät","sud":"Süden","nid":"Nest","trop":"zu, zu viel","beaucoup":"viel","loup":"Wolf","champ":"Feld","sirop":"Sirup","salut":"hallo, tschüss","petit":"klein","chat":"Katze","tout":"alles, ganz","fils":"Sohn, Faden","mois":"Monat","gros":"dick, groß","bas":"niedrig, Strumpf","prix":"Preis","deux":"zwei","vieux":"alt","heureux":"glücklich","nez":"Nase","riz":"Reis","chez":"bei, zu Hause bei","assez":"genug, ziemlich","cap":"Kap","chats":"Katzen","amis":"Freunde","livres":"Bücher","maisons":"Häuser","chevaux":"Pferde","bijoux":"Schmuck","genoux":"Knie","bus":"Bus","amies":"Freundinnen","petites":"kleine (Pl., f.)","tables":"Tische","femmes":"Frauen","parler":"sprechen","manger":"essen","aimer":"lieben, mögen","habiter":"wohnen","chanter":"singen","donner":"geben","travailler":"arbeiten","écouter":"zuhören","regarder":"anschauen","chercher":"suchen","parlez":"sprecht, sprechen Sie","aimez":"liebt, mögt","avec":"mit","sac":"Tasche","lac":"See","tabac":"Tabak","public":"Publikum, öffentlich","bac":"Fähre, Abitur","sec":"trocken","banc":"Bank","blanc":"weiß","franc":"frei, Franken","chocolat":"Schokolade","orchestre":"Orchester","technique":"Technik, technisch","chronologie":"Chronologie","psychologue":"Psychologe","chœur":"Chor","sandwich":"Sandwich","match":"Spiel, Match","caoutchouc":"Kautschuk, Gummi","homme":"Mann","heure":"Stunde, Uhr","hôtel":"Hotel","hiver":"Winter","haut":"hoch","pain":"Brot","lion":"Löwe","vin":"Wein","plein":"voll","brun":"braun","lundi":"Montag","bon":"gut","nom":"Name","temps":"Zeit, Wetter","enfant":"Kind","bonne":"gute (f.), Dienstmädchen","ami":"Freund","pompier":"Feuerwehrmann","chien":"Hund","mon":"mein","chambre":"Zimmer","bien":"gut, gut so","faim":"Hunger","guerre":"Krieg","guitare":"Gitarre","guide":"Führer, Reiseführer","guichet":"Schalter","fatigue":"Müdigkeit","bateau":"Boot, Schiff","eau":"Wasser","maison":"Haus","vrai":"wahr, echt","faire":"machen, tun","mais":"aber","soeur":"Schwester","toi":"du (betont)","roi":"König","trois":"drei","boire":"trinken","lui":"ihm, ihn, er (betont)","nuit":"Nacht","huit":"acht","puis":"dann","mer":"Meer","fer":"Eisen","cher":"teuer, lieb","hier":"gestern","fier":"stolz","enfer":"Hölle","amer":"bitter","cancer":"Krebs","revolver":"Revolver","papier":"Papier","premier":"erster","dernier":"letzter","léger":"leicht","boulanger":"Bäcker","pullover":"Pullover","femme":"Frau, Ehefrau","ville":"Stadt","mille":"tausend","tranquille":"ruhig","fil":"Faden","il":"er","soleil":"Sonne","feuille":"Blatt","fille":"Mädchen, Tochter","famille":"Familie","qui":"wer, der, die, welcher","quand":"wann, wenn","question":"Frage","quatre":"vier"};   // Übersetzungen, oben rechts angezeigt
+const WORDS = ["grand","froid","pied","chaud","tard","sud","nid","trop","beaucoup","loup","champ","sirop","salut","petit","chat","tout","fils","mois","gros","bas","prix","deux","vieux","heureux","nez","riz","chez","assez","cap","chats","amis","livres","maisons","chevaux","bijoux","genoux","bus","amies","petites","tables","femmes","parler","manger","aimer","habiter","chanter","donner","travailler","écouter","regarder","chercher","parlez","aimez","avec","sac","lac","tabac","public","bac","sec","banc","blanc","franc","chocolat","orchestre","technique","chronologie","psychologue","chœur","sandwich","match","caoutchouc","homme","heure","hôtel","hiver","haut","pain","lion","vin","plein","brun","lundi","bon","nom","temps","enfant","bonne","ami","pompier","chien","mon","chambre","bien","faim","guerre","guitare","guide","guichet","fatigue","bateau","eau","maison","vrai","faire","mais","soeur","toi","roi","trois","boire","lui","nuit","huit","puis","mer","fer","cher","hier","fier","enfer","amer","cancer","revolver","papier","premier","dernier","léger","boulanger","pullover","femme","ville","mille","tranquille","fil","il","soleil","feuille","fille","famille","qui","quand","question","quatre","avoir","être","aller","venir","voir","dire","savoir","pouvoir","vouloir","prendre","mettre","partir","sortir","dormir","lire","écrire","ouvrir","fermer","acheter","vendre","jouer","penser","croire","comprendre","apprendre","attendre","entendre","répondre","demander","montrer","appeler","marcher","courir","monter","tomber","rester","arriver","changer","finir","réussir","choisir","nager","danser","étudier","école","crayon","porte","fenêtre","rue","voiture","train","avion","gare","pays","monde","jour","semaine","année","matin","soir","minute","moment","argent","main","tête","yeux","bouche","corps","cœur","jambe","dos","lait","fromage","viande","poisson","pomme","poire","fraise","orange","banane","légume","fruit","soupe","gâteau","café","thé","restaurant","cuisine","amour","père","mère","frère","mari","garçon","bébé","parent","beau","belle","nouveau","jeune","mauvais","méchant","gentil","triste","content","fatigué","malade","rapide","lent","facile","difficile","loin","près","ici","là","demain","toujours","jamais","souvent","parfois","très","peu","mal","oui","non","merci","bonjour","bonsoir","pardon","sans","pour","dans","sur","sous","entre","devant","derrière","contre","pendant","depuis","avant","après","ou","et","donc","car","ni","que","comment","pourquoi","où","quel","ce","cette","ces","ma","mes","ta","ton","son","sa","ses","notre","votre","leur","un","une","cinq","six","sept","dix","cent","seul","autre","même","rien","personne","quelque","chaque","plusieurs","couleur","rouge","bleu","vert","jaune","noir","gris","ciel","lune","étoile","montagne","forêt","arbre","fleur","herbe","oiseau","mouche","souris","vache","mouton","cochon","lapin","poule","animal","salle","bureau","entrée","sortie","toilette","lit","chaise","canapé","parc","marché","magasin","banque","poste","travail","je","te","me","se","le","la","les","des","de","du","voyage","génial","pigeon","mangeons","mangez","nageons","bougie","géant","girafe","gilet","gorge","gomme","gauche","goût","gazon","garage","bagage","plage","image","âge","voyager","général","gymnase","gymnastique","géographie","gelée","geste","glace","gant","gouvernement","langue","payer","moyen","noyau","joyeux","essayer","royal","citoyen","employer","appuyer","ennuyer","essuyer","bruyant","ennuyeux","rayer","cerise","citron","français","leçon","ceci","cirque","recevoir","simple"];
+const TRANS = {"grand":"groß","froid":"kalt","pied":"Fuß","chaud":"warm, heiß","tard":"spät","sud":"Süden","nid":"Nest","trop":"zu, zu viel","beaucoup":"viel","loup":"Wolf","champ":"Feld","sirop":"Sirup","salut":"hallo, tschüss","petit":"klein","chat":"Katze","tout":"alles, ganz","fils":"Sohn, Faden","mois":"Monat","gros":"dick, groß","bas":"niedrig, Strumpf","prix":"Preis","deux":"zwei","vieux":"alt","heureux":"glücklich","nez":"Nase","riz":"Reis","chez":"bei, zu Hause bei","assez":"genug, ziemlich","cap":"Kap","chats":"Katzen","amis":"Freunde","livres":"Bücher","maisons":"Häuser","chevaux":"Pferde","bijoux":"Schmuck","genoux":"Knie","bus":"Bus","amies":"Freundinnen","petites":"kleine (Pl., f.)","tables":"Tische","femmes":"Frauen","parler":"sprechen","manger":"essen","aimer":"lieben, mögen","habiter":"wohnen","chanter":"singen","donner":"geben","travailler":"arbeiten","écouter":"zuhören","regarder":"anschauen","chercher":"suchen","parlez":"sprecht, sprechen Sie","aimez":"liebt, mögt","avec":"mit","sac":"Tasche","lac":"See","tabac":"Tabak","public":"Publikum, öffentlich","bac":"Fähre, Abitur","sec":"trocken","banc":"Bank","blanc":"weiß","franc":"frei, Franken","chocolat":"Schokolade","orchestre":"Orchester","technique":"Technik, technisch","chronologie":"Chronologie","psychologue":"Psychologe","chœur":"Chor","sandwich":"Sandwich","match":"Spiel, Match","caoutchouc":"Kautschuk, Gummi","homme":"Mann","heure":"Stunde, Uhr","hôtel":"Hotel","hiver":"Winter","haut":"hoch","pain":"Brot","lion":"Löwe","vin":"Wein","plein":"voll","brun":"braun","lundi":"Montag","bon":"gut","nom":"Name","temps":"Zeit, Wetter","enfant":"Kind","bonne":"gute (f.), Dienstmädchen","ami":"Freund","pompier":"Feuerwehrmann","chien":"Hund","mon":"mein","chambre":"Zimmer","bien":"gut, gut so","faim":"Hunger","guerre":"Krieg","guitare":"Gitarre","guide":"Führer, Reiseführer","guichet":"Schalter","fatigue":"Müdigkeit","bateau":"Boot, Schiff","eau":"Wasser","maison":"Haus","vrai":"wahr, echt","faire":"machen, tun","mais":"aber","soeur":"Schwester","toi":"du (betont)","roi":"König","trois":"drei","boire":"trinken","lui":"ihm, ihn, er (betont)","nuit":"Nacht","huit":"acht","puis":"dann","mer":"Meer","fer":"Eisen","cher":"teuer, lieb","hier":"gestern","fier":"stolz","enfer":"Hölle","amer":"bitter","cancer":"Krebs","revolver":"Revolver","papier":"Papier","premier":"erster","dernier":"letzter","léger":"leicht","boulanger":"Bäcker","pullover":"Pullover","femme":"Frau, Ehefrau","ville":"Stadt","mille":"tausend","tranquille":"ruhig","fil":"Faden","il":"er","soleil":"Sonne","feuille":"Blatt","fille":"Mädchen, Tochter","famille":"Familie","qui":"wer, der, die, welcher","quand":"wann, wenn","question":"Frage","quatre":"vier","avoir":"haben","être":"sein","aller":"gehen","venir":"kommen","voir":"sehen","dire":"sagen","savoir":"wissen","pouvoir":"können","vouloir":"wollen","prendre":"nehmen","mettre":"setzen, stellen","partir":"abreisen, weggehen","sortir":"hinausgehen","dormir":"schlafen","lire":"lesen","écrire":"schreiben","ouvrir":"öffnen","fermer":"schließen","acheter":"kaufen","vendre":"verkaufen","jouer":"spielen","penser":"denken","croire":"glauben","comprendre":"verstehen","apprendre":"lernen","attendre":"warten","entendre":"hören","répondre":"antworten","demander":"fragen","montrer":"zeigen","appeler":"rufen","marcher":"gehen, laufen","courir":"laufen, rennen","monter":"steigen, hinaufgehen","tomber":"fallen","rester":"bleiben","arriver":"ankommen","changer":"wechseln","finir":"beenden","réussir":"gelingen","choisir":"wählen","nager":"schwimmen","danser":"tanzen","étudier":"studieren","école":"Schule","crayon":"Bleistift","porte":"Tür","fenêtre":"Fenster","rue":"Straße","voiture":"Auto","train":"Zug","avion":"Flugzeug","gare":"Bahnhof","pays":"Land","monde":"Welt","jour":"Tag","semaine":"Woche","année":"Jahr","matin":"Morgen","soir":"Abend","minute":"Minute","moment":"Moment","argent":"Geld","main":"Hand","tête":"Kopf","yeux":"Augen","bouche":"Mund","corps":"Körper","cœur":"Herz","jambe":"Bein","dos":"Rücken","lait":"Milch","fromage":"Käse","viande":"Fleisch","poisson":"Fisch","pomme":"Apfel","poire":"Birne","fraise":"Erdbeere","orange":"Orange, Apfelsine","banane":"Banane","légume":"Gemüse","fruit":"Frucht, Obst","soupe":"Suppe","gâteau":"Kuchen","café":"Kaffee","thé":"Tee","restaurant":"Restaurant","cuisine":"Küche","amour":"Liebe","père":"Vater","mère":"Mutter","frère":"Bruder","mari":"Ehemann","garçon":"Junge","bébé":"Baby","parent":"Elternteil","beau":"schön","belle":"schön (f.)","nouveau":"neu","jeune":"jung","mauvais":"schlecht","méchant":"böse","gentil":"nett","triste":"traurig","content":"zufrieden","fatigué":"müde","malade":"krank","rapide":"schnell","lent":"langsam","facile":"leicht, einfach","difficile":"schwer","loin":"weit","près":"nahe","ici":"hier","là":"dort","demain":"morgen","toujours":"immer","jamais":"nie","souvent":"oft","parfois":"manchmal","très":"sehr","peu":"wenig","mal":"schlecht, Übel","oui":"ja","non":"nein","merci":"danke","bonjour":"guten Tag","bonsoir":"guten Abend","pardon":"Entschuldigung","sans":"ohne","pour":"für","dans":"in","sur":"auf","sous":"unter","entre":"zwischen","devant":"vor, vorne","derrière":"hinter","contre":"gegen","pendant":"während","depuis":"seit","avant":"vor (zeitlich)","après":"nach","ou":"oder","et":"und","donc":"also","car":"denn","ni":"weder","que":"dass, was","comment":"wie","pourquoi":"warum","où":"wo","quel":"welcher","ce":"dieser","cette":"diese","ces":"diese","ma":"meine","mes":"meine","ta":"deine","ton":"dein","son":"sein, ihr","sa":"seine, ihre","ses":"seine, ihre","notre":"unser","votre":"euer, Ihr","leur":"ihr","un":"ein","une":"eine","cinq":"fünf","six":"sechs","sept":"sieben","dix":"zehn","cent":"hundert","seul":"allein","autre":"andere","même":"selbe","rien":"nichts","personne":"niemand","quelque":"etwas","chaque":"jede","plusieurs":"mehrere","couleur":"Farbe","rouge":"rot","bleu":"blau","vert":"grün","jaune":"gelb","noir":"schwarz","gris":"grau","ciel":"Himmel","lune":"Mond","étoile":"Stern","montagne":"Berg","forêt":"Wald","arbre":"Baum","fleur":"Blume","herbe":"Gras","oiseau":"Vogel","mouche":"Fliege","souris":"Maus","vache":"Kuh","mouton":"Schaf","cochon":"Schwein","lapin":"Kaninchen","poule":"Huhn","animal":"Tier","salle":"Raum, Saal","bureau":"Büro","entrée":"Eingang","sortie":"Ausgang","toilette":"Toilette","lit":"Bett","chaise":"Stuhl","canapé":"Sofa","parc":"Park","marché":"Markt","magasin":"Laden","banque":"Bank","poste":"Post","travail":"Arbeit","je":"ich","te":"dich, dir","me":"mich, mir","se":"sich","le":"der, die, das (ihn, es)","la":"die, das (sie, es)","les":"die (Pl.)","des":"von den, einige (Pl.)","de":"von, aus","du":"von dem, des","voyage":"Reise","génial":"genial, großartig","pigeon":"Taube","mangeons":"wir essen","mangez":"ihr esst","nageons":"wir schwimmen","bougie":"Kerze","géant":"Riese","girafe":"Giraffe","gilet":"Weste","gorge":"Kehle, Schlucht","gomme":"Radiergummi","gauche":"links","goût":"Geschmack","gazon":"Rasen","garage":"Garage","bagage":"Gepäck","plage":"Strand","image":"Bild","âge":"Alter","voyager":"reisen","général":"allgemein","gymnase":"Turnhalle","gymnastique":"Gymnastik","géographie":"Geografie","gelée":"Gelee","geste":"Geste","glace":"Eis","gant":"Handschuh","gouvernement":"Regierung","langue":"Sprache, Zunge","payer":"bezahlen","moyen":"mittel","noyau":"Kern","joyeux":"fröhlich","essayer":"versuchen","royal":"königlich","citoyen":"Bürger","employer":"benutzen","appuyer":"stützen, drücken","ennuyer":"langweilen","essuyer":"abwischen","bruyant":"laut","ennuyeux":"langweilig","rayer":"kratzen, linieren","cerise":"Kirsche","citron":"Zitrone","français":"französisch","leçon":"Lektion","ceci":"dies","cirque":"Zirkus","recevoir":"erhalten","simple":"einfach"};   // Übersetzungen, oben rechts angezeigt
 const EXC = {"cap":"spoken","bus":"spoken","sud":"spoken","fils":"spoken","huit":"spoken"};          // Endkonsonant: spoken/silent
 const CH_EXC = {"orchestre":"k","psychologue":"k","chœur":"k","sandwich":"tsch","match":"tsch","caoutchouc":"tsch"};     // Laut ch: sch/k/tsch
-const NOMEN = ["mer","fer","cher","hier","fier","hiver","enfer","amer","cancer","revolver","pullover"];      // -er-Wörter, die kein Infinitiv sind
+const NOMEN = ["amer","cancer","revolver","pullover"];      // -er-Wörter, die kein Infinitiv sind
 const LETTERS = {"fils":"l"};
-const REASON = {"cap":"stammt aus dem Okzitanischen (Süden Frankreichs)","bus":"modernes Lehrwort","sud":"aus einer germanischen Sprache (Altenglisch) entlehnt","orchestre":"altgriechisch","psychologue":"altgriechisch","chœur":"altgriechisch","sandwich":"Fremdwort aus dem Englischen","match":"Fremdwort aus dem Englischen","caoutchouc":"Fremdwort aus dem Quechua","fils":"Aussprache historisch vereinfacht, Schreibweise blieb","donner":"nn","homme":"mm","bonne":"nn","huit":"Zahl acht: t wird gesprochen, wenn es allein steht oder vor einem Vokal (Liaison)","mer":"Einsilbig","fer":"Einsilbig","cher":"Einsilbig","hier":"Einsilbig","fier":"Einsilbig","hiver":"Nomen, auf -ver","enfer":"Nomen, auf -fer","amer":"Adjektiv","cancer":"Nomen","revolver":"Nomen, aus dem Englischen","femme":"a aus dem Altfranzösischen (fame), Schreibweise mit e","pullover":"direkter Anglizismus","femmes":"a aus dem Altfranzösischen (fame), Schreibweise mit e","ville":"Ausnahme vom l mouillé","mille":"Ausnahme vom l mouillé","tranquille":"Ausnahme vom l mouillé","fil":"Ausnahme vom l mouillé","il":"Ausnahme vom l mouillé"};
-const ORAL = ["donner","homme","bonne"];
+const REASON = {"cap":"stammt aus dem Okzitanischen (Süden Frankreichs)","bus":"modernes Lehrwort","sud":"aus einer germanischen Sprache (Altenglisch) entlehnt","orchestre":"altgriechisch","psychologue":"altgriechisch","chœur":"altgriechisch","sandwich":"Fremdwort aus dem Englischen","match":"Fremdwort aus dem Englischen","caoutchouc":"Fremdwort aus dem Quechua","fils":"Aussprache historisch vereinfacht, Schreibweise blieb","huit":"Zahl acht: t wird gesprochen, wenn es allein steht oder vor einem Vokal (Liaison)","amer":"Adjektiv","cancer":"Nomen","revolver":"Nomen, aus dem Englischen","femme":"a aus dem Altfranzösischen (fame), Schreibweise mit e","pullover":"direkter Anglizismus","femmes":"a aus dem Altfranzösischen (fame), Schreibweise mit e","ville":"Ausnahme vom l mouillé","mille":"Ausnahme vom l mouillé","tranquille":"Ausnahme vom l mouillé","fil":"Ausnahme vom l mouillé","il":"Ausnahme vom l mouillé"};
+const ORAL = [];
 const VOKAL = {"femme":{"from":"e","to":"a"},"femmes":{"from":"e","to":"a"}};
 const LNORMAL = ["ville","mille","tranquille","fil","il"];
 const EINS_E = ['le', 'je', 'me', 'te', 'se', 'que'];  // einsilbige Wörtchen: e wird als ö gesprochen  // Ausnahme vom l mouillé: normales l     // Ausnahme: ein Buchstabe wird anders gesprochen (z. B. e wie a)      // Wörter mit mm/nn: Vokal davor bleibt oral    // Begründung je Ausnahme  // Buchstaben, die im Wort stumm sind (z. B. l in fils)
@@ -134,7 +140,7 @@ const EINS_E = ['le', 'je', 'me', 'te', 'se', 'que'];  // einsilbige Wörtchen: 
    kinds: welche Regeln gelten (inf, stumm, es, ez, c, ch)
    ch: Positionen des ch mit Laut
    rules: Text für die Anzeige */
-const VOW = 'aeiouy';
+const VOW = 'aeiouyàâäéèêëîïôöùûüœ';
 function analyze(word) {
   const w = word.toLowerCase();
   const n = w.length;
@@ -163,11 +169,13 @@ function analyze(word) {
     rules.push({ pos: 0, text: 'Stummes h am Anfang' });
   }
 
-  if (w.endsWith('er') && NOMEN.includes(w)) {
-    const silben = (w.match(/[aeiouyàâäéèêëîïôöùûüœ]+/g) || []).length;
+  // Endung -ver / -fer (Nomen): er wird gesprochen
+  const verFer = /(ver|fer)$/.test(w) && n > 3;
+  const einsilbig = w.endsWith('er') && (w.replace(/y/g, 'j').match(/[aeiouàâäéèêëîïôöùûüœ]+/g) || []).length === 1;
+  if (w.endsWith('er') && (NOMEN.includes(w) || verFer || einsilbig)) {
     vokals.push({ from: last - 1, to: last, text: 'er' });   // Rahmen mit Annotation er
     kinds.push('nomen');
-    rules.push({ pos: last - 1, text: 'Ausnahme: er gesprochen (' + REASON[w] + ')' });
+    rules.push({ pos: last - 1, text: REASON[w] ? 'Ausnahme: er gesprochen (' + REASON[w] + ')' : (einsilbig ? 'Einsilbiges Wort: er gesprochen' : 'Endung -ver/-fer: er gesprochen') });
   } else if (w.endsWith('er') && n > 2) {
     ees.push({ from: last - 1, to: last });   // -er bleibt schwarz, Rahmen mit é
     kinds.push('inf'); rules.push({ pos: last - 1, text: 'Endung -er: er wie é, r stumm' });
@@ -270,7 +278,8 @@ function analyze(word) {
         k: 'ch: k (griechische Wörter, oder l, n, r nach ch)',
         tsch: 'ch: tsch (fast nur bei Fremdwörtern)'
       };
-      rules.push({ pos: k, text: CH_TEXT[laut] + chText });
+      const tchText = laut === 'tsch' && k > 0 && w[k - 1] === 't' ? 'tch wird tsch gesprochen' : CH_TEXT[laut];
+      rules.push({ pos: k, text: tchText + chText });
     }
   }
 
@@ -306,10 +315,12 @@ function analyze(word) {
       rules.push({ pos: p, text: 'Ausnahme: ' + VOKAL[w].from + ' wird ' + VOKAL[w].to + ' gesprochen (' + REASON[w] + ')' });
     }
   }
-  if (oralEx) {
-    const p = w.search(/nn|mm/);
-    kinds.push('oral');
-    rules.push({ pos: p, text: 'Ausnahme: Vokal offen, kein Nasal wegen ' + REASON[w] + ' (nn/mm gesprochen)' });
+  // Regel: Vokal vor nn oder mm bleibt offen, kein Nasal (bonne, femmes, homme, donner)
+  for (let k = 1; k < n - 1; k++) {
+    if ((w[k] === 'n' || w[k] === 'm') && w[k + 1] === w[k] && VOW.includes(w[k - 1])) {
+      kinds.push('oral');
+      rules.push({ pos: k - 1, text: 'Vokal offen, kein Nasal wegen ' + w[k] + w[k] });
+    }
   }
   const cutsHere = syllableCuts(w);
   for (let k = 1; k < n; k++) {
@@ -421,11 +432,77 @@ function analyze(word) {
   const uPos = [];
   for (let k = 0; k < n; k++) {
     // u im Nasal (un, um) ist kein ü
-    if (w[k] === 'u' && st[k] !== 'nasal' && st[k] !== 'silent' && w[k + 1] !== 'i' && !(k > 0 && 'oeaqœ'.includes(w[k - 1]))) uPos.push(k);
+    if (w[k] === 'u' && st[k] !== 'nasal' && st[k] !== 'silent' && w[k + 1] !== 'i' && w[k + 1] !== 'y' && !(k > 0 && 'oeaqœ'.includes(w[k - 1]))) uPos.push(k);
   }
   if (uPos.length) rules.push({ pos: uPos[0], text: 'u als ü' });
 
   // Regeln in der Reihenfolge ihres Auftretens im Wort
+  // ga, go, gu: g klingt hart wie deutsch g. gue: g hart, e wird nicht ausgesprochen.
+  for (let k = 0; k < n - 1; k++) {
+    if (w[k] !== 'g') continue;
+    const nx = w[k + 1];
+    if ('aou'.includes(nx) && !(nx === 'u' && 'eiéèêy'.includes(w[k + 2] || '') && w[k + 2])) {
+      vokals.push({ from: k, to: k, text: 'g (hart)' });
+      kinds.push('ghard');
+      rules.push({ pos: k, text: 'ga/go/gu: g wie deutsch g' });
+    }
+    if (nx === 'u' && w[k + 2] === 'e') {
+      st[k + 2] = 'silent';
+      rules.push({ pos: k + 1, text: 'gue: u und e stumm, g hart' });
+    }
+  }
+  // c vor e, é, è, ê, ë, i, î, ï, y klingt weich wie s (ç immer s)
+  for (let k = 0; k < n; k++) {
+    if (w[k] === 'ç') {
+      vokals.push({ from: k, to: k, text: 's (weich)' });
+      kinds.push('csoft');
+      rules.push({ pos: k, text: 'ç wird s (weich), vor a/o/u. Ohne Cedille wäre es k' });
+    } else if (w[k] === 'c' && k < n - 1 && 'eéèêëiîïy'.includes(w[k + 1])) {
+      const nx = w[k + 1];
+      vokals.push({ from: k, to: k, text: 's (weich)' });
+      kinds.push('csoft');
+      rules.push({ pos: k, text: 'c vor e/i/y: s (weich)' });
+    }
+  }
+  // y zwischen zwei Vokalen: i + j (das erste i gehört zum Vokal davor, das zweite klingt wie j)
+  const VOWEL_RE = /[aeiouyàâäéèêëîïôöùûüœ]/;
+  for (let k = 1; k < n - 1; k++) {
+    if (w[k] === 'y' && VOWEL_RE.test(w[k - 1]) && VOWEL_RE.test(w[k + 1])) {
+      const AY = { a: 'ej', o: 'uaj', u: 'üij' };
+      const AYCHAIN = { a: 'ay führt zu aij, ai wird zu ä/e → ej', o: 'oy führt zu oij, oi wird zu ua → uaj', u: 'uy führt zu uij, ui wird zu üi → üij' };
+      if (AY[w[k - 1]]) {
+        vokals.push({ from: k - 1, to: k, text: AY[w[k - 1]] });
+        kinds.push('yij');
+        rules.push({ pos: k - 1, text: AYCHAIN[w[k - 1]] });
+      } else {
+        vokals.push({ from: k, to: k, text: 'i + j' });
+        kinds.push('yij');
+        rules.push({ pos: k, text: 'y zwischen Vokalen: i + j' });
+      }
+    }
+  }
+  // g vor e, é, è, ê, i, y klingt weich wie sch. Bei ge + a/o (geo, gea) ist das e stumm.
+  for (let k = 0; k < n - 1; k++) {
+    if (w[k] !== 'g') continue;
+    const nx = w[k + 1];
+    if ('eéèêëiîïy'.includes(nx)) {
+      vokals.push({ from: k, to: nx === 'e' || nx === 'é' || nx === 'è' || nx === 'ê' || nx === 'ë' || nx === 'i' || nx === 'î' || nx === 'ï' || nx === 'y' ? k + 1 : k, text: 'sch (weich)' });
+      kinds.push('gsoft');
+      rules.push({ pos: k, text: 'g vor e/i/y: sch (weich)' });
+      if (nx === 'e' && (w[k + 2] === 'a' || w[k + 2] === 'o')) {
+        st[k + 1] = 'silent';
+        rules.push({ pos: k + 1, text: 'ge vor a/o: e stumm' });
+      }
+    }
+  }
+  // é wird als e gesprochen
+  for (let k = 0; k < n; k++) {
+    if (w[k] === 'é' && !(k > 0 && w[k - 1] === 'g')) {
+      vokals.push({ from: k, to: k, text: 'e' });
+      kinds.push('acute');
+      rules.push({ pos: k, text: 'é wird e gesprochen' });
+    }
+  }
   // v wird wie deutsch w gesprochen (wie in Wasser)
   for (let k = 0; k < n; k++) {
     if (w[k] === 'v') {
@@ -515,11 +592,9 @@ let lastWord = null;
 function groupMatches(kinds, g) {
   if (g === 'all') return true;
   if (g === 'stumm') return kinds.some(k => k === 'stumm' || k === 'es' || k === 'ez');
-  return kinds.includes(g);
-}
-function groupMatches(kinds, g) {
-  if (g === 'all') return true;
-  if (g === 'stumm') return kinds.some(k => k === 'stumm' || k === 'es' || k === 'ez');
+  if (g === 'g') return kinds.some(k => k === 'gsoft' || k === 'ghard' || k === 'gu');
+  if (g === 'y') return kinds.includes('yij');
+  if (g === 'c-weich') return kinds.includes('csoft');
   return kinds.includes(g);
 }
 function showWord() {
@@ -558,8 +633,17 @@ function renderWord(w) {
   // ui: Rahmen mit schwebendem üi
   a.uis.forEach(x => hints.push({ from: x.from, to: x.to, text: 'üi', cls: 'acc acc-ui', combo: true }));
   a.qus.forEach(x => hints.push({ from: x.from, to: x.to, text: 'k (hart)', cls: 'acc acc-qu', combo: true }));
+  // Überlappende Annotationen (z. B. c weich + Nasal oder é) werden zu einem Rahmen zusammengefasst
+  const merged = [];
+  hints.slice().sort((x, y) => x.from - y.from).forEach(h => {
+    const last = merged[merged.length - 1];
+    if (last && h.combo && last.combo && h.from <= last.to) {
+      last.to = Math.max(last.to, h.to);
+      if (h.text && !(last.text || '').split(' / ').includes(h.text)) last.text = last.text ? last.text + ' / ' + h.text : h.text;
+    } else merged.push(Object.assign({}, h));
+  });
   const startAt = new Map();
-  hints.forEach(h => { if (!startAt.has(h.from)) startAt.set(h.from, h); });
+  merged.forEach(h => { if (!startAt.has(h.from)) startAt.set(h.from, h); });
 
   const el = $('word');
   el.textContent = '';
@@ -580,7 +664,8 @@ function renderWord(w) {
     const h = startAt.get(k);
     if (h) {
       const wrap = document.createElement('span');
-      wrap.className = 'hg' + (h.combo ? ' combo ' + $('style').value + (h.text && h.text.length > 3 ? ' wide' : '') : '');
+      wrap.className = 'hg' + (h.combo ? ' combo ' + $('style').value : '');
+      if (h.combo && h.text) wrap.setAttribute('data-label', h.text);
       for (let j = h.from; j <= h.to; j++) letter(j, wrap);
       if (h.text) {
         const acc = document.createElement('span');

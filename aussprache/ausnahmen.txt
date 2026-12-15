@@ -16,20 +16,9 @@ match|tsch|Fremdwort aus dem Englischen
 caoutchouc|tsch|Fremdwort aus dem Quechua
 # Historisch vereinfachte Aussprache, die Schreibweise blieb
 fils|stumm:l+spoken|Aussprache historisch vereinfacht, Schreibweise blieb
-# mm/nn: kein Nasal, der Vokal davor bleibt offen
-donner|oral|nn
-homme|oral|mm
-bonne|oral|nn
 # Zahl: alleinstehend wird das t gesprochen
 huit|spoken|Zahl acht: t wird gesprochen, wenn es allein steht oder vor einem Vokal (Liaison)
 # Endung -er bei Nomen und Adjektiven: er wird gesprochen, kein é
-mer|nomen|Einsilbig
-fer|nomen|Einsilbig
-cher|nomen|Einsilbig
-hier|nomen|Einsilbig
-fier|nomen|Einsilbig
-hiver|nomen|Nomen, auf -ver
-enfer|nomen|Nomen, auf -fer
 amer|nomen|Adjektiv
 cancer|nomen|Nomen
 revolver|nomen|Nomen, aus dem Englischen
