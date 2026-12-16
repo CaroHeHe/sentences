@@ -424,3 +424,31 @@ ceci|dies
 cirque|Zirkus
 recevoir|erhalten
 simple|einfach
+carte|Karte
+copain|Kumpel
+comme|wie
+couteau|Messer
+culture|Kultur
+clair|klar
+crème|Sahne, Creme
+client|Kunde
+actif|aktiv
+avocat|Anwalt
+paille|Stroh
+taille|Größe, Taille
+bouteille|Flasche
+bataille|Schlacht
+oreille|Ohr
+bouillon|Brühe
+maille|Masche
+pareil|gleich, ähnlich
+parking|Parkplatz
+camping|Campingplatz
+shampooing|Shampoo
+meeting|Treffen
+smoking|Smoking
+footing|Joggen
+jogging|Jogging
+marketing|Marketing
+dancing|Tanzen
+ring|Ring

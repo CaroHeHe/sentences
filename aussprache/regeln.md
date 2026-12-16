@@ -112,7 +112,12 @@ Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal f
 ### c vor e, i, y und ç
 
 - **c vor e, é, è, ê, ë, i, î, ï, y** klingt weich wie **s** (difficile, cerise, citron). Die Übung zeigt die Annotation s (weich) nur über dem c; der Vokal danach liegt außerhalb des Rahmens.
+- **c vor a, o, u und Konsonant** klingt hart wie **k** (carte, café, classe, clair). Die Übung zeigt die Annotation k (hart).
 - **ç** steht nur vor a, o, u und klingt **s** (leçon, français). Ohne Cedille wäre c vor a, o, u ein **k** (garçon wäre sonst gar-kon).
+
+### ng am Wortende
+
+- **ng am Wortende** klingt wie ŋ (wie in Ring): parking, camping, meeting. Eigene Regel, kein Nasal.
 
 ### y zwischen Vokalen
 
@@ -214,7 +219,8 @@ Diese Buchstabenpaare werden immer gleich gesprochen. Sie werden als Gruppe mit 
 
 - **-il** und **-ill-** nach Vokal (a, e, o, u): das l wird nicht als l gesprochen, sondern als j. Der Vokal davor behält seinen Klang (soleil: so-lej; travailler: tra-wa-je; feuille: föj).
 - **-ille** nach Konsonant: wie ein langes i mit weichem j am Ende (fille: fij; famille: fa-mij).
-- **Ausnahmen** (normales l): ville, mille, tranquille, fil, il. Sie stehen in der Ausnahmeliste mit dem Hinweis „Ausnahme vom l mouillé“.
+- **Bei oil** wird zuerst oi zu oa/ua verschmolzen. Danach gibt es kein il mehr, das l bleibt normal (toile, toilette, poil). Ausnahme: oeil (oei wird ö + j, das l wird j).
+- **Ausnahmen** (normales l): ville, mille, tranquille (-ille nach Konsonant, aber normal). Sie stehen in der Ausnahmeliste mit dem Hinweis „Ausnahme vom l mouillé“. Bei fil und il gibt es keinen Vokal davor, deshalb ist das l dort normal und keine Ausnahme.
 
 ---
 
@@ -232,7 +238,7 @@ Datei `aussprache/ausnahmen.txt`, Format `wort|wert|Begründung`. Jede Ausnahme 
 - `spoken` / `silent`: Endkonsonant wird gesprochen / ist stumm (überschreibt die Regel für den Endkonsonanten)
 - `sch` / `k` / `tsch`: Laut des ch (überschreibt die Regel für ch)
 - `nomen`: Wort auf -er wird als er gesprochen (kein é)
-- `lnormal`: normales l, Ausnahme vom l mouillé (ville, mille, tranquille, fil, il)
+- `lnormal`: normales l, Ausnahme vom l mouillé (ville, mille, tranquille)
 - `vokal:e=a`: ein Buchstabe wird als anderer Laut gesprochen (femme, femmes: e wird a)
 - `stumm:<buchstaben>`: diese Buchstaben sind im Wort stumm, z. B. `stumm:l` für fils. Die Werte lassen sich mit + verbinden, z. B. `stumm:l+spoken` (fils: l stumm, s gesprochen)
 

@@ -30,5 +30,3 @@ femmes|vokal:e=a|a aus dem Altfranzösischen (fame), Schreibweise mit e
 ville|lnormal|Ausnahme vom l mouillé
 mille|lnormal|Ausnahme vom l mouillé
 tranquille|lnormal|Ausnahme vom l mouillé
-fil|lnormal|Ausnahme vom l mouillé
-il|lnormal|Ausnahme vom l mouillé
