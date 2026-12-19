@@ -444,11 +444,18 @@ maille|Masche
 pareil|gleich, ähnlich
 parking|Parkplatz
 camping|Campingplatz
-shampooing|Shampoo
 meeting|Treffen
 smoking|Smoking
 footing|Joggen
 jogging|Jogging
 marketing|Marketing
 dancing|Tanzen
-ring|Ring
+parlent|sie sprechen
+mangent|sie essen
+donnent|sie geben
+regardent|sie schauen
+jouent|sie spielen
+habitent|sie wohnen
+week-end|Wochenende
+seine|Seine (Fluss in Paris)
+week|Woche

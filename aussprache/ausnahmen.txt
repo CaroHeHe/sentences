@@ -18,10 +18,11 @@ caoutchouc|tsch|Fremdwort aus dem Quechua
 fils|stumm:l+spoken|Aussprache historisch vereinfacht, Schreibweise blieb
 # Zahl: alleinstehend wird das t gesprochen
 huit|spoken|Zahl acht: t wird gesprochen, wenn es allein steht oder vor einem Vokal (Liaison)
+sept|stumm:p+spoken|Zahl sieben: p stumm, t wird gesprochen
 # Endung -er bei Nomen und Adjektiven: er wird gesprochen, kein é
 amer|nomen|Adjektiv
 cancer|nomen|Nomen
-revolver|nomen|Nomen, aus dem Englischen
+revolver|nomen+vokal:e=e|Nomen aus dem Englischen: e wird e gesprochen, nicht ö
 # Historische Verschiebung: der Buchstabe wird anders gesprochen
 femme|vokal:e=a|a aus dem Altfranzösischen (fame), Schreibweise mit e
 pullover|nomen|direkter Anglizismus
@@ -30,3 +31,9 @@ femmes|vokal:e=a|a aus dem Altfranzösischen (fame), Schreibweise mit e
 ville|lnormal|Ausnahme vom l mouillé
 mille|lnormal|Ausnahme vom l mouillé
 tranquille|lnormal|Ausnahme vom l mouillé
+marketing|vokal:e=e|Anglizismus aus dem Englischen: e wird e gesprochen, nicht ö
+meeting|vokal:ee=i|Anglizismus aus dem Englischen
+week-end|vokal:ee=i+oral+spoken|Anglizismus aus dem Englischen (week-end): ee wird i, e bleibt e, kein Nasal, d wird gesprochen
+seine|vokal:ei=e|Name (Fluss Seine)
+client|nasal:a(ng)|Ausnahme zur Regel en nach i = ä(ng): hier a(ng) (klijɑ̃)
+week|vokal:ee=i|Anglizismus aus dem Englischen
