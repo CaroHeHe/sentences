@@ -582,25 +582,29 @@ function nasalHint(w, s0, k) {
    Zwischen zwei Kernen: ein Konsonant geht zur nächsten Silbe; bei zwei oder mehr Konsonanten
    bleibt der letzte Konsonant (oder die Gruppe pl, bl, cl, fl, gl, pr, br, cr, dr, fr, gr, tr, vr, ch, ph, th, gn)
    bei der nächsten Silbe. Gibt die Start-Positionen einer neuen Silbe zurück. */
+// Vokalpaare, die zusammen einen Laut bilden (eau: e+a+u, dazu die Paare unten)
+const DIPH = ['ai', 'ei', 'au', 'eu', 'ou', 'oi', 'oy', 'ui', 'ay', 'ey', 'œu'];
+function DIPH_OK(w, e) {
+  if (w.substr(e, 3) === 'eau') return true;
+  if (w.substr(e - 2, 3) === 'eau' && e - 2 >= 0) return true;
+  return DIPH.includes(w.substr(e, 2));
+}
 function syllableCuts(w) {
   const n = w.length;
-  const isV = k => 'aeiouyàâéèêëîïôùûœ'.includes(w[k]) && !(w[k] === 'u' && k > 0 && w[k - 1] === 'q');
+  // gu vor e/i/y: das u ist stumm (langue, guerre) und zählt nicht als Vokal
+  const isV = k => 'aeiouyàâéèêëîïôùûœ'.includes(w[k]) && !(w[k] === 'u' && k > 0 && (w[k - 1] === 'q' || (w[k - 1] === 'g' && (k + 1 < n && 'eiéèêy'.includes(w[k + 1])))));
+  // Stummes e am Wortende zählt nicht als Vokal
+  const lim = w.endsWith('e') && n > 2 ? n - 1 : n;
+  const isVk = k => k < lim && isV(k);
   const groups = [];
   for (let k = 0; k < n; ) {
-    if (isV(k)) { let e = k; while (e + 1 < n && isV(e + 1)) e++; groups.push([k, e]); k = e + 1; }
+    // y gilt als doppeltes i: hinter dem y endet die Silbe (pay|er, voy|age, joy|eux)
+    // Nur bekannte Buchstabenpaare sind ein Laut (ai, ou, eu, eau ...). Zwei Vokale wie é + u sind zwei Laute.
+    if (isVk(k)) { let e = k; while (e + 1 < n && isVk(e + 1) && w[e] !== 'y' && DIPH_OK(w, e)) e++; groups.push([k, e]); k = e + 1; }
     else k++;
   }
-  // Stummes e am Wortende: bildet nur dann eine eigene Silbe, wenn davor 2 oder mehr Konsonanten stehen (ta|ble, or|ches|tre).
-  // Bei einem einzelnen Konsonanten (pe|tite, chose) oder doppelten Konsonanten (bonne) bleibt es an der Vorsilbe.
-  if (groups.length > 1) {
-    const last = groups[groups.length - 1][0];
-    const prevEnd = groups[groups.length - 2][1];
-    if (w.endsWith('e') && last === n - 1) {
-      const C = w.slice(prevEnd + 1, last);
-      const units = s => { let c = 0; for (let i = 0; i < s.length;) { if (s.substr(i, 2) === 'ch' || s[i] === s[i + 1]) i += 2; else i += 1; c++; } return c; };
-      if (units(C) < 2) groups.pop();
-    } else if (w.endsWith('es') && n > 3 && last === n - 2) groups.pop();
-  }
+  // Stummes -es bildet keine Silbe (femmes); das stumme e am Wortende ist schon ausgenommen
+  if (groups.length > 1 && w.endsWith('es') && n > 3 && groups[groups.length - 1][0] === n - 2) groups.pop();
   const cluster = /^[pbcdfgtv][lr]$|^(ch|ph|th|gn)$/;
   const cuts = [];
   for (let g = 0; g < groups.length - 1; g++) {
@@ -613,9 +617,9 @@ function syllableCuts(w) {
     else cut = cluster.test(C.slice(-2)) ? b - 2 : b - 1;
     cuts.push(cut);
   }
-  // n/m direkt vor einem Vokal gehört zur nächsten Silbe (une: u|ne, ami: a|mi), auch wenn das e am Ende stumm ist
+  // n/m direkt vor einem gesprochenen Vokal gehört zur nächsten Silbe (ami: a|mi). Ein stummes e am Ende zählt nicht (ruine, une)
   for (let k = 1; k < n - 1; k++) {
-    if ((w[k] === 'n' || w[k] === 'm') && isV(k - 1) && isV(k + 1) && !cuts.includes(k)) cuts.push(k);
+    if ((w[k] === 'n' || w[k] === 'm') && isVk(k - 1) && isVk(k + 1) && !cuts.includes(k)) cuts.push(k);
   }
   return cuts.sort((x, y) => x - y);
 }

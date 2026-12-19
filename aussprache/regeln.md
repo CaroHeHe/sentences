@@ -255,13 +255,15 @@ Offen: weitere Ausnahmenlisten des Projekts.
 
 ## Silbentrennung (Heuristik)
 
-- Jede Vokalgruppe ist ein Silbenkern (ai, eau, ou, eu zählen als eine Gruppe).
-- Ein stummes e am Wortende bildet nur dann eine eigene Silbe, wenn davor zwei oder mehr Konsonanten stehen (ta|ble, or|ches|tre). Bei einem einzelnen Konsonanten oder doppelten Konsonanten bleibt es an der Vorsilbe (pe|tite, chose, bonne).
+- Jeder Vokallaut ist ein Silbenkern. Nebeneinanderstehende Vokale bilden nur dann einen Laut, wenn es ein bekanntes Paar ist (ai, au, ei, eu, ou, oi, oy, ui, eau, œu). Sonst ist jeder Vokal eine eigene Silbe (ré|us|sir, po|è|me).
+- Ein stummes e am Wortende zählt nicht als Vokal und bildet keine Silbe (table, chose, bonne, langue). Die Vorsilbe bleibt einsilbig.
+- Ein u nach g vor e, i oder y ist stumm (gu, gui): es zählt nicht als Vokal (langue, guerre). Ein u nach q ist ebenfalls stumm.
 - Stummes -es bildet keine Silbe (femmes). Endungen -er und -ez bleiben mit e als Silbenkern (par|ler, par|lez).
 - Zwischen zwei Kernen: bei einem Konsonanten geht er zur nächsten Silbe (a|mis). Bei zwei Konsonanten wird getrennt (man|ger), außer die Gruppe ist pl, bl, cl, fl, gl, pr, br, cr, dr, fr, gr, tr, vr oder ch, ph, th, gn (pu|blic).
 - Bei drei Konsonanten bleibt der letzte bei der nächsten Silbe (sand|wich).
 - Die Trennung ist eine Näherung. Genauer sind Trennmuster-Bibliotheken (z. B. Hyphenopoly.js oder Pyphen), die nicht eingebaut sind.
 - Anzeige: senkrechter Strich | zwischen den Silben.
+- Jeder Vokallaut ist in einer eigenen Silbe. Ein stummes e am Wortende zählt nicht.
 
 ---
 
