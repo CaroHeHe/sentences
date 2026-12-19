@@ -40,8 +40,9 @@ Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal f
 
 ### Stummes e in der Wortmitte
 
-- **Wortinneres:** Zwischen Konsonanten fällt das e im schnellen Sprechen oft weg, sofern keine zu schwere Konsonantenhäufung entsteht (samedi → „sam’di“).
-- **Drei-Konsonanten-Regel (loi des trois consonnes):** Ein eigentlich stummes e in der Wortmitte wird nicht stumm, wenn es sonst eine Häufung von 3 oder mehr Konsonanten ergäbe. Die Regel sagt nur, dass das e nicht stumm wird. Wie es ausgesprochen wird, bestimmt eine andere Regel. Die Buchstabengruppe ch zählt dabei als ein Konsonant, ebenso doppelte Konsonanten (tt, nn, mm, ll).
+- **Wortinneres:** Ein e im Wortinneren kann nur stumm sein, wenn es am Ende einer Silbe steht (sa|me|di → „sam’di“). Die Silbentrennung entscheidet darüber, nicht nur die Lage zwischen Konsonanten.
+- **Geschlossene Silbe:** Ein e in einer geschlossenen Silbe (die Silbe endet auf einen Konsonanten) ist kein stummes e (vert, perte, herbe). Es bleibt e.
+- **Drei-Konsonanten-Regel (loi des trois consonnes):** Ein e am Silbenende in der Wortmitte wird nicht stumm, wenn es sonst eine Häufung von 3 oder mehr Konsonanten ergäbe. In geschlossener Silbe gilt diese Regel nicht, dort ist das e ohnehin kein stummes e (vert). Die Regel sagt nur, dass das e nicht stumm wird. Wie es ausgesprochen wird, bestimmt eine andere Regel. Die Buchstabengruppe ch zählt dabei als ein Konsonant, ebenso doppelte Konsonanten (tt, nn, mm, ll).
 
 ### Stummes h am Anfang
 

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aussprache Französisch: eigener Text</title>
+<link rel="icon" href="../svo/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lib/aussprache.css">
+<style>
+  main { max-width: 1200px; }
+  .io { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px; }
+  .io textarea, .io .out { width:100%; box-sizing:border-box; height:360px; font-size:1.4rem; line-height:1.6; padding:12px; border:1px solid var(--border); border-radius:12px; background:var(--card); color:var(--text); font-family:inherit; }
+  .io .out { overflow:auto; position:relative; white-space:pre-wrap; }
+  .out .word { font-size:1.4rem; padding:0; min-height:0; text-align:left; justify-content:flex-start; }
+  .out .word.sentence { display:block; }
+  .out .word .sw { margin-bottom:.4em; }
+  .out .space { white-space:pre; display:inline-block; width:.7em; }
+  .hint { color:var(--muted); font-size:.9rem; margin-top:8px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="titlebar">
+    <h1>Aussprache: eigener Text</h1>
+    <a class="menulink" href="aussprache.html">zur Übung</a>
+  </div>
+  <p class="lead">Links schreiben. Rechts erscheinen die Boxen und Annotationen für ein Wort, sobald nach dem Wort ein Leerzeichen steht. Das Wort davor wird bis dahin Buchstabe für Buchstabe angezeigt.</p>
+  <div class="controls">
+    <label>Darstellung <select id="style">
+      <option value="frame">Rahmen</option>
+      <option value="tint">Farbe</option>
+    </select></label>
+    <label class="chk"><input type="checkbox" id="showAnn" checked> Annotation zeigen</label>
+  </div>
+  <div class="io">
+    <textarea id="input" placeholder="Text schreiben …"></textarea>
+    <div id="out" class="out"><div id="done" class="word"></div><span id="tail"></span></div>
+  </div>
+  <p class="hint">Die Regeln stehen in <code>lib/regeln.js</code>, die Darstellung in <code>lib/aussprache.css</code>. Beide nutzt auch die Übung.</p>
+</main>
+<script src="lib/regeln.js"></script>
+<script>
+const input = document.getElementById('input');
+const done = document.getElementById('done');
+const tail = document.getElementById('tail');
+let doneText = '';
+
+function opts() {
+  return { style: document.getElementById('style').value, keepSpaces: true };
+}
+
+// Vollständig abgeschlossene Wörter (bis zum letzten Leerzeichen) mit Boxen, der Rest als Klartext
+function update() {
+  const text = input.value;
+  const m = text.search(/\s\S*$/);
+  const completed = m >= 0 ? text.slice(0, m + 1) : '';
+  if (completed !== doneText) {
+    doneText = completed;
+    done.textContent = '';
+    if (completed.trim()) renderSentence(completed, done, opts());
+  }
+  tail.textContent = text.slice(completed.length);
+}
+
+input.addEventListener('input', update);
+document.getElementById('style').addEventListener('change', () => { doneText = ''; update(); });
+document.getElementById('showAnn').addEventListener('change', () => {
+  document.body.classList.toggle('noann', !document.getElementById('showAnn').checked);
+});
+update();
+</script>
+</body>
+</html>
