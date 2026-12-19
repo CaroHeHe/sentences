@@ -178,6 +178,8 @@ const EINS_E = ['le', 'je', 'me', 'te', 'se', 'que', 'ce', 'de', 'ne'];  // eins
 const VOW = 'aeiouyàâäéèêëîïôöùûüœ';
 // Positionen eines Apostrophs im Wort (c'est): dort beginnt ein neues Wortstück
 let curApos = [];
+let liaisonOn = false;
+let hideArrowNums = false;   // im Text: Nummern der Pfeile ausblenden
 // Infinitive auf -ver/-fer sind Verben: -er wird é (keine Nomen-Regel)
 const INF_VERFER = ['trouver', 'sauver', 'arriver', 'prouver', 'retrouver', 'éprouver', 'approuver', 'couver', 'lever', 'relever', 'élever', 'enlever', 'achever', 'rêver', 'crever', 'observer', 'conserver', 'préserver', 'réserver', 'énerver', 'dériver', 'graver', 'étouffer', 'coiffer'];
 function analyze(word) {
@@ -697,6 +699,19 @@ function analyze(word) {
       if (r.pos === ar.c && /^(c |ç|ga\/go|g vor|Vokal offen|keine Nasale|Endung -ver)/.test(r.text)) r.text = ar.num + ' ' + r.text;
     });
   });
+  // Liaison (nur im Satz, obligatorische Fälle): der Endkonsonant wird gesprochen
+  if (liaisonOn && n > 1 && st[last] === 'silent' && 'dpstxz'.includes(w[last])) {
+    st[last] = 'spoken';
+    for (let i = rules.length - 1; i >= 0; i--) if (rules[i].pos === last && /^Stumm/.test(rules[i].text)) rules.splice(i, 1);
+    rules.push({ pos: last, text: 'Liaison nach ' + liaisonOn + ': ' + w[last] + ' wird vor Vokal gesprochen' });
+  } else if (liaisonOn && n > 1 && st[last] === 'nasal' && 'nm'.includes(w[last])) {
+    // Nasal-Liaison (un, mon, en): das n wird gesprochen, der Vokal davor ist nicht mehr nasal
+    st[last] = 'spoken';
+    for (let j = 0; j < last; j++) if (st[j] === 'nasal') st[j] = null;
+    for (let i = nasals.length - 1; i >= 0; i--) if (nasals[i].to === last) nasals.splice(i, 1);
+    for (let i = rules.length - 1; i >= 0; i--) if (/^Nasal/.test(rules[i].text) && rules[i].pos < last) rules.splice(i, 1);
+    rules.push({ pos: last, text: 'Liaison nach ' + liaisonOn + ': ' + w[last] + ' wird vor Vokal gesprochen' });
+  }
   const ordered = rules.slice().sort((x, y) => x.pos - y.pos).map(r => r.text);
   return { st, kinds, ch, uPos, nasals, gus, ous, aus, ais, eus, ois, uis, ees, vokals, qus, csoftArrows: csoftArrows.concat(nnArrows, erArrows), ruleList: rules, rules: ordered.filter((x, i) => ordered.indexOf(x) === i) };
 }
@@ -807,6 +822,7 @@ function isEHint(h) {
   return c.includes('acc-vokal') && ['ö', 'e', 'a', 'é'].includes(t);
 }
 function showWord() {
+  hideArrowNums = false;
   lastSentence = null;
   const g = $('group').value;
   const pool = WORDS.filter(x => groupMatches(analyze(x).kinds, g));
@@ -853,7 +869,7 @@ function drawArrows(el, arrows) {
     path.setAttribute('stroke-width', '1.6');
     path.setAttribute('marker-end', 'url(#arrowhead)');
     svg.appendChild(path);
-    if (num) {
+    if (num && !hideArrowNums) {
       const lb = document.createElementNS(ns, 'text');
       lb.setAttribute('x', straight ? (x1 + x2) / 2 - 4 : (x1 + x2) / 2 + 6);
       // Pfeil zum er: Nummer unter dem Bogen, damit sie nicht vom Rahmen des er verdeckt wird
@@ -879,7 +895,7 @@ function renderWord(w) {
   const apos = [];
   let cnt = 0;
   for (const ch of w) { if (ch === "'") apos.push(cnt); else cnt++; }
-  showRules(drawWordInto(el, letters, false, apos));
+  showRules(drawWordInto(el, letters, true, apos));
 }
 
 // Zeichnet ein Wort mit allen Annotationen in das Element el und gibt die Regeln zurück
@@ -1008,31 +1024,112 @@ function showRules(list) {
 }
 
 // Ganzer Satz: jedes Wort wird mit denselben Optionen gezeichnet
+// Obligatorische Liaison (nur diese Fälle): Artikel/Begleiter + Nomen, Pronomen + Verb,
+// vorangestellte Adjektive + Nomen, einsilbige Präpositionen/Adverbien, feste Wendungen
+const LIAISON_DET = ['les', 'des', 'mes', 'tes', 'ses', 'ces', 'nos', 'vos', 'leurs', 'aux', 'un', 'mon', 'ton', 'son', 'certains', 'quelques', 'plusieurs'];
+const LIAISON_PRON = ['nous', 'vous', 'ils', 'elles'];
+const LIAISON_ADJ = ['petit', 'grand', 'beaux', 'vieux', 'gros', 'mauvais', 'nouveaux', 'bon', 'bons'];
+const LIAISON_PREP = ['en', 'dans', 'sous', 'sans', 'chez', 'dès', 'vers', 'devant', 'avant', 'durant', 'pendant', 'hors', 'très', 'plus', 'moins', 'pas', 'jamais', 'toujours', 'assez', 'trop', 'beaucoup', 'tout', 'tant', 'fort', 'plutôt', 'quand', 'comment'];
+const LIAISON_FIXED = [['tout', 'à'], ['temps', 'en']];
+const VOKAL_START = /^[aeiouyàâäéèêëîïôöùûüœ]/i;
+
+// Gibt die Art der Liaison zurück (für die Regelanzeige) oder '' wenn keine obligatorische Liaison
+function liaisonContext(a, b) {
+  if (!VOKAL_START.test(b)) return '';
+  if (LIAISON_DET.includes(a)) return 'Artikel/Begleiter';
+  if (LIAISON_PRON.includes(a)) return 'Personalpronomen';
+  if (LIAISON_ADJ.includes(a)) return 'Adjektiv';
+  if (LIAISON_PREP.includes(a)) return 'Präposition/Adverb';
+  if (LIAISON_FIXED.some(([x, y]) => x === a && y === b)) return 'feste Wendung';
+  return '';
+}
+
 function renderSentence(s) {
   applyAsize();
+  hideArrowNums = true;
   lastSentence = s;
   $('trans').textContent = '';
   const el = $('word');
   el.textContent = '';
   el.classList.add('sentence');
   // Wörter werden gezeichnet, Satzzeichen (, . ' ! ? - ; : " …) als eigene kleine Zeichen
-  // Wörter (auch mit Apostroph wie c'est, aujourd'hui) werden gezeichnet, übrige Satzzeichen als kleine Zeichen
+  const WORD_RE = /^[a-zA-ZàâäçéèêëîïôöùûüœÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒ]+(?:['’-][a-zA-ZàâäçéèêëîïôöùûüœÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒ]+)*$/;
+  const LIAISON_SUP = ['¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
   const tokens = s.match(/[a-zA-ZàâäçéèêëîïôöùûüœÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒ]+(?:['’-][a-zA-ZàâäçéèêëîïôöùûüœÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒ]+)*|[^\sa-zA-ZàâäçéèêëîïôöùûüœÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒ]/g) || [];
-  tokens.forEach(tok => {
+  const spans = [];
+  const liaisons = [];
+  tokens.forEach((tok, ti) => {
     const span = document.createElement('span');
-    if (/^[a-zA-ZàâäçéèêëîïôöùûüœÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒ]+(?:['’-][a-zA-ZàâäçéèêëîïôöùûüœÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŒ]+)*$/.test(tok)) {
+    spans.push(span);
+    if (WORD_RE.test(tok)) {
       span.className = 'sw';
       el.appendChild(span);
       const apos = [];
       let cnt = 0;
       for (const ch of tok) { if (ch === "'" || ch === '’') apos.push(cnt); else cnt++; }
-      drawWordInto(span, tok.replace(/['’]/g, '').toLowerCase(), true, apos);
+      const lw = tok.replace(/['’]/g, '').toLowerCase();
+      // Liaison: nächstes Wort (ohne Apostroph) und Kontext prüfen
+      const nxt = tokens[ti + 1];
+      const nw = nxt !== undefined && WORD_RE.test(nxt) ? nxt.replace(/['’]/g, '').toLowerCase() : undefined;
+      const last = lw.length - 1;
+      let isLiaison = false;
+      const kind = nw !== undefined && last > 0 ? liaisonContext(lw, nw) : '';
+      if (kind) {
+        const base = analyze(lw);
+        const lc = lw[last];
+        isLiaison = (base.st[last] === 'silent' && 'dpstxz'.includes(lc)) || (base.st[last] === 'nasal' && 'nm'.includes(lc));
+      }
+      liaisonOn = isLiaison ? kind : false;
+      drawWordInto(span, lw, true, apos);
+      liaisonOn = false;
+      if (isLiaison) liaisons.push({ from: span, k: last, to: ti + 1, sup: LIAISON_SUP });
     } else {
       span.className = 'punct';
       span.textContent = tok;
       el.appendChild(span);
     }
   });
+  // Liaison-Pfeile: vom gesprochenen Endkonsonanten zum Vokal des nächsten Wortes (nummeriert)
+  el.querySelectorAll('svg.liaison').forEach(x => x.remove());
+  if (liaisons.length) {
+    const base = el.getBoundingClientRect();
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'liaison');
+    svg.setAttribute('width', base.width);
+    svg.setAttribute('height', base.height);
+    svg.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;overflow:visible;color:var(--text)';
+    svg.innerHTML = '<defs><marker id="liaisonhead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L7,4 L0,8 z" fill="currentColor"/></marker></defs>';
+    let num = 0;
+    liaisons.forEach(li => {
+      const c = li.from.querySelector('[data-i="' + li.k + '"]');
+      const v = spans[li.to] && spans[li.to].querySelector('[data-i="0"]');
+      if (!c || !v) return;
+      const rc = c.getBoundingClientRect();
+      const rv = v.getBoundingClientRect();
+      const x1 = rc.left + rc.width / 2 - base.left;
+      const y1 = rc.bottom - base.top + 6;
+      const x2 = rv.left + rv.width / 2 - base.left;
+      const y2 = rv.bottom - base.top + 6;
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' Q ' + (x1 + x2) / 2 + ' ' + (Math.max(y1, y2) + 34) + ' ' + x2 + ' ' + y2);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', 'currentColor');
+      path.setAttribute('stroke-width', '1.6');
+      path.setAttribute('marker-end', 'url(#liaisonhead)');
+      svg.appendChild(path);
+      const lb = document.createElementNS(ns, 'text');
+      lb.setAttribute('x', (x1 + x2) / 2 + 6);
+      lb.setAttribute('y', Math.max(y1, y2) + 34 + 14);
+      lb.setAttribute('font-size', '18');
+      lb.setAttribute('font-weight', 'bold');
+      lb.setAttribute('fill', 'currentColor');
+      lb.textContent = hideArrowNums ? '' : (li.sup[num] || String(num + 1));
+      svg.appendChild(lb);
+      num++;
+    });
+    el.appendChild(svg);
+  }
   $('rule').textContent = 'Regeln: mit der Maus über eine Box oder einen Buchstaben fahren.';
 }
 
