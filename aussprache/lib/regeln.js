@@ -159,6 +159,7 @@ function analyze(word) {
     vokals.push({ from: p, to: p, text: 'ö' });
     kinds.push('schwa');
     rules.push({ pos: p, text: 'Einsilbiges Wort: e wie ö' });
+    rules.push({ pos: p, text: 'e in offener Silbe: ö' });
   }
   // Regel 9: unbetontes e am Wortende ist stumm (einsilbige Wörtchen bleiben gesprochen)
   if (w.endsWith('e') && n > 2 && !EINS_E.includes(w)) {
@@ -484,10 +485,16 @@ function analyze(word) {
   }
   // é wird als e gesprochen
   for (let k = 0; k < n; k++) {
-    if ((w[k] === 'é' && !(k > 0 && w[k - 1] === 'g')) || w[k] === 'è' || w[k] === 'ê') {
-      vokals.push({ from: k, to: k, text: 'e' });
+    if (w[k] === 'é' || w[k] === 'è' || w[k] === 'ê') {
+      // é wird e gesprochen, è und ê werden ä gesprochen
+      const laut = w[k] === 'é' ? 'e' : 'ä';
+      vokals.push({ from: k, to: k, text: w[k] === 'é' ? 'e' : 'e/ä' });
       kinds.push('acute');
-      rules.push({ pos: k, text: w[k] + ' wird e gesprochen' });
+      rules.push({ pos: k, text: w[k] + ' wird e/' + laut + ' gesprochen' });
+      // Am Wortende -ès: ohne den Akzent wäre das es stumm
+      if (w.endsWith('ès') && k === n - 2) rules.push({ pos: k, text: '-ès am Ende: sonst e stumm' });
+      // In offener Silbe wäre der Vokal sonst ö; der Akzent macht ihn zu e (é) bzw. ä (è, ê)
+      if (syllableCuts(w).includes(k + 1)) rules.push({ pos: k, text: w[k] + ' in offener Silbe: ' + laut + ' statt ö' });
     }
   }
   // v wird wie deutsch w gesprochen (wie in Wasser)
@@ -504,7 +511,6 @@ function analyze(word) {
     const mark = (from, to) => { for (let j = from; j <= to; j++) covered.add(j); };
     [...vokals, ...ees, ...eus, ...ais, ...aus, ...ous, ...ois, ...uis, ...gus].forEach(x => mark(x.from, x.to));
     nasals.forEach(x => mark(x.from, x.to));
-    gHide.forEach(i => covered.add(i));
     const cutsE = syllableCuts(w);
     const isCons = c => c !== undefined && !VOW.includes(c);
     // e am Wortanfang vor Konsonant (essuyer, elle, école): offen = ö, geschlossen = e
@@ -583,10 +589,14 @@ function nasalHint(w, s0, k) {
    bleibt der letzte Konsonant (oder die Gruppe pl, bl, cl, fl, gl, pr, br, cr, dr, fr, gr, tr, vr, ch, ph, th, gn)
    bei der nächsten Silbe. Gibt die Start-Positionen einer neuen Silbe zurück. */
 // Vokalpaare, die zusammen einen Laut bilden (eau: e+a+u, dazu die Paare unten)
-const DIPH = ['ai', 'ei', 'au', 'eu', 'ou', 'oi', 'oy', 'ui', 'ay', 'ey', 'œu'];
+const DIPH = ['ai', 'ei', 'au', 'eu', 'ou', 'oi', 'oy', 'ui', 'ie', 'ay', 'ey', 'œu'];
 function DIPH_OK(w, e) {
   if (w.substr(e, 3) === 'eau') return true;
   if (w.substr(e - 2, 3) === 'eau' && e - 2 >= 0) return true;
+  // i vor e, é, è, ê ist ein Gleitvokal (pièce, lièvre, pied): kein eigener Silbenkern
+  if (w[e] === 'i' && e + 1 < w.length && 'eéèêë'.includes(w[e + 1])) return true;
+  // -ion ist eine Gleitsilbe: das i gehört zum o (question = ques|tion)
+  if (w.substr(e, 2) === 'io' && w[e + 2] === 'n') return true;
   return DIPH.includes(w.substr(e, 2));
 }
 function syllableCuts(w) {

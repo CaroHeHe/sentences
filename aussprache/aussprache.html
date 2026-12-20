@@ -29,6 +29,7 @@
       <option value="nasal">Nasale</option>
       <option value="e">e-Regeln (alle)</option>
       <option value="e1">e in einsilbigen Wörtern</option>
+      <option value="accent">é und è</option>
       <option value="ng">ng (ŋ)</option>
       <option value="gn">gn (ñ)</option>
       <option value="ch">Laut ch</option>
@@ -101,7 +102,7 @@
     <p><b>ay:</b> ay führt zu aij, ai wird zu ä/e → <b>ej</b> (payer, rayer). <b>oy:</b> oy führt zu oij, oi wird zu ua → <b>uaj</b> (voyage, joyeux). <b>uy:</b> uy führt zu uij, ui wird zu üi → <b>üij</b> (appuyer, bruyant).</p>
     <p><b>l mouillé:</b> -il, -ill nach Vokal wird j (soleil, feuille, paille). -ille nach Konsonant: ij (fille, famille). Bei oil wird zuerst oi zu oa/ua verschmolzen, danach gibt es kein il mehr: das l bleibt normal (toile, toilette). Ausnahmen: ville, mille, tranquille (normales l).</p>
       <h3>5. Silbentrennung</h3>
-    <p><b>Jeder Vokallaut ist eine eigene Silbe:</b> ré|us|sir, po|è|me. Nebeneinanderstehende Vokale bilden nur bei ai, au, ei, eu, ou, oi, oy, ui, eau und œu einen Laut (beau, chaude).</p>
+    <p><b>Jeder Vokallaut ist eine eigene Silbe:</b> ré|us|sir, po|è|me. Nebeneinanderstehende Vokale bilden nur bei ai, au, ei, eu, ou, oi, oy, ui, eau und œu einen Laut (beau, chaude). Ein i vor e, é, è, ê ist ein Gleitvokal und kein eigener Silbenkern (pied, pièce, lièvre). -ion ist eine Gleitsilbe: das i gehört zum o (ques|tion).</p>
     <p><b>y:</b> gilt als doppeltes i. Nach dem y wird getrennt (pay|er, joy|eux).</p>
     <p><b>Stummes e am Wortende zählt nicht:</b> table, porte und langue sind einsilbig. Auch das u in gue, gui zählt nicht (langue, guerre).</p>
     <p><b>Ein Konsonant zwischen zwei Vokalen</b> gehört zur nächsten Silbe (a|mi, a|mour). Das gilt auch für n und m vor einem Vokal (ami), aber nicht, wenn das e am Ende stumm ist (une, ruine).</p>
@@ -118,8 +119,9 @@
 let lastWord = null;
 let lastSentence = null;
 
-function groupMatches(kinds, g) {
+function groupMatches(kinds, g, word) {
   if (g === 'all') return true;
+  if (g === 'accent') return word.includes('é') || word.includes('è');
   if (g === 'stumm') return kinds.some(k => k === 'stumm' || k === 'es' || k === 'ez');
   if (g === 'g') return kinds.some(k => k === 'gsoft' || k === 'ghard' || k === 'gu');
   if (g === 'y') return kinds.includes('yij');
@@ -165,7 +167,7 @@ function showWord() {
   hideArrowNums = false;
   lastSentence = null;
   const g = $('group').value;
-  const pool = WORDS.filter(x => groupMatches(analyze(x).kinds, g));
+  const pool = WORDS.filter(x => groupMatches(analyze(x).kinds, g, x));
   if (!pool.length) { $('word').textContent = ''; $('rule').textContent = 'Keine Wörter für diese Regel.'; return; }
   let w = pool[Math.floor(Math.random() * pool.length)];
   if (pool.length > 1 && w === lastWord) w = pool[(pool.indexOf(w) + 1) % pool.length];

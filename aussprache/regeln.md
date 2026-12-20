@@ -255,7 +255,7 @@ Offen: weitere Ausnahmenlisten des Projekts.
 
 ## Silbentrennung (Heuristik)
 
-- Jeder Vokallaut ist ein Silbenkern. Nebeneinanderstehende Vokale bilden nur dann einen Laut, wenn es ein bekanntes Paar ist (ai, au, ei, eu, ou, oi, oy, ui, eau, œu). Sonst ist jeder Vokal eine eigene Silbe (ré|us|sir, po|è|me).
+- Jeder Vokallaut ist ein Silbenkern. Nebeneinanderstehende Vokale bilden nur dann einen Laut, wenn es ein bekanntes Paar ist (ai, au, ei, eu, ou, oi, oy, ui, eau, œu). Ein i vor e, é, è, ê ist ein Gleitvokal und kein eigener Silbenkern (pied, pièce, lièvre). Auch -ion ist eine Gleitsilbe: das i gehört zum o (ques|tion). Sonst ist jeder Vokal eine eigene Silbe (ré|us|sir, po|è|me).
 - Ein stummes e am Wortende zählt nicht als Vokal und bildet keine Silbe (table, chose, bonne, langue). Die Vorsilbe bleibt einsilbig.
 - Ein u nach g vor e, i oder y ist stumm (gu, gui): es zählt nicht als Vokal (langue, guerre). Ein u nach q ist ebenfalls stumm.
 - Stummes -es bildet keine Silbe (femmes). Endungen -er und -ez bleiben mit e als Silbenkern (par|ler, par|lez).
