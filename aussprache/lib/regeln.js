@@ -609,7 +609,8 @@ function syllableCuts(w) {
   const cuts = [];
   for (let g = 0; g < groups.length - 1; g++) {
     const a = groups[g][1] + 1, b = groups[g + 1][0];
-    const C = w.slice(a, b);
+    // Ein stummes u in der Lücke gehört zum g oder q davor (gu, qu): es zählt nicht als Konsonant
+    const C = w.slice(a, b).replace(/u/g, "");
     let cut;
     if (C.length === 0) cut = b;
     else if (C.length === 1) cut = a;

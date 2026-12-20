@@ -261,6 +261,8 @@ Offen: weitere Ausnahmenlisten des Projekts.
 - Stummes -es bildet keine Silbe (femmes). Endungen -er und -ez bleiben mit e als Silbenkern (par|ler, par|lez).
 - Zwischen zwei Kernen: bei einem Konsonanten geht er zur nächsten Silbe (a|mis). Bei zwei Konsonanten wird getrennt (man|ger), außer die Gruppe ist pl, bl, cl, fl, gl, pr, br, cr, dr, fr, gr, tr, vr oder ch, ph, th, gn (pu|blic).
 - Bei drei Konsonanten bleibt der letzte bei der nächsten Silbe (sand|wich).
+- Doppelkonsonanten werden getrennt (ten|nis, cel|lule, ré|us|sir). Folgt kein Vokal mehr, bleibt er bei der Vorsilbe (bonne, ville).
+- ï und ë trennen die Vokale auch in Sprechsilben (ha|ïr, No|ël, hé|ro|ïne).
 - Die Trennung ist eine Näherung. Genauer sind Trennmuster-Bibliotheken (z. B. Hyphenopoly.js oder Pyphen), die nicht eingebaut sind.
 - Anzeige: senkrechter Strich | zwischen den Silben.
 - Jeder Vokallaut ist in einer eigenen Silbe. Ein stummes e am Wortende zählt nicht.
