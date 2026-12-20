@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silben: Sprech- und Schreibsilben</title>
+<link rel="stylesheet" href="../aussprache/lib/aussprache.css">
+<style>
+  main { max-width: 900px; }
+  .silben { font-size: 2.6rem; margin: 14px 0 6px; }
+  .row { font-size: 1.3rem; margin: 10px 0; }
+  .row .lbl { display: inline-block; min-width: 13em; color: var(--muted); }
+  .sep { color: var(--muted); margin: 0 .2em; }
+  .stumm { color: #9ca3af; }
+  .slot { display: inline-block; min-width: .8em; text-align: center; border-bottom: 2px solid var(--muted); margin: 0 1px; cursor: pointer; color: var(--text); }
+  .slot.voll { border-color: var(--text); }
+  .chip { display: inline-block; padding: 4px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); font-size: 1.4rem; margin-right: 8px; cursor: grab; user-select: none; }
+  .chip.aktiv { outline: 2px solid var(--text); }
+  .testbereich { margin-top: 16px; }
+  .luecken { font-size: 2.6rem; margin-bottom: 12px; }
+  dialog { border: none; border-radius: 16px; padding: 20px; max-width: 420px; width: calc(100% - 32px); box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+  dialog::backdrop { background: rgba(0,0,0,.35); }
+  .hint { color: var(--muted); font-size: .9rem; margin-top: 12px; }
+  section.card { position: relative; }
+  .uebers { position: absolute; top: 14px; right: 18px; color: var(--muted); font-size: 1.1rem; }
+</style>
+</head>
+<body>
+<main>
+  <div class="titlebar">
+    <h1>Silben: Sprech- und Schreibsilben</h1>
+    <a class="menulink" href="../index.html">zum Menü</a>
+  </div>
+
+  <section class="card">
+    <div class="label">Wort mit è</div>
+    <div class="own"><label>Eigenes Wort <input id="eigen" type="text" autocomplete="off" placeholder="z. B. élève"></label> <button id="eigenBtn" type="button">Anzeigen</button> <button id="next" type="button">Nächstes Wort</button></div>
+    <div class="own"><label class="chk"><input type="checkbox" id="testmodus"> Testmodus</label></div>
+    <div class="uebers" id="uebers"></div>
+    <div class="silben" id="wort"></div>
+    <div class="row" id="sprechRow"><span class="lbl">Sprechsilben</span><span id="sprech"></span></div>
+    <div class="row" id="schreibRow"><span class="lbl">Schreibsilben</span><span id="schreib"></span></div>
+    <div class="row" id="hinweis"></div>
+    <div class="testbereich" id="testBereich" hidden>
+      <div class="luecken" id="luecken"></div>
+      <div class="row"><span class="lbl">Buchstaben</span>
+        <span class="chip" draggable="true" data-c="e">e</span><span class="chip" draggable="true" data-c="é">é</span><span class="chip" draggable="true" data-c="è">è</span>
+      </div>
+      <div class="hint">Ziehe einen Buchstaben in ein Feld, oder klicke ihn an und dann das Feld. Ein Klick auf ein gefülltes Feld leert es.</div>
+    </div>
+    <div class="hint" id="count"></div>
+  </section>
+</main>
+
+<dialog id="testDlg"><p id="testText"></p></dialog>
+
+<script src="../aussprache/lib/regeln.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+
+// Wörter mit è (Liste)
+const WOERTER = [
+  'père', 'mère', 'frère',
+  'très', 'procès', 'succès',
+  'accès', 'lèvre', 'lièvre',
+  'mystère', 'pièce', 'crème',
+  'chèvre', 'fièvre', 'règle',
+  'modèle', 'bibliothèque', 'thèse',
+  'espèce', 'mèche', 'chèque',
+  'sève', 'collège', 'cimetière',
+  'école', 'année', 'légume',
+  'écrire', 'écouter', 'fatigué',
+  'étoile', 'généreux', 'pénible',
+  'bière', 'lumière', 'prière',
+  'carrière', 'vipère', 'système',
+  'problème', 'thème', 'poème',
+  'pèlerin', 'cèdre', 'tiède',
+  'gène', 'répète', 'répètes',
+  'répétons', 'répétez', 'répètent',
+  'achète', 'achètes', 'achètent',
+  'espère', 'espères', 'espérons',
+  'espérez', 'espèrent', 'préfère',
+  'préfères', 'préférons', 'préférez',
+  'préfèrent'
+];
+
+// Wörter nur mit normalem e (nur im Testmodus)
+const E_WOERTER = [
+  'table', 'porte', 'livre',
+  'chose', 'semaine', 'chemin',
+  'monde', 'ventre', 'regarder',
+  'jardin', 'devant', 'mercredi',
+  'verre', 'terre', 'neige'
+];
+
+// Übersetzungen der Wörter
+const UEBERSETZUNG = {
+  "père": "Vater",
+  "mère": "Mutter",
+  "frère": "Bruder",
+  "très": "sehr",
+  "procès": "Prozess",
+  "succès": "Erfolg",
+  "accès": "Zugang",
+  "lèvre": "Lippe",
+  "lièvre": "Hase",
+  "mystère": "Geheimnis",
+  "pièce": "Stück, Zimmer",
+  "crème": "Sahne, Creme",
+  "chèvre": "Ziege",
+  "fièvre": "Fieber",
+  "règle": "Regel",
+  "modèle": "Modell",
+  "bibliothèque": "Bibliothek",
+  "thèse": "These, Dissertation",
+  "espèce": "Art, Spezies",
+  "mèche": "Haarsträhne, Docht",
+  "chèque": "Scheck",
+  "sève": "Pflanzensaft",
+  "collège": "Mittelschule",
+  "cimetière": "Friedhof",
+  "école": "Schule",
+  "année": "Jahr",
+  "légume": "Gemüse",
+  "écrire": "schreiben",
+  "écouter": "zuhören",
+  "fatigué": "müde",
+  "étoile": "Stern",
+  "généreux": "großzügig",
+  "pénible": "lästig",
+  "bière": "Bier",
+  "lumière": "Licht",
+  "prière": "Gebet",
+  "carrière": "Karriere",
+  "vipère": "Viper",
+  "système": "System",
+  "problème": "Problem",
+  "thème": "Thema",
+  "poème": "Gedicht",
+  "pèlerin": "Pilger",
+  "cèdre": "Zeder",
+  "tiède": "lauwarm",
+  "gène": "Gen",
+  "répète": "ich/er wiederhole, wiederholt",
+  "répètes": "du wiederholst",
+  "répétons": "wir wiederholen",
+  "répétez": "ihr wiederholt",
+  "répètent": "sie wiederholen",
+  "achète": "ich/er kaufe, kauft",
+  "achètes": "du kaufst",
+  "achètent": "sie kaufen",
+  "espère": "ich/er hoffe, hofft",
+  "espères": "du hoffst",
+  "espérons": "wir hoffen",
+  "espérez": "ihr hofft",
+  "espèrent": "sie hoffen",
+  "préfère": "ich/er bevorzuge, bevorzugt",
+  "préfères": "du bevorzugst",
+  "préférons": "wir bevorzugen",
+  "préférez": "ihr bevorzugt",
+  "préfèrent": "sie bevorzugen",
+  "table": "Tisch",
+  "porte": "Tür",
+  "livre": "Buch",
+  "chose": "Sache",
+  "semaine": "Woche",
+  "chemin": "Weg",
+  "monde": "Welt",
+  "ventre": "Bauch",
+  "regarder": "anschauen",
+  "jardin": "Garten",
+  "devant": "vor",
+  "mercredi": "Mittwoch",
+  "verre": "Glas",
+  "terre": "Erde",
+  "neige": "Schnee",
+};
+
+const SCHREIB_VOK = 'aeiouyàâäéèêëîïôöùûüœ';
+const isSchreibVok = c => c !== undefined && SCHREIB_VOK.includes(c);
+const UNTRENNBAR_1 = 'bcdfgptv'; // erster Buchstabe einer Gruppe mit l oder r
+
+// Schreibsilben nach den Regeln für Konsonanten zwischen Vokalen
+function schreibCuts(w) {
+  // Vokalgruppen (zusammenhängende Vokalbuchstaben)
+  const gruppen = [];
+  for (let i = 0; i < w.length;) {
+    if (isSchreibVok(w[i])) {
+      let e = i;
+      // Zwei Vokale bilden nur ein Paar (ai, eau, ie ...); das stumme e am Wortende gehört zur Silbe davor
+      while (e + 1 < w.length && isSchreibVok(w[e + 1]) && (DIPH_OK(w, e) || (w[e] === 'u' && 'gq'.includes(w[e - 1] || '')) || (e + 1 === w.length - 1 && w[e + 1] === 'e'))) e++;
+      gruppen.push([i, e]);
+      i = e + 1;
+    } else i++;
+  }
+  const cuts = [];
+  for (let g = 0; g < gruppen.length - 1; g++) {
+    const a = gruppen[g][1] + 1;       // erster Konsonant der Lücke
+    const b = gruppen[g + 1][0];       // erster Vokal danach
+    const C = w.slice(a, b);
+    const untrennbar = C.length >= 2 && UNTRENNBAR_1.includes(C[C.length - 2]) && 'lr'.includes(C[C.length - 1]);
+    // Digraphe ch, ph, th, gn bleiben zusammen (mè|che, thè|se)
+    const digraph = C.length >= 2 && ['ch', 'ph', 'th', 'gn'].includes(C.slice(-2));
+    let cut;
+    if (C.length === 0) {
+      cut = b;                          // zwei Vokale ohne Konsonant dazwischen: Trennung direkt davor
+    } else if (digraph) {
+      cut = a + C.length - 2;
+    } else if (C.length === 1) {
+      cut = a;                          // Konsonant wandert in die nächste Silbe
+    } else if (C.length === 2) {
+      if (C[0] === C[1]) cut = a + 1;   // Doppelkonsonant: genau dazwischen
+      else if (untrennbar) cut = a;     // bl, cr, tr ... bleiben zusammen
+      else cut = a + 1;                 // verschiedene Konsonanten: zwischen ihnen
+    } else {
+      cut = untrennbar ? a + 1 : a + 2; // 3+: nach dem zweiten, bei l/r-Gruppe schon nach dem ersten
+    }
+    cuts.push(cut);
+  }
+  return cuts;
+}
+
+// Akzentregeln für é und è, angewendet auf die Schreibsilben (siehe regeln-accent.md)
+function akzentHinweise(w) {
+  const sil = teile(w, schreibCuts(w));
+  const starts = [];
+  let p = 0;
+  for (const s of sil) { starts.push(p); p += s.length; }
+  const out = [];
+  for (let i = 0; i < w.length; i++) {
+    if (w[i] !== 'é' && w[i] !== 'è') continue;
+    let k = 0;
+    while (k + 1 < sil.length && starts[k + 1] <= i) k++;
+    const rest = w.slice(i + 1);
+    const next = sil[k + 1];
+    let akz = null, regel;
+    if (w.endsWith('ès') && i === w.length - 2) { akz = 'è'; regel = 'Wort endet auf -ès'; }
+    else if (next !== undefined && /e(s|nt)?$/.test(next)) { akz = 'è'; regel = 'vor einer stummen Endsilbe'; }
+    else if (/^(e|s|es)?$/.test(rest)) { akz = 'é'; regel = 'am Wortende ohne stummes e'; }
+    else if (/[aeiouyàâäéèêëîïôöùûüœ]$/.test(sil[k])) { akz = 'é'; regel = 'offene Silbe'; }
+    if (akz === null) out.push('Für ' + w[i] + ' gibt es keine eindeutige Schreibregel.');
+    else if (akz === w[i]) out.push(w[i] + ': ' + regel + '.');
+    else out.push('Achtung: ' + w[i] + ' geschrieben, die Regel (' + regel + ') ergibt ' + akz + '.');
+  }
+  return out;
+}
+
+function teile(w, cuts) {
+  const out = [];
+  let p = 0;
+  for (const c of [...cuts, w.length]) { out.push(w.slice(p, c)); p = c; }
+  return out;
+}
+
+let idx = -1;
+function zeige(i) {
+  zeigeWort(liste()[i], (i + 1) + ' von ' + liste().length);
+}
+// Silben mit "|" trennen, stumme e grau anzeigen
+function zeigeTeile(el, w, cuts, st) {
+  el.textContent = '';
+  [...w].forEach((c, i) => {
+    if (i > 0 && cuts.includes(i)) {
+      const sep = document.createElement('span');
+      sep.className = 'sep';
+      sep.textContent = '|';
+      el.appendChild(sep);
+    }
+    if (st[i] === 'silent') {
+      const sp = document.createElement('span');
+      sp.className = 'stumm';
+      sp.textContent = c;
+      el.appendChild(sp);
+    } else el.appendChild(document.createTextNode(c));
+  });
+}
+let testModus = false;
+// Liste der aktuellen Wörter: im Testmodus mit den reinen e-Wörtern
+// Im Testmodus ausgeschlossen: fatigué (fatigue ist auch richtig)
+const TEST_AUS = ['fatigué'];
+function liste() { return testModus ? WOERTER.filter(w => !TEST_AUS.includes(w)).concat(E_WOERTER) : WOERTER; }
+let aktuell = '';
+let slots = [];
+let auswahl = null;
+let naechstesWort = false;
+
+// Oben: das Wort (im Testmodus mit e statt é/è). Unten im Testmodus: Felder für alle e, é, è
+function renderWort() {
+  const w = aktuell;
+  const st = analyze(w).st;
+  const anz = testModus ? w.replace(/[éè]/g, 'e') : w;
+  const wortEl = $('wort');
+  wortEl.textContent = '';
+  [...anz].forEach((c, i) => {
+    if (st[i] === 'silent') {
+      const sp = document.createElement('span');
+      sp.className = 'stumm';
+      sp.textContent = c;
+      wortEl.appendChild(sp);
+    } else wortEl.appendChild(document.createTextNode(c));
+  });
+  const lk = $('luecken');
+  lk.textContent = '';
+  if (!testModus) return;
+  [...w].forEach((c, i) => {
+    if ('eéè'.includes(c)) {
+      const d = document.createElement('span');
+      d.className = 'slot' + (slots[i] ? ' voll' : '');
+      d.textContent = slots[i] || '\u00a0\u00a0';
+      d.addEventListener('dragover', ev => ev.preventDefault());
+      d.addEventListener('drop', ev => { ev.preventDefault(); setSlot(i, ev.dataTransfer.getData('text/plain')); });
+      d.addEventListener('click', () => { if (slots[i]) setSlot(i, null); else if (auswahl) setSlot(i, auswahl); });
+      lk.appendChild(d);
+    } else lk.appendChild(document.createTextNode(c));
+  });
+}
+
+function setSlot(i, ch) {
+  slots[i] = ch || null;
+  renderWort();
+  pruefen();
+}
+
+// Wenn alle Felder gefüllt sind: Meldung wie bei den Aussagesätzen
+function pruefen() {
+  const pos = [...aktuell].map((c, i) => i).filter(i => 'eéè'.includes(aktuell[i]));
+  if (!pos.every(i => slots[i])) return;
+  const richtig = pos.filter(i => slots[i] === aktuell[i]).length;
+  $('testText').textContent = richtig === pos.length
+    ? 'Richtig!'
+    : 'Falsch. ' + richtig + ' von ' + pos.length + ' richtig. Richtige Schreibung: ' + aktuell;
+  naechstesWort = richtig === pos.length;
+  $('testDlg').showModal();
+}
+
+function zeigeWort(w, zaehler) {
+  aktuell = w;
+  slots = [...w].map(() => null);
+  auswahl = null;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('aktiv'));
+  renderWort();
+  const st = analyze(w).st;
+  // Im Testmodus werden é und è als e angezeigt
+  const anzeige = testModus ? w.replace(/[éè]/g, 'e') : w;
+  $('uebers').textContent = UEBERSETZUNG[w] || '';
+  zeigeTeile($('sprech'), anzeige, syllableCuts(w), st);
+  zeigeTeile($('schreib'), anzeige, schreibCuts(w), st);
+  const hinweise = [];
+  if (w.endsWith('ès')) hinweise.push('Endung -ès: ohne è wäre das es stumm.');
+  // Ein e, dann ein einzelner Konsonant, dann stummes e am Schluss: das e wird è geschrieben
+  if (/è[^aeiouyàâäéèêëîïôöùûüœ]e$/.test(w)) hinweise.push('Regel: è vor einem einzelnen Konsonanten und stummem e am Schluss (père, crème).');
+  hinweise.push(...akzentHinweise(w));
+  $('hinweis').innerHTML = testModus ? '' : hinweise.join('<br>');
+  $('count').textContent = zaehler;
+}
+
+// Testmodus ein/aus
+$('testmodus').addEventListener('change', () => {
+  testModus = $('testmodus').checked;
+  $('testBereich').hidden = !testModus;
+  zeigeWort(aktuell, $('count').textContent);
+});
+// Buchstaben-Palette: ziehen oder anklicken
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('dragstart', ev => ev.dataTransfer.setData('text/plain', chip.dataset.c));
+  // Klick: der Buchstabe kommt in das nächste leere Feld
+  chip.addEventListener('click', () => {
+    const i = slots.findIndex((s, k) => s === null && 'eéè'.includes(aktuell[k]));
+    if (i >= 0) setSlot(i, chip.dataset.c);
+  });
+});
+$('testDlg').addEventListener('click', () => $('testDlg').close());
+// Nach einer richtigen Lösung und dem Schließen der Meldung kommt das nächste Wort
+$('testDlg').addEventListener('close', () => {
+  if (!naechstesWort) return;
+  naechstesWort = false;
+  idx = (idx + 1) % liste().length;
+  zeige(idx);
+});
+
+function eigenesWort() {
+  const w = $('eigen').value.trim().toLowerCase().replace(/\s+/g, '');
+  if (!w) return;
+  zeigeWort(w, 'eigenes Wort');
+}
+$('eigenBtn').addEventListener('click', eigenesWort);
+$('eigen').addEventListener('keydown', e => { if (e.key === 'Enter') eigenesWort(); });
+$('next').addEventListener('click', () => {
+  idx = (idx + 1) % liste().length;
+  zeige(idx);
+});
+// Wörter in zufälliger Reihenfolge (Fisher-Yates)
+for (const L of [WOERTER, E_WOERTER]) {
+  for (let i = L.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [L[i], L[j]] = [L[j], L[i]];
+  }
+}
+idx = 0;
+zeige(0);
+</script>
+</body>
+</html>
