@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verben: Doppel-Konsonant, Akzent, y → i</title>
+<link rel="icon" href="../svo/icon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#f6f4ef; --text:#1f2a37; --muted:#5b6777; --blue:#3b7de0; --card:#ffffff; --border:#d9dde3; --ok:#1e7a46; --bad:#b42318; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         display:flex; flex-direction:column; align-items:center; padding:36px 20px; }
+  main { width:100%; max-width:640px; }
+  .titlebar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  h1 { font-size:1.6rem; margin:0; }
+  .menulink { color:var(--blue); text-decoration:none; white-space:nowrap; }
+  .lead { color:var(--muted); margin:10px 0 18px; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px; }
+  .controls select, .controls button { height:40px; padding:0 12px; font:inherit; border-radius:8px; border:1px solid var(--border); background:#fff; }
+  .controls button { cursor:pointer; }
+  .controls button:hover { border-color:var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; }
+  .label { color:var(--muted); font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+  .kategorie { display:inline-block; font-size:.85rem; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:2px 10px; margin-bottom:14px; }
+  .aufgabe { font-size:1.9rem; margin:6px 0 18px; }
+  .aufgabe .pron { font-weight:700; }
+  .aufgabe .inf { color:var(--blue); font-weight:700; }
+  .aufgabe .de { color:var(--muted); font-size:1.05rem; }
+  .eingabe { display:flex; gap:10px; align-items:center; }
+  .eingabe input { flex:1; height:48px; padding:0 14px; font-size:1.3rem; border:2px solid var(--border); border-radius:10px; font:inherit; font-size:1.3rem; }
+  .eingabe input:focus { outline:none; border-color:var(--blue); }
+  .eingabe input.ok { border-color:var(--ok); }
+  .eingabe input.bad { border-color:var(--bad); }
+  .eingabe button { height:48px; padding:0 16px; border-radius:10px; border:1px solid var(--border); background:#fff; font:inherit; cursor:pointer; }
+  .eingabe button:hover { border-color:var(--blue); }
+  .feedback { min-height:1.6em; margin-top:14px; font-size:1.05rem; }
+  .feedback.ok { color:var(--ok); font-weight:700; }
+  .feedback.bad { color:var(--bad); }
+  .hinweis { color:var(--muted); font-size:.9rem; margin-top:18px; line-height:1.5; }
+</style>
+</head>
+<body>
+<main>
+  <div class="titlebar">
+    <h1>Verben: Doppel-Konsonant, Akzent, y → i</h1>
+    <a class="menulink" href="../index.html">← Menü</a>
+  </div>
+  <p class="lead">Schreibe die passende Form des Verbs im Präsens. Bei „je“ kannst du „j'“ mitschreiben oder weglassen.</p>
+
+  <div class="controls">
+    <label>Übung <select id="mode">
+      <option value="alle">Alle Verben</option>
+      <option value="doppel">Doppel-Konsonant</option>
+      <option value="akzent">Akzent è / é</option>
+      <option value="i">y → i (je nettoie)</option>
+    </select></label>
+    <button id="btnNext" type="button">Nächstes Verb</button>
+  </div>
+
+  <section class="card">
+    <div class="label">Verb im Präsens</div>
+    <span class="kategorie" id="kategorie"></span>
+    <div class="aufgabe" id="aufgabe"></div>
+    <div class="eingabe">
+      <input id="antwort" type="text" autocomplete="off" spellcheck="false" placeholder="Form eingeben">
+      <button id="btnLoesung" type="button">Lösung</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+  </section>
+
+  <p class="hinweis">
+    <strong>Doppel-Konsonant:</strong> appeler, jeter, rappeler – bei je, tu, il, ils wird der Konsonant verdoppelt (appelle) bzw. bei jeter ein t (jette). Bei nous und vous bleibt der einfache Konsonant.<br>
+    <strong>Akzent:</strong> acheter, lever, peser, préférer, espérer, répéter – bei je, tu, il, ils steht è statt é oder e (achète, lève, préfère). Bei nous und vous bleibt der Stamm gleich.<br>
+    <strong>y → i:</strong> nettoyer, envoyer, ennuyer, appuyer, essuyer – bei je, tu, il, ils steht i statt y (je nettoie); bei nous und vous bleibt y (nous nettoyons, vous nettoyez).
+  </p>
+</main>
+
+<script>const $ = id => document.getElementById(id);
+
+const KATEGORIEN = { doppel: 'Doppel-Konsonant', akzent: 'Akzent è / é', i: 'y → i' };
+const PRONOMEN = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
+const VERBEN = [
+  { inf: 'appeler', de: 'rufen', typ: 'doppel', f: { je: 'appelle', tu: 'appelles', il: 'appelle', nous: 'appelons', vous: 'appelez', ils: 'appellent' } },
+  { inf: 'jeter', de: 'werfen', typ: 'doppel', f: { je: 'jette', tu: 'jettes', il: 'jette', nous: 'jetons', vous: 'jetez', ils: 'jettent' } },
+  { inf: 'rappeler', de: 'zurückrufen', typ: 'doppel', f: { je: 'rappelle', tu: 'rappelles', il: 'rappelle', nous: 'rappelons', vous: 'rappelez', ils: 'rappellent' } },
+  { inf: 'acheter', de: 'kaufen', typ: 'akzent', f: { je: 'achète', tu: 'achètes', il: 'achète', nous: 'achetons', vous: 'achetez', ils: 'achètent' } },
+  { inf: 'lever', de: 'heben', typ: 'akzent', f: { je: 'lève', tu: 'lèves', il: 'lève', nous: 'levons', vous: 'levez', ils: 'lèvent' } },
+  { inf: 'peser', de: 'wiegen', typ: 'akzent', f: { je: 'pèse', tu: 'pèses', il: 'pèse', nous: 'pesons', vous: 'pesez', ils: 'pèsent' } },
+  { inf: 'préférer', de: 'bevorzugen', typ: 'akzent', f: { je: 'préfère', tu: 'préfères', il: 'préfère', nous: 'préférons', vous: 'préférez', ils: 'préfèrent' } },
+  { inf: 'espérer', de: 'hoffen', typ: 'akzent', f: { je: 'espère', tu: 'espères', il: 'espère', nous: 'espérons', vous: 'espérez', ils: 'espèrent' } },
+  { inf: 'répéter', de: 'wiederholen', typ: 'akzent', f: { je: 'répète', tu: 'répètes', il: 'répète', nous: 'répétons', vous: 'répétez', ils: 'répètent' } },
+  { inf: 'nettoyer', de: 'putzen', typ: 'i', f: { je: 'nettoie', tu: 'nettoies', il: 'nettoie', nous: 'nettoyons', vous: 'nettoyez', ils: 'nettoient' } },
+  { inf: 'envoyer', de: 'schicken', typ: 'i', f: { je: 'envoie', tu: 'envoies', il: 'envoie', nous: 'envoyons', vous: 'envoyez', ils: 'envoient' } },
+  { inf: 'ennuyer', de: 'langweilen', typ: 'i', f: { je: 'ennuie', tu: 'ennuies', il: 'ennuie', nous: 'ennuyons', vous: 'ennuyez', ils: 'ennuient' } },
+  { inf: 'appuyer', de: 'drücken, stützen', typ: 'i', f: { je: 'appuie', tu: 'appuies', il: 'appuie', nous: 'appuyons', vous: 'appuyez', ils: 'appuient' } },
+  { inf: 'essuyer', de: 'abwischen', typ: 'i', f: { je: 'essuie', tu: 'essuies', il: 'essuie', nous: 'essuyons', vous: 'essuyez', ils: 'essuient' } }
+];
+
+// Aufgaben: jede Kombination aus Verb und Pronomen
+const AUFGABEN = [];
+VERBEN.forEach(v => PRONOMEN.forEach(p => AUFGABEN.push({ v, p })));
+
+let mode = 'alle';
+let cur = null;
+let last = null;
+let timer = null;
+
+// Vergleich: Groß/Klein, Apostrophe und das "je" vor dem Verb werden nicht gewertet
+function norm(s) {
+  return s.trim().toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').replace(/^(je |j')/, '');
+}
+function gesucht(a) { return a.v.f[a.p]; }
+function anzeige(a) {
+  const form = gesucht(a);
+  if (a.p !== 'je') return form;
+  return /^[aeiouyàâéèêëîïôùûœh]/i.test(form) ? "j'" + form : 'je ' + form;
+}
+
+function pool() {
+  return AUFGABEN.filter(a => mode === 'alle' || a.v.typ === mode);
+}
+
+function naechste() {
+  clearTimeout(timer);
+  const p = pool();
+  let a = p[Math.floor(Math.random() * p.length)];
+  if (p.length > 1 && a === last) a = p[(p.indexOf(a) + 1) % p.length];
+  last = a;
+  cur = a;
+  render();
+}
+
+function render() {
+  const a = cur;
+  $('kategorie').textContent = KATEGORIEN[a.v.typ];
+  $('aufgabe').innerHTML = '';
+  const pron = document.createElement('span');
+  pron.className = 'pron';
+  pron.textContent = a.p === 'il' ? 'il/elle' : a.p === 'ils' ? 'ils/elles' : a.p;
+  const inf = document.createElement('span');
+  inf.className = 'inf';
+  inf.textContent = a.v.inf;
+  const de = document.createElement('span');
+  de.className = 'de';
+  de.textContent = ' (' + a.v.de + ')';
+  $('aufgabe').append(pron, ' ', inf, de);
+  $('antwort').value = '';
+  $('antwort').className = '';
+  $('antwort').focus();
+  setFeedback('');
+}
+
+function setFeedback(text, klasse) {
+  $('feedback').textContent = text;
+  $('feedback').className = 'feedback' + (klasse ? ' ' + klasse : '');
+}
+
+function pruefen() {
+  if (!cur) return;
+  const eingabe = $('antwort').value;
+  if (!norm(eingabe)) { setFeedback('Bitte eine Form eingeben.'); return; }
+  if (norm(eingabe) === norm(gesucht(cur))) {
+    $('antwort').className = 'ok';
+    setFeedback('Richtig!', 'ok');
+    timer = setTimeout(naechste, 1200);
+  } else {
+    $('antwort').className = 'bad';
+    setFeedback('Nicht ganz. Versuch es noch einmal.', 'bad');
+  }
+}
+
+function loesungZeigen() {
+  if (!cur) return;
+  clearTimeout(timer);
+  $('antwort').className = '';
+  setFeedback('Lösung: ' + anzeige(cur));
+}
+
+$('mode').addEventListener('change', e => { mode = e.target.value; naechste(); });
+$('btnNext').addEventListener('click', naechste);
+$('btnLoesung').addEventListener('click', loesungZeigen);
+$('antwort').addEventListener('keydown', e => { if (e.key === 'Enter') pruefen(); });
+$('antwort').addEventListener('input', () => { if ($('antwort').className === 'bad') $('antwort').className = ''; });
+naechste();
+</script>
+</body>
+</html>

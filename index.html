@@ -20,12 +20,16 @@
   .game:hover, .game:focus-visible { border-color:var(--blue); transform:translateY(-2px); outline:none; }
   .game strong { display:block; font-size:1.2rem; margin-bottom:4px; }
   .game span { color:var(--muted); font-size:.95rem; }
+  .gruppe { display:grid; gap:18px; }
+  .gruppe h2 { font-size:1.1rem; margin:8px 0 0; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
 </style>
 </head>
 <body>
   <h1>Einfacher Aussagesatz</h1>
   <p class="sub">Subjekt – Verb – Objekt</p>
   <nav class="menu">
+    <section class="gruppe">
+      <h2>Satzbau</h2>
     <a class="game" href="svo/satzspiel.html">
       <strong>Standard</strong>
       <span>Hauptversion mit Rand-Stil und Einstellungen</span>
@@ -34,18 +38,31 @@
       <strong>Für Kinder</strong>
       <span>Bunte Version mit schwebenden Ballonen</span>
     </a>
-    <a class="game" href="pronomen/objektpronomen.html">
-      <strong>Objektpronomen</strong>
-      <span>Akkusativ- oder Dativ-Pronomen ersetzen das Objekt</span>
-    </a>
     <a class="game" href="pronomen/satzbau.html">
       <strong>Satzbau mit Pronomen</strong>
       <span>Subjekt, Objektpronomen und konjugiertes Verb in einem Satz</span>
+    </a>
+    </section>
+    <section class="gruppe">
+      <h2>Pronomen</h2>
+    <a class="game" href="pronomen/objektpronomen.html">
+      <strong>Objektpronomen</strong>
+      <span>Akkusativ- oder Dativ-Pronomen ersetzen das Objekt</span>
     </a>
     <a class="game" href="pronomen/possessiv-demonstrativ.html">
       <strong>Possessiv- und Demonstrativpronomen</strong>
       <span>Possessiv- oder Demonstrativpronomen im französischen Satz einsetzen</span>
     </a>
+    </section>
+    <section class="gruppe">
+      <h2>Verben</h2>
+    <a class="game" href="verben/er-verben.html">
+      <strong>Verben: Doppel-Konsonant, Akzent, y → i</strong>
+      <span>Präsens der -er-Verben mit Schreibänderungen schreiben</span>
+    </a>
+    </section>
+    <section class="gruppe">
+      <h2>Aussprache</h2>
     <a class="game" href="aussprache/aussprache.html">
       <strong>Aussprache</strong>
       <span>Lautregeln mit Rahmen und Hinweisen auf jedes Wort anwenden</span>
@@ -54,14 +71,18 @@
       <strong>Aussprache: Auswahl üben</strong>
       <span>Lautgruppen gezielt auswählen und passende Wörter üben</span>
     </a>
-    <a class="game" href="schreibung/silben.html">
-      <strong>Silben</strong>
-      <span>Sprech- und Schreibsilben von Wörtern mit è</span>
-    </a>
     <a class="game" href="aussprache/eingabe.html">
       <strong>Aussprache: eigener Text</strong>
       <span>Eigenen Text schreiben und die Lautregeln direkt darunter sehen</span>
     </a>
+    </section>
+    <section class="gruppe">
+      <h2>Schreibung</h2>
+    <a class="game" href="schreibung/silben.html">
+      <strong>Silben</strong>
+      <span>Sprech- und Schreibsilben von Wörtern mit è</span>
+    </a>
+    </section>
   </nav>
 </body>
 </html>

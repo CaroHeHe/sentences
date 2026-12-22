@@ -26,11 +26,11 @@ let liaisonOn = false;
 let hideArrowNums = false;   // im Text: Nummern der Pfeile ausblenden
 // Infinitive auf -ver/-fer sind Verben: -er wird é (keine Nomen-Regel)
 const INF_VERFER = ['trouver', 'sauver', 'arriver', 'prouver', 'retrouver', 'éprouver', 'approuver', 'couver', 'lever', 'relever', 'élever', 'enlever', 'achever', 'rêver', 'crever', 'observer', 'conserver', 'préserver', 'réserver', 'énerver', 'dériver', 'graver', 'étouffer', 'coiffer'];
+const ENT_NICHT_VERB = ['moment', 'argent', 'parent', 'content', 'lent', 'souvent', 'comment', 'cent', 'client', 'gouvernement', 'accent', 'talent', 'président', 'présent', 'student', 'absent', 'récent', 'fréquent', 'évident', 'différent', 'intelligent', 'excellent', 'urgent'];
 function analyze(word) {
   const w = word.toLowerCase();
   const n = w.length;
   const last = n - 1;
-  const ENT_NICHT_VERB = ['moment', 'argent', 'parent', 'content', 'lent', 'souvent', 'comment', 'cent', 'client', 'gouvernement', 'accent', 'talent', 'président', 'présent', 'student', 'absent', 'récent', 'fréquent', 'évident', 'différent', 'intelligent', 'excellent', 'urgent'];
   // -ment (Adverbien wie vraiment, Nomen wie moment) ist nie eine Verbendung -ent
   const entVerb = n >= 5 && w.endsWith('ent') && !w.endsWith('ment') && !ENT_NICHT_VERB.includes(w);
   // Verbendung -ent (ils parlent): ent ist stumm, dann greift die Regel für den Endkonsonanten t nicht
@@ -602,7 +602,9 @@ function DIPH_OK(w, e) {
 function syllableCuts(w) {
   const n = w.length;
   // gu vor e/i/y: das u ist stumm (langue, guerre) und zählt nicht als Vokal
-  const isV = k => 'aeiouyàâéèêëîïôùûœ'.includes(w[k]) && !(w[k] === 'u' && k > 0 && (w[k - 1] === 'q' || (w[k - 1] === 'g' && (k + 1 < n && 'eiéèêy'.includes(w[k + 1])))));
+  // Verbendung -ent (ils répètent): das e ist stumm und zählt nicht als Vokal
+  const verbEnt = n >= 5 && w.endsWith('ent') && !w.endsWith('ment') && !ENT_NICHT_VERB.includes(w);
+  const isV = k => !(verbEnt && k === n - 3) && 'aeiouyàâéèêëîïôùûœ'.includes(w[k]) && !(w[k] === 'u' && k > 0 && (w[k - 1] === 'q' || (w[k - 1] === 'g' && (k + 1 < n && 'eiéèêy'.includes(w[k + 1])))));
   // Stummes e am Wortende zählt nicht als Vokal
   const lim = w.endsWith('e') && n > 2 ? n - 1 : n;
   const isVk = k => k < lim && isV(k);
