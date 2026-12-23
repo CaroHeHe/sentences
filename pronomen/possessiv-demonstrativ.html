@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Possessiv- und Demonstrativpronomen Französisch</title>
+<title>Possessiv- und Demonstrativadjektive Französisch</title>
 <link rel="icon" href="../svo/icon.svg" type="image/svg+xml">
 <style>
   :root { --bg:#f6f4ef; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --border:#cfcabe;
@@ -46,14 +46,14 @@
 </head>
 <body>
 <main>
-  <h1>Possessiv- und Demonstrativpronomen</h1>
-  <p class="lead">Der französische Satz steht fast vollständig da. Setze das fehlende Possessiv- oder Demonstrativpronomen ein.</p>
+  <h1>Possessiv- und Demonstrativadjektive</h1>
+  <p class="lead">Der französische Satz steht fast vollständig da. Setze das fehlende Possessiv- oder Demonstrativadjektiv ein.</p>
   <p class="lead"><a href="../index.html">← Menü</a></p>
 
   <div class="controls">
     <label>Modus <select id="mode">
-      <option value="poss">Possessivpronomen</option>
-      <option value="dem">Demonstrativpronomen</option>
+      <option value="poss">Possessivadjektive</option>
+      <option value="dem">Demonstrativadjektive</option>
       <option value="mix">Gemischt</option>
     </select></label>
     <button id="btnNew" type="button">Neuer Satz</button>
@@ -109,7 +109,7 @@ const $ = id => document.getElementById(id);
 const POSS = ['mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre', 'nos', 'votre', 'vos', 'leur', 'leurs'];
 const DEM = ['ce', 'cet', 'cette', 'ces'];
 
-// Die Stelle des Pronomens steht in eckigen Klammern
+// Die Stelle des Adjektivs steht in eckigen Klammern
 const SAETZE = [
   { typ: 'poss', de: 'Er hat [meine] Jacke.', fr: 'Il a [ma] veste.' },
   { typ: 'poss', de: 'Sie liest [unser] Buch.', fr: 'Elle lit [notre] livre.' },
@@ -231,7 +231,7 @@ function render() {
       const f = document.createElement('div');
       f.className = 'field det';
       f.dataset.det = '1';
-      f.title = 'Pronomen';
+      f.title = 'Adjektiv';
       if (det) f.appendChild(bubbleEl(det, true));
       else {
         const e = document.createElement('span');
@@ -309,7 +309,7 @@ function end() {
 function placeDet(b) {
   det = { id: b.id, text: b.text };
   render();
-  check();   // Prüfung startet, sobald das Pronomen im Feld steht
+  check();   // Prüfung startet, sobald das Adjektiv im Feld steht
 }
 
 /* ---------- Prüfung ---------- */
@@ -317,7 +317,7 @@ function check() {
   if (!current) return;
   const fb = $('feedback');
   if (!det) {
-    fb.textContent = 'Das Pronomen fehlt.';
+    fb.textContent = 'Das Adjektiv fehlt.';
     fb.className = 'feedback bad';
     return;
   }
@@ -326,7 +326,7 @@ function check() {
     fb.className = 'feedback ok';
     nextTimer = setTimeout(newSentence, 1400);
   } else {
-    fb.textContent = (current.typ === 'poss' ? 'Possessivpronomen' : 'Demonstrativpronomen') + ' stimmt nicht';
+    fb.textContent = (current.typ === 'poss' ? 'Possessivadjektiv' : 'Demonstrativadjektiv') + ' stimmt nicht';
     fb.className = 'feedback bad';
   }
 }
