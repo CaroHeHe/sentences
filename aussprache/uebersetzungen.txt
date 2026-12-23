@@ -444,11 +444,50 @@ maille|Masche
 pareil|gleich, ähnlich
 parking|Parkplatz
 camping|Campingplatz
-shampooing|Shampoo
 meeting|Treffen
 smoking|Smoking
 footing|Joggen
 jogging|Jogging
 marketing|Marketing
 dancing|Tanzen
-ring|Ring
+parlent|sie sprechen
+mangent|sie essen
+donnent|sie geben
+regardent|sie schauen
+jouent|sie spielen
+habitent|sie wohnen
+week-end|Wochenende
+seine|Seine (Fluss in Paris)
+week|Woche
+élève|Schüler/Schülerin
+été|Sommer
+éléphant|Elefant
+éponge|Schwamm
+égal|gleich
+idée|Idee
+musée|Museum
+préparer|vorbereiten
+présent|Geschenk, gegenwärtig
+répéter|wiederholen
+sérieux|ernst, seriös
+vérité|Wahrheit
+numéro|Nummer
+téléphone|Telefon
+médecin|Arzt
+lèvre|Lippe
+lièvre|Hase
+pièce|Stück, Zimmer
+chèvre|Ziege
+fièvre|Fieber
+modèle|Modell
+thèse|These, Dissertation
+espèce|Art, Spezies
+sève|Pflanzensaft
+collège|Mittelschule
+cimetière|Friedhof
+procès|Prozess
+succès|Erfolg
+accès|Zugang
+mystère|Geheimnis
+bibliothèque|Bibliothek
+chèque|Scheck

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Possessiv- und Demonstrativadjektive Französisch</title>
+<link rel="icon" href="../svo/icon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --border:#cfcabe;
+          --violet:#8e44ad; --subj:#3b7de0; --bad:#d9423a; --good:#2f9e6a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); min-height:100vh;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding:20px; }
+  main { max-width:760px; margin:0 auto; }
+  h1 { font-size:1.6rem; margin:4px 0 4px; }
+  .lead { color:var(--muted); margin:0 0 16px; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
+  select, button, input { font:inherit; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#fff; }
+  button { cursor:pointer; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:16px; }
+  .label { color:var(--muted); font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+  .de { font-size:1.35rem; }
+  .erk { margin:0; padding-left:20px; font-size:1.05rem; }
+  .erk-p { font-size:1.05rem; margin:0 0 10px; }
+  .erk-t { border-collapse:collapse; font-size:1.05rem; margin-bottom:10px; }
+  .erk-t th, .erk-t td { border:1px solid var(--border); padding:4px 10px; text-align:left; }
+  .frame { border:2px solid var(--violet); border-radius:8px; padding:0 4px; }
+  .line { font-size:1.35rem; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .line input.word { font-size:1.25rem; padding:6px 8px; }
+  .field { min-width:110px; min-height:52px; border:2px dashed var(--border); border-radius:14px;
+           display:flex; align-items:center; justify-content:center; padding:4px 8px; }
+  .field.det { border:2px solid var(--violet); }
+  .field.over { border-style:solid; border-color:var(--text); }
+  .field .empty { color:var(--muted); font-size:.9rem; }
+  .pool { display:flex; flex-wrap:wrap; gap:10px; min-height:52px; }
+  .bubble { display:inline-block; background:#fff; border:2px solid var(--subj); border-radius:999px;
+            padding:8px 16px; font-size:1.15rem; cursor:grab; user-select:none; touch-action:none; box-shadow:0 2px 0 rgba(0,0,0,.06); }
+  .bubble.dem { border-color:var(--violet); }
+  .ghost { position:fixed; pointer-events:none; z-index:50; opacity:.9; transform:translate(-50%,-50%); }
+  .feedback { min-height:1.4em; font-weight:700; margin-top:10px; }
+  .feedback.ok { color:var(--good); }
+  .feedback.bad { color:var(--bad); }
+  .hint { color:var(--muted); font-size:.9rem; margin-top:6px; }
+  @media (max-width:560px) { .de, .line { font-size:1.15rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Possessiv- und Demonstrativadjektive</h1>
+  <p class="lead">Der französische Satz steht fast vollständig da. Setze das fehlende Possessiv- oder Demonstrativadjektiv ein.</p>
+  <p class="lead"><a href="../index.html">← Menü</a></p>
+
+  <div class="controls">
+    <label>Modus <select id="mode">
+      <option value="poss">Possessivadjektive</option>
+      <option value="dem">Demonstrativadjektive</option>
+      <option value="mix">Gemischt</option>
+    </select></label>
+    <button id="btnNew" type="button">Neuer Satz</button>
+    <label><input type="checkbox" id="erkCheck" checked> Erklärung zeigen</label>
+  </div>
+
+  <section class="card">
+    <div class="label">Satz</div>
+    <div class="de" id="de"></div>
+  </section>
+
+  <section class="card">
+    <div class="label">Französisch</div>
+    <div class="line" id="line"></div>
+    <div class="feedback" id="feedback"></div>
+    <p class="hint">Bubble in das Feld ziehen oder antippen. Die Prüfung startet sofort. Antippen des gefüllten Feldes leert es.</p>
+  </section>
+
+  <section class="card">
+    <div class="label">Bubbles</div>
+    <div class="pool" id="pool"></div>
+  </section>
+
+  <section class="card" id="erklaerung" hidden>
+    <div class="label">Demonstrativbegleiter</div>
+    <ul class="erk">
+      <li><b>ce</b>: männlich, Singular, vor Konsonant (ce livre)</li>
+      <li><b>cet</b>: männlich, Singular, vor Vokal (cet homme)</li>
+      <li><b>cette</b>: weiblich, Singular (cette femme)</li>
+      <li><b>ces</b>: Mehrzahl (ces fleurs)</li>
+    </ul>
+  </section>
+
+  <section class="card" id="erklaerungPoss" hidden>
+    <div class="label">Possessivbegleiter</div>
+    <p class="erk-p">Die Form richtet sich nach dem französischen Nomen (Genus und Anzahl), nicht nach dem Besitzer.</p>
+    <table class="erk-t">
+      <tr><th></th><th>männlich Singular</th><th>weiblich Singular</th><th>Mehrzahl</th></tr>
+      <tr><td>je (mein)</td><td>mon</td><td>ma</td><td>mes</td></tr>
+      <tr><td>tu (dein)</td><td>ton</td><td>ta</td><td>tes</td></tr>
+      <tr><td>il/elle (sein/ihr)</td><td>son</td><td>sa</td><td>ses</td></tr>
+      <tr><td>nous (unser)</td><td colspan="2">notre</td><td>nos</td></tr>
+      <tr><td>vous (euer)</td><td colspan="2">votre</td><td>vos</td></tr>
+      <tr><td>ils/elles (ihr)</td><td colspan="2">leur</td><td>leurs</td></tr>
+    </table>
+    <p class="erk-p">Vor einem Vokal oder stummem h steht mon, ton, son auch bei weiblichen Nomen (mon amie).</p>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const POSS = ['mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre', 'nos', 'votre', 'vos', 'leur', 'leurs'];
+const DEM = ['ce', 'cet', 'cette', 'ces'];
+
+// Die Stelle des Adjektivs steht in eckigen Klammern
+const SAETZE = [
+  { typ: 'poss', de: 'Er hat [meine] Jacke.', fr: 'Il a [ma] veste.' },
+  { typ: 'poss', de: 'Sie liest [unser] Buch.', fr: 'Elle lit [notre] livre.' },
+  { typ: 'poss', de: 'Wir kaufen [unsere] Blumen.', fr: 'Nous achetons [nos] fleurs.' },
+  { typ: 'poss', de: 'Ich suche [meinen] Schlüssel.', fr: 'Je cherche [ma] clé.' },
+  { typ: 'poss', de: 'Du hast [deinen] Hund gesehen.', fr: 'Tu as vu [ton] chien.' },
+  { typ: 'poss', de: 'Ihr esst [eure] Äpfel.', fr: 'Vous mangez [vos] pommes.' },
+  { typ: 'poss', de: 'Sie hat [ihren] (Singular) Freund getroffen.', fr: 'Elle a rencontré [son] ami.' },
+  { typ: 'poss', de: '[Mein] Vater arbeitet hier.', fr: '[Mon] père travaille ici.' },
+  { typ: 'poss', de: '[Ihre] (Singular) Schwester ist nett.', fr: '[Sa] sœur est gentille.' },
+  { typ: 'poss', de: '[Meine] Eltern wohnen in Paris.', fr: '[Mes] parents habitent à Paris.' },
+  { typ: 'poss', de: 'Ihr habt [eure] Tasche vergessen.', fr: 'Vous avez oublié [votre] sac.' },
+  { typ: 'dem', de: 'Ich mag [dieses] Buch.', fr: "J'aime [ce] livre." },
+  { typ: 'dem', de: '[Dieser] Mann ist alt.', fr: '[Cet] homme est vieux.' },
+  { typ: 'dem', de: '[Diese] Frau kommt.', fr: '[Cette] femme arrive.' },
+  { typ: 'dem', de: '[Diese] Blumen sind schön.', fr: '[Ces] fleurs sont belles.' },
+  { typ: 'dem', de: 'Er kauft [diesen] Hut.', fr: 'Il achète [ce] chapeau.' },
+  { typ: 'dem', de: 'Ich sehe [diese] Kinder.', fr: 'Je vois [ces] enfants.' },
+  { typ: 'dem', de: '[Diese] Idee ist gut.', fr: '[Cette] idée est bonne.' },
+  { typ: 'dem', de: '[Dieser] Kuchen schmeckt gut.', fr: '[Ce] gâteau est bon.' },
+  { typ: 'poss', de: 'Er liebt [seinen] Hund.', fr: 'Il aime [son] chien.' },
+  { typ: 'poss', de: 'Wir suchen [unseren] Lehrer.', fr: 'Nous cherchons [notre] professeur.' },
+  { typ: 'poss', de: 'Ich esse [meinen] Kuchen.', fr: 'Je mange [mon] gâteau.' },
+  { typ: 'poss', de: 'Du siehst [deine] Freundin.', fr: 'Tu vois [ta] amie.' },
+  { typ: 'poss', de: 'Wir lieben [unser] Haus.', fr: 'Nous aimons [notre] maison.' },
+  { typ: 'poss', de: 'Ihr sucht [eure] Schlüssel.', fr: 'Vous cherchez [vos] clés.' },
+  { typ: 'poss', de: '[Mein] Bruder wohnt in Berlin.', fr: '[Mon] frère habite à Berlin.' },
+  { typ: 'dem', de: 'Ich kenne [diesen] Mann.', fr: 'Je connais [cet] homme.' },
+  { typ: 'dem', de: '[Diese] Schule ist neu.', fr: '[Cette] école est neuve.' },
+  { typ: 'dem', de: '[Dieses] Kind lacht.', fr: '[Cet] enfant rit.' },
+  { typ: 'dem', de: 'Ich liebe [diese] Musik.', fr: "J'aime [cette] musique." },
+  { typ: 'dem', de: '[Diese] Äpfel sind rot.', fr: '[Ces] pommes sont rouges.' },
+  { typ: 'dem', de: 'Ich esse [diesen] Kuchen.', fr: 'Je mange [ce] gâteau.' },
+  { typ: 'poss', de: 'Er besucht [seine] Schwester.', fr: 'Il visite [sa] sœur.' },
+  { typ: 'poss', de: 'Die Kinder lieben [ihre] (Plural) Eltern.', fr: 'Les enfants aiment [leurs] parents.' },
+  { typ: 'poss', de: 'Die Männer kaufen [ihre] (Plural) Autos.', fr: 'Les hommes achètent [leurs] voitures.' },
+  { typ: 'poss', de: 'Die Lehrer korrigieren [ihre] (Plural) Hefte.', fr: 'Les professeurs corrigent [leurs] cahiers.' },
+  { typ: 'poss', de: 'Die Frauen vergessen [ihre] (Plural) Taschen.', fr: 'Les femmes oublient [leurs] sacs.' },
+  { typ: 'poss', de: 'Die Touristen besuchen [ihre] (Plural) Freunde.', fr: 'Les touristes visitent [leurs] amis.' },
+  { typ: 'poss', de: 'Sie haben [ihre] (Plural) Hefte vergessen.', fr: 'Ils ont oublié [leurs] cahiers.' },
+  { typ: 'poss', de: 'Er liest [seine] Bücher.', fr: 'Il lit [ses] livres.' },
+  { typ: 'poss', de: 'Er sucht [seinen] Hut.', fr: 'Il cherche [son] chapeau.' },
+  { typ: 'poss', de: 'Er trinkt [seinen] Kaffee.', fr: 'Il boit [son] café.' },
+  { typ: 'poss', de: 'Er vergisst [sein] Buch.', fr: 'Il oublie [son] livre.' },
+  { typ: 'poss', de: 'Er besucht [seine] Mutter.', fr: 'Il visite [sa] mère.' },
+  { typ: 'poss', de: 'Er kennt [seine] Nachbarn.', fr: 'Il connaît [ses] voisins.' },
+  { typ: 'poss', de: 'Er ruft [seinen] Vater an.', fr: 'Il appelle [son] père.' }
+];
+
+let mode = 'poss';
+let current = null;   // { de, typ, tokens, suffixes, detIdx, detWord }
+let det = null;       // Bubble im Feld: { id, text } oder null
+let bubbles = [];     // alle Bubbles des Modus
+let lastIdx = -1;
+let nextTimer = null;
+
+// Wörter für den Modus
+function bubbleWords() {
+  if (mode === 'poss') return POSS;
+  if (mode === 'dem') return DEM;
+  return POSS.concat(DEM);
+}
+function norm(s) { return (s || '').trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' '); }
+
+function parseSatz(s) {
+  const raw = s.fr.split(' ');
+  const detIdx = raw.findIndex(t => t.includes('['));
+  const tokens = [], suffixes = [];
+  raw.forEach(t => {
+    const clean = t.replace(/[\[\]]/g, '');
+    const m = clean.match(/^(.*?)([.!?]?)$/);
+    tokens.push(m[1]);
+    suffixes.push(m[2]);
+  });
+  return { de: s.de, typ: s.typ, tokens, suffixes, detIdx, detWord: tokens[detIdx] };
+}
+
+function newSentence() {
+  clearTimeout(nextTimer);
+  erklaerungAnzeigen();
+  const pool = SAETZE.filter(s => mode === 'mix' || s.typ === mode);
+  if (!pool.length) return;
+  let i = Math.floor(Math.random() * pool.length);
+  if (pool.length > 1 && SAETZE[lastIdx] && pool[i] === SAETZE[lastIdx]) i = (i + 1) % pool.length;
+  lastIdx = SAETZE.indexOf(pool[i]);
+  current = parseSatz(pool[i]);
+  det = null;
+  // Feste Reihenfolge nach Person: je, tu, il, nous, vous, ils; danach die Demonstrativbegleiter
+  bubbles = bubbleWords().map((t, k) => ({ id: 'b' + k, text: t }));
+  $('feedback').textContent = '';
+  $('feedback').className = 'feedback';
+  render();
+}
+
+function bubbleEl(b, inField) {
+  const el = document.createElement('div');
+  el.className = 'bubble' + (DEM.includes(b.text) ? ' dem' : '');
+  el.textContent = b.text;
+  el.dataset.id = b.id;
+  el.addEventListener('pointerdown', e => startDrag(e, b, inField));
+  return el;
+}
+
+function render() {
+  const de = $('de');
+  de.textContent = '';
+  current.de.split(/(\[[^\]]+\])/).forEach(part => {
+    if (part.startsWith('[')) {
+      const s = document.createElement('span');
+      s.className = 'frame';
+      s.textContent = part.slice(1, -1);
+      de.appendChild(s);
+    } else de.appendChild(document.createTextNode(part));
+  });
+  const line = $('line');
+  line.textContent = '';
+  current.tokens.forEach((t, i) => {
+    if (i === current.detIdx) {
+      const f = document.createElement('div');
+      f.className = 'field det';
+      f.dataset.det = '1';
+      f.title = 'Adjektiv';
+      if (det) f.appendChild(bubbleEl(det, true));
+      else {
+        const e = document.createElement('span');
+        e.className = 'empty';
+        e.textContent = '…';
+        f.appendChild(e);
+      }
+      line.appendChild(f);
+    } else {
+      if (i === current.detIdx + 1) {
+        const nomen = document.createElement('span');
+        nomen.className = 'frame';
+        nomen.textContent = t;
+        line.appendChild(nomen);
+      } else line.appendChild(document.createTextNode(t));
+    }
+    if (current.suffixes[i]) line.appendChild(document.createTextNode(current.suffixes[i]));
+    if (i < current.tokens.length - 1) line.appendChild(document.createTextNode(' '));
+  });
+  const pool = $('pool');
+  pool.textContent = '';
+  bubbles.filter(b => !(det && det.id === b.id)).forEach(b => pool.appendChild(bubbleEl(b, false)));
+}
+
+/* ---------- Ziehen und Antippen ---------- */
+let drag = null;
+function startDrag(e, b, inField) {
+  if (e.button && e.button !== 0) return;
+  drag = { b, inField, x0: e.clientX, y0: e.clientY, moved: false, ghost: null };
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', end);
+}
+function onMove(e) {
+  if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6) {
+    drag.moved = true;
+    const g = bubbleEl(drag.b, false);
+    g.classList.add('ghost');
+    document.body.appendChild(g);
+    drag.ghost = g;
+  }
+  if (drag.moved) {
+    drag.ghost.style.left = e.clientX + 'px';
+    drag.ghost.style.top = e.clientY + 'px';
+    document.querySelectorAll('.field.over').forEach(f => f.classList.remove('over'));
+    const f = fieldAt(e.clientX, e.clientY);
+    if (f) f.classList.add('over');
+  }
+}
+function fieldAt(x, y) {
+  const el = document.elementFromPoint(x, y);
+  return el ? el.closest('.field') : null;
+}
+function onUp(e) {
+  if (!drag) return;
+  const d = drag;
+  end();
+  if (d.moved) {
+    if (fieldAt(e.clientX, e.clientY)) placeDet(d.b);
+    else if (d.inField) { det = null; render(); $('feedback').textContent = ''; $('feedback').className = 'feedback'; }
+  } else {
+    if (d.inField) { det = null; render(); $('feedback').textContent = ''; $('feedback').className = 'feedback'; }
+    else placeDet(d.b);
+  }
+}
+function end() {
+  if (drag && drag.ghost) drag.ghost.remove();
+  document.querySelectorAll('.field.over').forEach(f => f.classList.remove('over'));
+  window.removeEventListener('pointermove', onMove);
+  window.removeEventListener('pointerup', onUp);
+  window.removeEventListener('pointercancel', end);
+  drag = null;
+}
+function placeDet(b) {
+  det = { id: b.id, text: b.text };
+  render();
+  check();   // Prüfung startet, sobald das Adjektiv im Feld steht
+}
+
+/* ---------- Prüfung ---------- */
+function check() {
+  if (!current) return;
+  const fb = $('feedback');
+  if (!det) {
+    fb.textContent = 'Das Adjektiv fehlt.';
+    fb.className = 'feedback bad';
+    return;
+  }
+  if (norm(det.text) === norm(current.detWord)) {
+    fb.textContent = 'Richtig!';
+    fb.className = 'feedback ok';
+    nextTimer = setTimeout(newSentence, 1400);
+  } else {
+    fb.textContent = (current.typ === 'poss' ? 'Possessivadjektiv' : 'Demonstrativadjektiv') + ' stimmt nicht';
+    fb.className = 'feedback bad';
+  }
+}
+
+// Erklärung nur bei Demonstrativbegleitern und wenn die Checkbox an ist
+function erklaerungAnzeigen() {
+  $('erklaerung').hidden = mode === 'poss' || !$('erkCheck').checked;
+  $('erklaerungPoss').hidden = mode === 'dem' || !$('erkCheck').checked;
+}
+$('erkCheck').addEventListener('change', erklaerungAnzeigen);
+$('btnNew').addEventListener('click', newSentence);
+$('mode').addEventListener('change', e => { mode = e.target.value; newSentence(); });
+newSentence();
+</script>
+</body>
+</html>

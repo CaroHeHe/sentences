@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aussprache: Auswahl üben</title>
+<link rel="icon" href="../svo/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lib/aussprache.css">
+<style>
+  .optionen { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:8px 14px; margin-bottom:14px; }
+  .optionen label { display:flex; gap:8px; align-items:center; font-size:1rem; }
+  .laut { color:var(--muted); font-size:.9rem; }
+  .anzahl { color:var(--muted); font-size:.9rem; margin:0 0 12px; }
+  body.nobox .word .hg.combo.frame, body.nobox .word .hg.combo.tint { border:none; background:none; }
+  .word .hg.combo.frame { border-color:#3b7de0; }
+  .word .hg.combo.oin.frame { border-color:#e07d3b; }
+  .word .hg.combo.oin.tint { background:rgba(224,125,59,.18); }
+</style>
+</head>
+<body>
+<main>
+  <div class="titlebar">
+    <h1>Aussprache: Auswahl üben</h1>
+    <a class="menulink" href="../index.html">← Menü</a>
+  </div>
+  <p class="lead">Wähle die Lautgruppen, die du üben willst. Mit „Nächstes Wort“ kommt ein passendes Wort.</p>
+
+  <section class="card">
+    <div class="label">Lautgruppen (eine oder mehrere)</div>
+    <div class="optionen" id="optionen"></div>
+    <p class="anzahl" id="anzahl"></p>
+    <div class="controls">
+      <button id="btnNext" type="button">Nächstes Wort</button>
+      <label class="chk"><input type="checkbox" id="showBox" checked> Box und Farbe zeigen</label>
+      <label class="chk"><input type="checkbox" id="showAnn"> Annotation zeigen</label>
+      <div class="stylegrp"><label>Darstellung <select id="style">
+        <option value="frame">Rahmen</option>
+        <option value="tint" selected>Farbe</option>
+      </select></label></div>
+      <label>Annotation <select id="asize">
+        <option value="xs">sehr klein</option>
+        <option value="s">klein</option>
+        <option value="m" selected>mittel</option>
+        <option value="l">groß</option>
+      </select></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="trans" id="trans"></div>
+    <div class="word" id="word"></div>
+    <div class="rule" id="rule">Bitte mindestens eine Lautgruppe wählen.</div>
+  </section>
+</main>
+
+<script src="lib/regeln.js"></script>
+<script>const $ = id => document.getElementById(id);
+let lastWord = null;
+
+// Lautgruppen: ein Wort passt, wenn es mindestens eine der gewählten Gruppen enthält
+// Nasallaut nach den Buchstaben: ä~ zuerst prüfen (ien, oin, ein enthalten auch en/in)
+function nasalKlasse(s) {
+  s = (s || '').toLowerCase();
+  if (/in|im|yn|ym|ien|yen/.test(s)) return 'ä';
+  if (/un|um/.test(s)) return 'ö';
+  if (/on|om/.test(s)) return 'o';
+  if (/an|am|en|em/.test(s)) return 'a';
+  return null;
+}
+const OPTIONEN = [
+  { id: 'na', label: 'Nasal a~ (an, am, en, em)', test: a => a.nasals.some(x => nasalKlasse(a.w.slice(Math.max(0, x.from - 1), x.to + 1)) === 'a'),
+    box: b => b.nasal && nasalKlasse(b.prev + b.letters) === 'a' },
+  { id: 'no', label: 'Nasal o~ (on, om)', test: a => a.nasals.some(x => nasalKlasse(a.w.slice(Math.max(0, x.from - 1), x.to + 1)) === 'o'),
+    box: b => b.nasal && nasalKlasse(b.prev + b.letters) === 'o' },
+  { id: 'nae', label: 'Nasal ä~ (in, im, aim, ein, yn, ym, ien, oin)', test: a => a.nasals.some(x => nasalKlasse(a.w.slice(Math.max(0, x.from - 1), x.to + 1)) === 'ä'),
+    box: b => b.nasal && nasalKlasse(b.prev + b.letters) === 'ä' },
+  { id: 'noe', label: 'Nasal ö~ (un, um)', test: a => a.nasals.some(x => nasalKlasse(a.w.slice(Math.max(0, x.from - 1), x.to + 1)) === 'ö'),
+    box: b => b.nasal && nasalKlasse(b.prev + b.letters) === 'ö' },
+  { id: 'u', label: 'u (ü)', laut: 'ü', test: a => a.uPos.length > 0,
+    box: b => b.cls.includes('acc-ue') },
+  { id: 'ou', label: 'ou', laut: 'u', test: a => a.kinds.includes('ou'),
+    box: b => b.cls.includes('acc-ou') },
+  { id: 'ai', label: 'ai', laut: 'e', test: a => a.kinds.includes('ai'),
+    box: b => b.cls.includes('acc-ai') },
+  { id: 'au', label: 'au', laut: 'o', test: (a, w) => a.kinds.includes('au') && !w.includes('eau'),
+    box: b => b.cls.includes('acc-au') && !b.letters.includes('eau') },
+  { id: 'eau', label: 'eau', laut: 'o', test: (a, w) => w.includes('eau'),
+    box: b => b.cls.includes('acc-au') && b.letters.includes('eau') },
+  { id: 'oi', label: 'oi', laut: 'ua', test: (a, w) => a.kinds.includes('oi') && !w.includes('oin'),
+    box: b => b.cls.includes('acc-oi') && !/oin/.test(b.prev + b.letters) },
+  { id: 'ui', label: 'ui', laut: 'üi', test: a => a.kinds.includes('ui'),
+    box: b => b.cls.includes('acc-ui') },
+  { id: 'eu', label: 'eu', laut: 'ö', test: a => a.kinds.includes('eu'),
+    box: b => b.cls.includes('acc-eu') },
+  { id: 'eux', label: 'eux', laut: 'ö', test: (a, w) => w.endsWith('eux'),
+    box: b => b.cls.includes('acc-eu') && b.next.startsWith('x') },
+  { id: 'ghard', label: 'g hart', laut: 'g', test: a => a.kinds.includes('ghard') || a.kinds.includes('gu'),
+    box: b => b.text.includes('g (hart)') || b.cls.includes('acc-gu') },
+  { id: 'gsoft', label: 'g weich', laut: 'sch', test: a => a.kinds.includes('gsoft'),
+    box: b => b.text.includes('sch (weich)') },
+  { id: 'chard', label: 'c hart (k)', laut: 'k', test: a => a.kinds.includes('chard'),
+    box: b => b.text.includes('k (hart)') && !b.cls.includes('acc-qu') },
+  { id: 'csoft', label: 'c weich (s)', laut: 's', test: a => a.kinds.includes('csoft'),
+    box: b => b.text.includes('s (weich)') },
+  { id: 'ch', label: 'ch (sch)', laut: 'sch', test: a => a.kinds.includes('ch'),
+    box: b => b.cls.includes('acc-ch') }
+];
+
+// Zusätzliche Übungswörter (nur für diese Seite)
+const EXTRA = `point vent tant dent rang sang tante chant gens lampe pente ancre calme lent dans sans temps quand avant enfant grand banc franc blanc champ plante tempe mentir sentir parent cadran entre cent vendre prendre pendre attendre entendre lentement pont fond rond long sonde onde bombe tombe ponte tonne bonne ponts monte compte conte fonte honte donne jambon bonbon oncle ombre nombre pain vin plein chien bien faim train matin main loin cinq rien lapin fin sein bain nain frein rein copain demain sapin destin vain sain étain saint foin coin chemin jardin bassin dessin voisin marin un brun lundi parfum aucun chacun commun opportun emprunt défunt importun forum humble brunette eau beau bateau gâteau oiseau bureau couteau nouveau château tableau manteau chapeau cadeau drapeau rideau bateaux tuyau cerveau agneau chameau du sud bus rue sur une lune salut public minute légume pur nu mur cru flûte sucre futur pull tu lu vu mûr jupe jus ou tout loup jour pour sous amour soupe oui jouer courir bouche ouvrir genou cou fou roue joue doux vous nous coucou boucle mais lait vrai faire aimer aimez jamais chaise fraise maison paix frais balai reine gai mai clair chaud haut autre jaune sauce cause pause chaux aux noyau faut saut toi roi mois trois boire avoir voir soir froid poire noir croire savoir moi quoi loi bois poids choix lui nuit huit puis fruit depuis cuisine suis pluie truite bruit ruine peu deux vieux yeux heure soeur jeune leur bleu seul cœur feu neuf veut peut pleut peux creux heureux joyeux curieux sérieux nerveux précieux délicieux ennuyeux malheureux pieux mystérieux généreux dangereux courageux amoureux paresseux ambitieux vicieux orgueilleux capricieux ténébreux gare gant guide gorge gomme gazon guerre goût gauche guitare garçon garde gris goûter guichet bagage gagner gaz gorille âge léger nager rouge géant gilet plage image gelée gentil génial orange argent manger voyage gêne girafe bougie cap car café école corps carte comme crème actif cas bac sac lac cancer écrire crayon contre coq kilo kiwi sec accord ici merci ce cette ces ciel glace leçon facile cerise douce place face chat chez cher chats match vache chose chanson charme chocolat chambre chef chaque chaleur brune commune aucune opportune lacune tribun parfumer emprunter brumes lundis chacune parlais parlait aimait voulait faisait allais étais avais venais prenais pensais aurait semaine chair air haine laine aider taire mairie paire trait fait sait bail rail beaux cadeaux chapeaux tuyaux agneaux rideaux tableaux bureaux seaux plateaux manteaux jumeau jumeaux moineau marteau corbeau pinceau chevreau landau huile juillet suite suivi fuit ennui appui puits cuir fuir fuite suivre suisse muette cuisse puisque tuile buis cuit bruire puisse suivant honteux hideux chanceux peureux onéreux envieux gracieux visqueux fastueux fameux anxieux radieux studieux pompeux savoureux rigoureux vigoureux ingénieux religieux odieux mélodieux somptueux monstrueux luxueux prodigieux humus factum médium brumeux parfumé parfumée défunte tumulte brunes lunes bruns aucuns parfums communs emprunts défunts importuns tribuns décorum épingle camp auto auteur aussi sauf pauvre aurore automne aubergine augmenter aurais laurier paupière faucon saule jaunes autour auprès vaut sautait causer chaude nausée`.split(/\s+/);
+const UEB_TRANS = {"auto":"Auto","auteur":"Autor","aussi":"auch","sauf":"außer","pauvre":"arm","aurore":"Morgenröte","automne":"Herbst","aubergine":"Aubergine","augmenter":"erhöhen","aurais":"hätte","laurier":"Lorbeer","paupière":"Augenlid","hausse":"Anstieg","sauce":"Soße","gauche":"links","faucon":"Falke","saule":"Weide","jaunes":"gelb (Plural)","autour":"um … herum","auprès":"bei, neben","vaut":"wert, gilt","haut":"hoch","sautait":"sprang","causer":"plaudern","chaude":"warm (f.)","pause":"Pause","nausée":"Übelkeit","point":"Punkt","vent":"Wind","tant":"so viel","dent":"Zahn","rang":"Rang, Reihe","sang":"Blut","camp":"Lager","tante":"Tante","chant":"Gesang","gens":"Leute","lampe":"Lampe","pente":"Hang, Gefälle","ancre":"Anker","calme":"ruhig, Ruhe","plante":"Pflanze","tempe":"Schläfe","mentir":"lügen","sentir":"riechen, fühlen","cadran":"Zifferblatt","sens":"Sinn, Richtung","pendre":"hängen","lentement":"langsam","pont":"Brücke","fond":"Grund","rond":"rund","long":"lang","sonde":"Sonde","onde":"Welle","bombe":"Bombe","tombe":"Grab","ponte":"legt (Eier)","tonne":"Tonne","ponts":"Brücken","monte":"steigt","compte":"Konto, zählt","conte":"Märchen","fonte":"Gusseisen","honte":"Scham","donne":"gibt","jambon":"Schinken","bonbon":"Bonbon","oncle":"Onkel","ombre":"Schatten","nombre":"Zahl","fin":"Ende, fein","épingle":"Stecknadel","sein":"Brust","bain":"Bad","nain":"Zwerg","frein":"Bremse","rein":"Niere","sapin":"Tanne","destin":"Schicksal","vain":"vergeblich, eitel","sain":"gesund","étain":"Zinn","saint":"heilig","foin":"Heu","coin":"Ecke","chemin":"Weg","jardin":"Garten","bassin":"Becken","dessin":"Zeichnung","voisin":"Nachbar","marin":"Seemann","parfum":"Parfüm","aucun":"kein","chacun":"jeder","commun":"gemeinsam","opportun":"passend, günstig","emprunt":"Anleihe, Entlehnung","défunt":"verstorben","importun":"lästig","décorum":"Anstand","forum":"Forum","maximum":"Maximum","minimum":"Minimum","podium":"Podium","opium":"Opium","humble":"demütig","brunette":"Brünette","château":"Schloss","tableau":"Bild, Tafel","manteau":"Mantel","chapeau":"Hut","cadeau":"Geschenk","drapeau":"Fahne","rideau":"Vorhang","bateaux":"Boote","tuyau":"Rohr","cerveau":"Gehirn","agneau":"Lamm","chameau":"Kamel","pur":"rein","nu":"nackt","mur":"Mauer","cru":"roh","flûte":"Flöte","sucre":"Zucker","futur":"Zukunft","pull":"Pullover","tu":"du","lu":"gelesen","vu":"gesehen","mûr":"reif","jupe":"Rock","jus":"Saft","genou":"Knie","cou":"Hals","fou":"verrückt","roue":"Rad","joue":"Wange","doux":"süß, sanft","vous":"ihr, Sie","nous":"wir","coucou":"Kuckuck","boucle":"Locke","paix":"Frieden","frais":"frisch","balai":"Besen","reine":"Königin","gai":"fröhlich","mai":"Mai","sauce":"Soße","cause":"Ursache","pause":"Pause","chaux":"Kalk","aux":"an die, zu den","faut":"man muss","saut":"Sprung","moi":"ich, mir","quoi":"was","loi":"Gesetz","bois":"Holz","poids":"Gewicht","choix":"Wahl","suis":"bin","pluie":"Regen","truite":"Forelle","bruit":"Lärm","ruine":"Ruine","feu":"Feuer","neuf":"neu","veut":"will","peut":"kann","pleut":"regnet","peux":"kann","creux":"hohl","curieux":"neugierig","sérieux":"ernst","nerveux":"nervös","précieux":"kostbar","délicieux":"köstlich","malheureux":"unglücklich","pieux":"fromm","mystérieux":"geheimnisvoll","généreux":"großzügig","dangereux":"gefährlich","courageux":"mutig","amoureux":"verliebt","paresseux":"faul","ambitieux":"ehrgeizig","vicieux":"bösartig","orgueilleux":"stolz","capricieux":"launisch","ténébreux":"finster","garde":"Wache, bewacht","goûter":"probieren, Nachmittagssnack","gagner":"gewinnen","gaz":"Gas","gorille":"Gorilla","gêne":"Behinderung","cas":"Fall","coq":"Hahn","kilo":"Kilo","kiwi":"Kiwi","accord":"Einverständnis","douce":"süß, sanft","place":"Platz","face":"Gesicht","chose":"Sache","chanson":"Lied","charme":"Charme","chef":"Chef","chaleur":"Wärme","brune":"braun","commune":"Gemeinde, gemeinsam","aucune":"keine","opportune":"passend, günstig","lacune":"Lücke","tribun":"Volkstribun","parfumer":"parfümieren","emprunter":"ausleihen","brumes":"Nebel","lundis":"Montage","chacune":"jede","parlais":"sprach (du)","parlait":"sprach","aimait":"liebte","voulait":"wollte","faisait":"machte","allais":"ging","étais":"warst","avais":"hatte","venais":"kam","prenais":"nahm","pensais":"dachte","aurait":"hätte","chair":"Fleisch","air":"Luft, Aussehen","haine":"Hass","laine":"Wolle","aider":"helfen","taire":"schweigen","mairie":"Rathaus","paire":"Paar","trait":"Zug, Linie","fait":"Tatsache, gemacht","sait":"weiß","bail":"Pacht","rail":"Schiene","beaux":"schön (Plural)","cadeaux":"Geschenke","chapeaux":"Hüte","tuyaux":"Rohre","agneaux":"Lämmer","rideaux":"Vorhänge","tableaux":"Bilder","bureaux":"Büros","seaux":"Eimer","plateaux":"Tabletts","manteaux":"Mäntel","jumeau":"Zwilling","jumeaux":"Zwillinge","moineau":"Spatz","marteau":"Hammer","corbeau":"Rabe","pinceau":"Pinsel","chevreau":"Zicklein","landau":"Kinderwagen","sceau":"Siegel","huile":"Öl","juillet":"Juli","suite":"Folge","suivi":"gefolgt","fuit":"flieht, Leck","ennui":"Langeweile","appui":"Stütze","puits":"Brunnen","cuir":"Leder","fuir":"fliehen","fuite":"Flucht","suivre":"folgen","suisse":"Schweizer","muette":"stumm","cuisse":"Oberschenkel","puisque":"da, weil","tuile":"Ziegel","buis":"Buchsbaum","cuit":"gekocht","bruire":"rauschen","puisse":"könne","suivant":"folgend","honteux":"beschämend","hideux":"hässlich","chanceux":"glücklich","peureux":"ängstlich","onéreux":"teuer","envieux":"neidisch","gracieux":"anmutig","visqueux":"schleimig","fastueux":"prunkvoll","fameux":"berühmt","anxieux":"ängstlich","radieux":"strahlend","studieux":"fleißig","pompeux":"prunkvoll","savoureux":"köstlich","rigoureux":"streng","vigoureux":"kräftig","ingénieux":"erfinderisch","religieux":"religiös","odieux":"verhasst","mélodieux":"melodisch","somptueux":"prächtig","monstrueux":"ungeheuerlich","luxueux":"luxuriös","prodigieux":"gewaltig","humus":"Humus","quorum":"Quorum","factum":"Tatsache","pensum":"Pensum","médium":"Medium","brumeux":"neblig","parfumé":"parfümiert","parfumée":"parfümiert","défunte":"verstorben","tumulte":"Tumult","brunes":"braun","lunes":"Monde","alun":"Alaun","bruns":"braun","aucuns":"keine","parfums":"Parfüme","communs":"gemeinsam","emprunts":"Anleihen","défunts":"Verstorbene","importuns":"lästig","tribuns":"Volkstribunen"};
+// Wörter, die auf dieser Seite nicht geübt werden
+const AUSGESCHLOSSEN = ['loin', 'moyen', 'opium', 'alun', 'quorum', 'pensum', 'maximum', 'minimum', 'podium', 'sens', 'chœur'];
+const UEBUNG = [...new Set([...WORDS, ...EXTRA])].filter(w => !AUSGESCHLOSSEN.includes(w));
+
+const cache = new Map();
+function analyseCached(w) {
+  if (!cache.has(w)) { const a = analyze(w); a.w = w; cache.set(w, a); }
+  return cache.get(w);
+}
+function aktiveOptionen() {
+  return OPTIONEN.filter(o => $('opt-' + o.id).checked);
+}
+// Pro Lautgruppe: zuerst kurze Wörter (höchstens 5 Buchstaben); reichen die nicht für 30, kommen die kürzesten längeren dazu
+const MAX_LAENGE = 5;
+const MIN_WOERTER = 30;
+function laenge(w) { return w.replace(/'/g, '').length; }
+function poolFor(aktiv) {
+  const set = new Set();
+  aktiv.forEach(o => {
+    const alle = UEBUNG.filter(w => o.test(analyseCached(w), w)).sort((x, y) => laenge(x) - laenge(y));
+    const kurz = alle.filter(w => laenge(w) <= MAX_LAENGE);
+    (kurz.length >= MIN_WOERTER ? kurz : alle.slice(0, MIN_WOERTER)).forEach(w => set.add(w));
+  });
+  return [...set];
+}
+function updateAnzahl() {
+  const aktiv = aktiveOptionen();
+  const n = poolFor(aktiv).length;
+  $('anzahl').textContent = aktiv.length ? n + ' Wörter in der Auswahl' : '';
+}
+
+function zeige(w) {
+  lastWord = w;
+  const el = $('word');
+  el.classList.remove('as-xs', 'as-s', 'as-m', 'as-l');
+  el.classList.add('as-' + $('asize').value);
+  el.textContent = '';
+  $('trans').textContent = UEB_TRANS[w] || TRANS[w] || '';
+  const letters = w.replace(/'/g, '');
+  const apos = [];
+  let cnt = 0;
+  for (const ch of w) { if (ch === "'") apos.push(cnt); else cnt++; }
+  hideArrowNums = false;
+  drawWordInto(el, letters, false, apos, { group: 'all', onlyRule: false, style: $('style').value });
+  el.querySelectorAll('svg.arrows').forEach(s => s.remove());
+  $('rule').textContent = '';
+  nurGewaehlteBoxen(el, letters);
+}
+
+// Nur Boxen und Annotationen der gewählten Lautgruppen behalten
+// Laut-Klassen aller Bereiche der Analyse (für zusammengefasste Boxen, z. B. oui = ou + ui)
+const KLASSEN = [['ous', 'acc-ou'], ['aus', 'acc-au'], ['ais', 'acc-ai'], ['eus', 'acc-eu'], ['ois', 'acc-oi'],
+  ['uis', 'acc-ui'], ['gus', 'acc-gu'], ['qus', 'acc-qu'], ['ees', 'acc-ee'], ['nasals', 'acc-nasal']];
+function bereiche(A) {
+  const out = [];
+  KLASSEN.forEach(([k, c]) => (A[k] || []).forEach(x => out.push({ from: x.from, to: x.to, cls: c })));
+  (A.uPos || []).forEach(k => out.push({ from: k, to: k, cls: 'acc-ue' }));
+  (A.ch || []).forEach(c => out.push({ from: c.k, to: c.k + 1, cls: 'acc-ch' }));
+  return out;
+}
+function nurGewaehlteBoxen(el, w) {
+  const aktiv = aktiveOptionen();
+  const A = analyze(w);
+  el.querySelectorAll('.hg').forEach(wrap => {
+    const acc = wrap.querySelector('.acc');
+    // Lage im Wort aus den Buchstaben-Spans (data-i); überlappende Annotationen sind zusammengefasst
+    const idx = Array.from(wrap.querySelectorAll('span[data-i]')).map(s => +s.dataset.i);
+    const from = idx.length ? Math.min(...idx) : 0;
+    const to = idx.length ? Math.max(...idx) : -1;
+    const teile = bereiche(A).filter(r => r.from <= to && r.to >= from).map(r => r.cls);
+    const b = {
+      cls: ((acc ? acc.className : '') + ' ' + teile.join(' ')).trim(),
+      text: acc ? acc.textContent : '',
+      letters: w.slice(from, to + 1),
+      prev: from > 0 ? w[from - 1] : '',
+      next: w.slice(to + 1, to + 2),
+      nasal: !!acc && (acc.className.includes('acc-nasal') || acc.textContent.includes('(ng)'))
+    };
+    const ok = aktiv.some(o => o.box(b));
+    if (ok && acc && b.nasal && /oin/.test(b.prev + b.letters)) {
+      // oin: eigene Annotation und eigene Farbe
+      acc.textContent = 'u+ä~';
+      wrap.classList.add('oin');
+    } else if (ok && acc && b.nasal && w.includes('oy')) {
+      // Nasal in einem Wort mit oy
+      acc.textContent = 'ua+ä~';
+    } else if (!ok) {
+      if (acc) acc.remove();
+      wrap.classList.remove('combo', 'frame', 'tint');
+    }
+  });
+}
+
+function naechstesWort() {
+  const aktiv = aktiveOptionen();
+  const pool = poolFor(aktiv);
+  if (!aktiv.length) { $('word').textContent = ''; $('rule').textContent = 'Bitte mindestens eine Lautgruppe wählen.'; return; }
+  if (!pool.length) { $('word').textContent = ''; $('rule').textContent = 'Keine Wörter für diese Auswahl.'; return; }
+  let w = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && w === lastWord) w = pool[(pool.indexOf(w) + 1) % pool.length];
+  zeige(w);
+}
+
+// Optionen-Checkboxen aufbauen
+OPTIONEN.forEach(o => {
+  const lab = document.createElement('label');
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.id = 'opt-' + o.id;
+  cb.addEventListener('change', updateAnzahl);
+  lab.appendChild(cb);
+  lab.appendChild(document.createTextNode(' ' + o.label));
+  const sp = document.createElement('span');
+  sp.className = 'laut';
+  sp.textContent = o.laut ? '→ ' + o.laut : '';
+  lab.appendChild(sp);
+  $('optionen').appendChild(lab);
+});
+
+$('btnNext').addEventListener('click', naechstesWort);
+$('showBox').addEventListener('change', () => document.body.classList.toggle('nobox', !$('showBox').checked));
+$('showAnn').addEventListener('change', () => document.body.classList.toggle('noann', !$('showAnn').checked));
+document.body.classList.add('noann');
+$('style').addEventListener('change', () => { if (lastWord) zeige(lastWord); });
+$('asize').addEventListener('change', () => { if (lastWord) zeige(lastWord); });
+updateAnzahl();
+</script>
+</body>
+</html>

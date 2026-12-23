@@ -40,8 +40,9 @@ Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal f
 
 ### Stummes e in der Wortmitte
 
-- **Wortinneres:** Zwischen Konsonanten fällt das e im schnellen Sprechen oft weg, sofern keine zu schwere Konsonantenhäufung entsteht (samedi → „sam’di“).
-- **Drei-Konsonanten-Regel (loi des trois consonnes):** Ein eigentlich stummes e in der Wortmitte wird nicht stumm, wenn es sonst eine Häufung von 3 oder mehr Konsonanten ergäbe. Die Regel sagt nur, dass das e nicht stumm wird. Wie es ausgesprochen wird, bestimmt eine andere Regel. Die Buchstabengruppe ch zählt dabei als ein Konsonant, ebenso doppelte Konsonanten (tt, nn, mm, ll).
+- **Wortinneres:** Ein e im Wortinneren kann nur stumm sein, wenn es am Ende einer Silbe steht (sa|me|di → „sam’di“). Die Silbentrennung entscheidet darüber, nicht nur die Lage zwischen Konsonanten.
+- **Geschlossene Silbe:** Ein e in einer geschlossenen Silbe (die Silbe endet auf einen Konsonanten) ist kein stummes e (vert, perte, herbe). Es bleibt e.
+- **Drei-Konsonanten-Regel (loi des trois consonnes):** Ein e am Silbenende in der Wortmitte wird nicht stumm, wenn es sonst eine Häufung von 3 oder mehr Konsonanten ergäbe. In geschlossener Silbe gilt diese Regel nicht, dort ist das e ohnehin kein stummes e (vert). Die Regel sagt nur, dass das e nicht stumm wird. Wie es ausgesprochen wird, bestimmt eine andere Regel. Die Buchstabengruppe ch zählt dabei als ein Konsonant, ebenso doppelte Konsonanten (tt, nn, mm, ll).
 
 ### Stummes h am Anfang
 
@@ -87,7 +88,8 @@ Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal f
 ### Einsilbige Wörter und Ausnahmen auf -er
 
 - Einsilbige Wörter auf -er: das er wird ausgesprochen (allgemeine Regel): la mer (das Meer), le fer (das Eisen), cher (teuer/lieb), hier (gestern), fier (stolz).
-- Wörter mit -ver oder -fer am Ende: das er wird gesprochen (l’hiver, l’enfer). Das gilt als allgemeine Regel.
+- Nomen mit -ver oder -fer am Ende: das er wird gesprochen (l’hiver, l’enfer).
+- Verben auf -ver oder -fer (trouver, sauver, lever) bleiben bei é: das r ist stumm. Sie stehen in einer Liste, die Nomen von Verben trennt.
 - Einige weitere Wörter: amer (bitter), le cancer (Krebs), le revolver (Revolver), le pullover (Pullover, direkter Anglizismus).
 - Diese Wörter stehen in der Ausnahmeliste mit Wert `nomen`. Das er wird gesprochen, sie bekommen keinen é-Rahmen.
 
@@ -150,7 +152,7 @@ Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal f
 
 - **Grundregel:** Ein gesprochenes e wird in der Regel als ö ausgesprochen (Schwa [ə]).
 - **Ausnahme geschlossene Silbe:** Steht das e in einer geschlossenen Silbe (die Silbe endet auf einen Konsonanten), bleibt es ein e. Die Übung zeigt dann die Annotation e.
-- **Einsilbige Wörtchen:** le (der), je (ich), me (mich/mir), te (dich/dir), se (sich), que (dass/was) sprechen das e als ö (kurzes Schwa [ə]).
+- **Einsilbige Wörtchen:** le (der), je (ich), me (mich/mir), te (dich/dir), se (sich), que (dass/was), ce (dieser), de (von), ne (nicht) sprechen das e als ö (kurzes Schwa [ə]).
 
 **Anwendung:** Die Übung zeigt bei einem gesprochenen e in offener Silbe die Annotation ö, in geschlossener Silbe die Annotation e.
 
@@ -181,7 +183,7 @@ Endkonsonanten bleiben meist stumm, wenn sie am Wortende stehen und kein Vokal f
 **Wann ein Vokal nasal gesprochen wird:**
 
 - **Nasal:** Ein Vokal vor n oder m wird nasal, wenn das n oder m das Wortende bildet oder direkt vor einem anderen Konsonanten steht (außer n oder m). Das n oder m wird dann nicht als eigener Konsonant gesprochen.
-- **Oral:** Folgt auf n oder m ein Vokal oder doppeltes nn / mm, bleibt der Vokal oral und das n bzw. m wird mitgesprochen (bonne, ami).
+- **Oral:** Sobald nach dem n oder m ein Vokal steht (wie das e in une, ami), gibt es keinen Nasal. Der Vokal davor bleibt oral und das n bzw. m wird mitgesprochen. Dasselbe gilt bei doppeltem nn / mm (bonne).
 - **Vor p und b:** Statt n schreibt man vor p oder b meist m (temps, pompier).
 
 **Anwendung:** Steht vor einem n oder m ein Vokal, und folgt auf das n oder m das Wortende oder ein anderer Konsonant (nicht n/m), ist der Vokal nasal und das n oder m stumm. Die Schilder nennen den Nasal („Nasalvokal: an“). Folgt ein Vokal oder nn/mm, bleibt der Vokal oral.
@@ -240,9 +242,12 @@ Datei `aussprache/ausnahmen.txt`, Format `wort|wert|Begründung`. Jede Ausnahme 
 - `nomen`: Wort auf -er wird als er gesprochen (kein é)
 - `lnormal`: normales l, Ausnahme vom l mouillé (ville, mille, tranquille)
 - `vokal:e=a`: ein Buchstabe wird als anderer Laut gesprochen (femme, femmes: e wird a)
+- `nasal:<laut>`: der Nasal wird anders als nach der Regel benannt, z. B. `nasal:a(ng)` für client (en nach i sonst ä(ng))
 - `stumm:<buchstaben>`: diese Buchstaben sind im Wort stumm, z. B. `stumm:l` für fils. Die Werte lassen sich mit + verbinden, z. B. `stumm:l+spoken` (fils: l stumm, s gesprochen)
 
-Bisher eingetragen: cap (Okzitanisch, p gesprochen), bus (modernes Lehrwort, s gesprochen), sud (d gesprochen, aus dem Altenglischen entlehnt), fils (l stumm, s gesprochen, historisch vereinfacht), huit (t gesprochen, Liaison); orchestre, psychologue, chœur (ch = k, altgriechisch); sandwich, match, caoutchouc (ch = tsch); femme, femmes (e wird a); Wörter auf -er mit Ausnahme (siehe Gruppe 2).
+**Hinweis Zahlwörter:** Zahlwörter haben oft eine andere Aussprache der Endung als die Regel vorsieht. Bei neuen Zahlwörtern deshalb die Endung gezielt prüfen und gegebenenfalls in die Ausnahmenliste aufnehmen. Beispiele: huit (t gesprochen), sept (p stumm, t gesprochen).
+
+Bisher eingetragen: cap (Okzitanisch, p gesprochen), bus (modernes Lehrwort, s gesprochen), sud (d gesprochen, aus dem Altenglischen entlehnt), fils (l stumm, s gesprochen, historisch vereinfacht), huit (t gesprochen, Liaison), sept (p stumm, t gesprochen, Zahl sieben); orchestre, psychologue, chœur (ch = k, altgriechisch); sandwich, match, caoutchouc (ch = tsch); femme, femmes (e wird a); Wörter auf -er mit Ausnahme (siehe Gruppe 2).
 
 Offen: weitere Ausnahmenlisten des Projekts.
 
@@ -250,13 +255,17 @@ Offen: weitere Ausnahmenlisten des Projekts.
 
 ## Silbentrennung (Heuristik)
 
-- Jede Vokalgruppe ist ein Silbenkern (ai, eau, ou, eu zählen als eine Gruppe).
-- Ein stummes e am Wortende bildet nur dann eine eigene Silbe, wenn davor zwei oder mehr Konsonanten stehen (ta|ble, or|ches|tre). Bei einem einzelnen Konsonanten oder doppelten Konsonanten bleibt es an der Vorsilbe (pe|tite, chose, bonne).
+- Jeder Vokallaut ist ein Silbenkern. Nebeneinanderstehende Vokale bilden nur dann einen Laut, wenn es ein bekanntes Paar ist (ai, au, ei, eu, ou, oi, oy, ui, eau, œu). Ein i vor e, é, è, ê ist ein Gleitvokal und kein eigener Silbenkern (pied, pièce, lièvre). Auch -ion ist eine Gleitsilbe: das i gehört zum o (ques|tion). Sonst ist jeder Vokal eine eigene Silbe (ré|us|sir, po|è|me).
+- Ein stummes e am Wortende zählt nicht als Vokal und bildet keine Silbe (table, chose, bonne, langue). Die Vorsilbe bleibt einsilbig.
+- Ein u nach g vor e, i oder y ist stumm (gu, gui): es zählt nicht als Vokal (langue, guerre). Ein u nach q ist ebenfalls stumm.
 - Stummes -es bildet keine Silbe (femmes). Endungen -er und -ez bleiben mit e als Silbenkern (par|ler, par|lez).
 - Zwischen zwei Kernen: bei einem Konsonanten geht er zur nächsten Silbe (a|mis). Bei zwei Konsonanten wird getrennt (man|ger), außer die Gruppe ist pl, bl, cl, fl, gl, pr, br, cr, dr, fr, gr, tr, vr oder ch, ph, th, gn (pu|blic).
 - Bei drei Konsonanten bleibt der letzte bei der nächsten Silbe (sand|wich).
+- Doppelkonsonanten werden getrennt (ten|nis, cel|lule, ré|us|sir). Folgt kein Vokal mehr, bleibt er bei der Vorsilbe (bonne, ville).
+- ï und ë trennen die Vokale auch in Sprechsilben (ha|ïr, No|ël, hé|ro|ïne).
 - Die Trennung ist eine Näherung. Genauer sind Trennmuster-Bibliotheken (z. B. Hyphenopoly.js oder Pyphen), die nicht eingebaut sind.
 - Anzeige: senkrechter Strich | zwischen den Silben.
+- Jeder Vokallaut ist in einer eigenen Silbe. Ein stummes e am Wortende zählt nicht.
 
 ---
 

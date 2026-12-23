@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Französisch Lesetraining & Sprechsilben</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #f4f7f9;
+      color: #333;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: #1e293b;
+      margin-bottom: 15px;
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 12px;
+      font-size: 1.1rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    button {
+      background-color: #0055A4;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background-color: #003d7a;
+    }
+    button.secondary {
+      background-color: #475569;
+    }
+    button.secondary:hover {
+      background-color: #334155;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+    #ausgabe {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      font-size: 2rem;
+      line-height: 2.3;
+      letter-spacing: 0.04em;
+      min-height: 120px;
+    }
+    .wort {
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: background-color 0.15s;
+      display: inline-block;
+    }
+    .wort:hover {
+      background-color: #e2e8f0;
+    }
+    .silbe-0 { color: #0055A4; font-weight: 600; } /* Blau */
+    .silbe-1 { color: #D93829; font-weight: 600; } /* Rot */
+    .stumm {
+      color: #94a3b8; /* Grau für stumme Buchstaben */
+      font-weight: 400;
+    }
+    .liaison {
+      color: #16a34a;
+      font-weight: bold;
+      margin: 0 -2px;
+    }
+    .legende {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #64748b;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Französisch Lesetraining & Aussprachehilfe</h1>
+  
+  <textarea id="eingabe">Bonjour, comment allez-vous aujourd'hui ? Les amis regardent la petite table dans le jardin.</textarea>
+  
+  <div class="controls">
+    <button onclick="verarbeiteText()">Text anzeigen</button>
+    <button class="secondary" onclick="allesVorlesen()">🔊 Ganzen Text vorlesen</button>
+    <label>
+      <input type="checkbox" id="trennpunkte" onchange="verarbeiteText()"> Trennpunkte (·) zeigen
+    </label>
+  </div>
+
+  <div id="ausgabe"></div>
+
+  <div class="legende">
+    <span><strong style="color:#0055A4">Blau</strong> / <strong style="color:#D93829">Rot</strong> = Sprechsilben</span>
+    <span><span style="color:#94a3b8">Grau</span> = Stumme Endung</span>
+    <span><strong style="color:#16a34a">‿</strong> = Liaison (Bindung)</span>
+    <span>💡 <em>Klicke auf ein Wort, um es anzuhören.</em></span>
+  </div>
+
+  <script>
+    const keinStummesEnde = ["avec", "est", "et", "sept", "huit", "neuf", "bus", "fils", "ours", "comment", "souvent", "vraiment", "mer", "fer", "hier"];
+    const liaisonWoerter = ["les", "des", "ces", "mes", "tes", "ses", "nos", "vos", "leurs", "un", "mon", "ton", "son", "en", "on", "nous", "vous", "ils", "elles", "très", "plus", "moins", "tout", "petit", "grand"];
+
+    // Integrierter französischer Sprechsilben-Algorithmus (ohne externe Library)
+    function zerlegeInSprechsilben(wort) {
+      if (wort.length <= 2) return [wort];
+
+      const vokale = "aeiouyàâäéèêëîïôöùûüÿœæ";
+      const istVokal = (c) => vokale.includes(c.toLowerCase());
+
+      // Untrennbare Konsonanten-Gruppen im Französischen (Muta cum liquida + ch, ph, gn, th, qu, gu)
+      const untrennbar = ["bl", "br", "cl", "cr", "dr", "fl", "fr", "gl", "gr", "pl", "pr", "tr", "vr", "ch", "ph", "gn", "th", "qu", "gu"];
+
+      let silben = [];
+      let aktuell = "";
+      let i = 0;
+
+      while (i < wort.length) {
+        aktuell += wort[i];
+
+        // Wenn aktuelles Zeichen ein Vokal ist, prüfen wir, was danach kommt
+        if (istVokal(wort[i])) {
+          // Mehrere Vokale zusammenhalten (Diphthonge/Trigraphen wie "ou", "eau", "oi", "ai", "eu")
+          while (i + 1 < wort.length && istVokal(wort[i + 1])) {
+            // Ausnahme: Zwei gleiche Vokale oder Hiatus wie "cré-er", "a-é-ro"
+            const paar = (wort[i] + wort[i + 1]).toLowerCase();
+            if (["ée", "aé", "éo", "éa", "réu"].includes(paar)) break;
+            i++;
+            aktuell += wort[i];
+          }
+
+          // Konsonanten nach dem Vokalblock zählen
+          let kStart = i + 1;
+          let kEnde = kStart;
+          while (kEnde < wort.length && !istVokal(wort[kEnde])) {
+            kEnde++;
+          }
+          const konsonanten = wort.slice(kStart, kEnde);
+
+          // Wenn danach kein Vokal mehr kommt, gehören alle restlichen Konsonanten zur aktuellen Silbe
+          if (kEnde >= wort.length) {
+            aktuell += konsonanten;
+            silben.push(aktuell);
+	    aktuell = "";
+            break;
+          }
+
+          // Konsonanten zwischen zwei Vokalen aufteilen
+          if (konsonanten.length === 0) {
+            // Vokal folgt direkt auf Vokal -> hier trennen
+            silben.push(aktuell);
+            aktuell = "";
+          } else if (konsonanten.length === 1) {
+            // 1 Konsonant geht immer zur nächsten Silbe (V-KV -> a-mi)
+            silben.push(aktuell);
+            aktuell = "";
+          } else {
+            // 2 oder mehr Konsonanten:
+            const kLow = konsonanten.toLowerCase();
+            // Doppelkonsonanten im Französischen bleiben für Sprechsilben zusammen in der nächsten Silbe (a-llez, co-mment)
+            if (konsonanten.length === 2 && kLow[0] === kLow[1]) {
+              silben.push(aktuell);
+              aktuell = "";
+            }
+            // Untrennbare Gruppen gehen komplett in die nächste Silbe (ta-ble, a-près)
+            else if (konsonanten.length === 2 && untrennbar.includes(kLow)) {
+              silben.push(aktuell);
+              aktuell = "";
+            }
+            // Wenn die letzten beiden Konsonanten untrennbar sind (z.B. "ar-bre", "com-pren-dre")
+            else if (konsonanten.length >= 3 && untrennbar.includes(kLow.slice(-2))) {
+              const bleiben = konsonanten.slice(0, -2);
+              aktuell += bleiben;
+              i += bleiben.length;
+              silben.push(aktuell);
+              aktuell = "";
+            }
+            // Standard bei 2 verschiedenen Konsonanten (z.B. "par-ler", "bon-jour"): ersten behalten, zweiten rüber
+            else {
+              aktuell += konsonanten[0];
+              i += 1;
+              silben.push(aktuell);
+              aktuell = "";
+            }
+          }
+        }
+        i++;
+      }
+
+      if (aktuell.length > 0) {
+        silben.push(aktuell);
+      }
+
+      // Stummes Endungs-e (e-muet) an vorherige Sprechsilbe anhängen (ta-ble -> table, pe-ti-te -> pe-tite)
+      if (silben.length > 1 && /^[bcdfghjklmnpqrstvwxz]*e(s|nt)?$/i.test(silben[silben.length - 1])) {
+        const letzte = silben.pop();
+        silben[silben.length - 1] += letzte;
+      }
+
+      return silben;
+    }
+
+    function verarbeiteText() {
+      const text = document.getElementById("eingabe").value;
+      const mitPunkten = document.getElementById("trennpunkte").checked;
+      const ausgabeDiv = document.getElementById("ausgabe");
+
+      const tokens = text.split(/(\s+|[.,!?;:"«»()']+)/);
+      let html = "";
+
+      for (let i = 0; i < tokens.length; i++) {
+        let token = tokens[i];
+
+        if (!/[a-zA-ZÀ-ÿœæŒÆ]/.test(token)) {
+          html += token.replace(/\n/g, "<br>");
+          continue;
+        }
+
+        const lowerWort = token.toLowerCase();
+        const silben = zerlegeInSprechsilben(token);
+
+        // Prüfung auf Liaison zum nächsten Wort
+        let hatLiaison = false;
+        if (i + 2 < tokens.length && /^\s+$/.test(tokens[i + 1])) {
+          const naechstesWort = tokens[i + 2].toLowerCase();
+          if (liaisonWoerter.includes(lowerWort) && /^[aeiouyàâéèêëîïôùûüh]/i.test(naechstesWort)) {
+            hatLiaison = true;
+          }
+        }
+
+        const silbenHtml = silben.map((silbe, idx) => {
+          const klasse = idx % 2 === 0 ? "silbe-0" : "silbe-1";
+          let formSilbe = silbe;
+
+          if (idx === silben.length - 1 && token.length > 2 && !keinStummesEnde.includes(lowerWort) && !hatLiaison) {
+            formSilbe = silbe.replace(/(e|es|ent|s|t|d|x|z)$/i, '<span class="stumm">$1</span>');
+          }
+
+          return `<span class="${klasse}">${formSilbe}</span>`;
+        }).join(mitPunkten ? '<span class="stumm">·</span>' : "");
+
+        const escapedWort = token.replace(/'/g, "\\'");
+        html += `<span class="wort" onclick="vorlesen('${escapedWort}')" title="Anhören: ${token}">${silbenHtml}</span>`;
+
+        if (hatLiaison) {
+          html += `<span class="liaison" title="Liaison (Bindung)">‿</span>`;
+        }
+      }
+
+      ausgabeDiv.innerHTML = html;
+    }
+
+    function vorlesen(text) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "fr-FR";
+      utterance.rate = 0.85;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function allesVorlesen() {
+      const text = document.getElementById("eingabe").value;
+      vorlesen(text);
+    }
+
+    // Beim Start ausführen
+    verarbeiteText();
+  </script>
+
+</body>
+</html>
