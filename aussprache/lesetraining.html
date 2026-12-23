@@ -82,10 +82,10 @@
     .wort:hover {
       background-color: #e2e8f0;
     }
-    .silbe-0 { color: #0055A4; font-weight: 600; } /* Blau */
-    .silbe-1 { color: #D93829; font-weight: 600; } /* Rot */
+    .silbe-0 { color: #0055A4; font-weight: 600; }
+    .silbe-1 { color: #D93829; font-weight: 600; }
     .stumm {
-      color: #94a3b8; /* Grau für stumme Buchstaben */
+      color: #94a3b8;
       font-weight: 400;
     }
     .liaison {
@@ -107,13 +107,13 @@
 
   <h1>Französisch Lesetraining & Aussprachehilfe</h1>
   
-  <textarea id="eingabe">Bonjour, comment allez-vous aujourd'hui ? Les amis regardent la petite table dans le jardin.</textarea>
+  <textarea id="eingabe">Le pèlerin va à Paris samedi avec son petit souvenir. Bonjour, comment allez-vous ?</textarea>
   
   <div class="controls">
-    <button onclick="verarbeiteText()">Text anzeigen</button>
-    <button class="secondary" onclick="allesVorlesen()">🔊 Ganzen Text vorlesen</button>
+    <button id="btn-anzeigen">Text anzeigen</button>
+    <button id="btn-vorlesen" class="secondary">🔊 Ganzen Text vorlesen</button>
     <label>
-      <input type="checkbox" id="trennpunkte" onchange="verarbeiteText()"> Trennpunkte (·) zeigen
+      <input type="checkbox" id="trennpunkte" checked> Trennpunkte (·) zeigen
     </label>
   </div>
 
@@ -121,44 +121,49 @@
 
   <div class="legende">
     <span><strong style="color:#0055A4">Blau</strong> / <strong style="color:#D93829">Rot</strong> = Sprechsilben</span>
-    <span><span style="color:#94a3b8">Grau</span> = Stumme Endung</span>
+    <span><span style="color:#94a3b8">Grau</span> = Stummes e / Endung</span>
     <span><strong style="color:#16a34a">‿</strong> = Liaison (Bindung)</span>
     <span>💡 <em>Klicke auf ein Wort, um es anzuhören.</em></span>
   </div>
 
   <script>
-    const keinStummesEnde = ["avec", "est", "et", "sept", "huit", "neuf", "bus", "fils", "ours", "comment", "souvent", "vraiment", "mer", "fer", "hier"];
-    const liaisonWoerter = ["les", "des", "ces", "mes", "tes", "ses", "nos", "vos", "leurs", "un", "mon", "ton", "son", "en", "on", "nous", "vous", "ils", "elles", "très", "plus", "moins", "tout", "petit", "grand"];
+    const keinStummesEnde = [
+      "avec", "est", "et", "sept", "huit", "neuf", "bus", "fils", 
+      "ours", "comment", "souvent", "vraiment", "mer", "fer", "hier"
+    ];
 
-    // Integrierter französischer Sprechsilben-Algorithmus (ohne externe Library)
+    const liaisonWoerter = [
+      "les", "des", "ces", "mes", "tes", "ses", "nos", "vos", "leurs", 
+      "un", "mon", "ton", "son", "en", "on", "nous", "vous", "ils", 
+      "elles", "très", "plus", "moins", "tout", "petit", "grand"
+    ];
+
     function zerlegeInSprechsilben(wort) {
       if (wort.length <= 2) return [wort];
 
       const vokale = "aeiouyàâäéèêëîïôöùûüÿœæ";
       const istVokal = (c) => vokale.includes(c.toLowerCase());
-
-      // Untrennbare Konsonanten-Gruppen im Französischen (Muta cum liquida + ch, ph, gn, th, qu, gu)
-      const untrennbar = ["bl", "br", "cl", "cr", "dr", "fl", "fr", "gl", "gr", "pl", "pr", "tr", "vr", "ch", "ph", "gn", "th", "qu", "gu"];
+      const untrennbar = [
+        "bl", "br", "cl", "cr", "dr", "fl", "fr", "gl", "gr", 
+        "pl", "pr", "tr", "vr", "ch", "ph", "gn", "th", "qu", "gu"
+      ];
 
       let silben = [];
       let aktuell = "";
       let i = 0;
 
+      // 1. Basis-Silben nach Konsonanten- und Vokalregeln bilden
       while (i < wort.length) {
         aktuell += wort[i];
 
-        // Wenn aktuelles Zeichen ein Vokal ist, prüfen wir, was danach kommt
         if (istVokal(wort[i])) {
-          // Mehrere Vokale zusammenhalten (Diphthonge/Trigraphen wie "ou", "eau", "oi", "ai", "eu")
           while (i + 1 < wort.length && istVokal(wort[i + 1])) {
-            // Ausnahme: Zwei gleiche Vokale oder Hiatus wie "cré-er", "a-é-ro"
             const paar = (wort[i] + wort[i + 1]).toLowerCase();
             if (["ée", "aé", "éo", "éa", "réu"].includes(paar)) break;
             i++;
             aktuell += wort[i];
           }
 
-          // Konsonanten nach dem Vokalblock zählen
           let kStart = i + 1;
           let kEnde = kStart;
           while (kEnde < wort.length && !istVokal(wort[kEnde])) {
@@ -166,46 +171,28 @@
           }
           const konsonanten = wort.slice(kStart, kEnde);
 
-          // Wenn danach kein Vokal mehr kommt, gehören alle restlichen Konsonanten zur aktuellen Silbe
           if (kEnde >= wort.length) {
             aktuell += konsonanten;
             silben.push(aktuell);
-	    aktuell = "";
+            aktuell = "";
             break;
           }
 
-          // Konsonanten zwischen zwei Vokalen aufteilen
-          if (konsonanten.length === 0) {
-            // Vokal folgt direkt auf Vokal -> hier trennen
-            silben.push(aktuell);
-            aktuell = "";
-          } else if (konsonanten.length === 1) {
-            // 1 Konsonant geht immer zur nächsten Silbe (V-KV -> a-mi)
+          if (konsonanten.length === 0 || konsonanten.length === 1) {
             silben.push(aktuell);
             aktuell = "";
           } else {
-            // 2 oder mehr Konsonanten:
             const kLow = konsonanten.toLowerCase();
-            // Doppelkonsonanten im Französischen bleiben für Sprechsilben zusammen in der nächsten Silbe (a-llez, co-mment)
-            if (konsonanten.length === 2 && kLow[0] === kLow[1]) {
+            if (konsonanten.length === 2 && (kLow[0] === kLow[1] || untrennbar.includes(kLow))) {
               silben.push(aktuell);
               aktuell = "";
-            }
-            // Untrennbare Gruppen gehen komplett in die nächste Silbe (ta-ble, a-près)
-            else if (konsonanten.length === 2 && untrennbar.includes(kLow)) {
-              silben.push(aktuell);
-              aktuell = "";
-            }
-            // Wenn die letzten beiden Konsonanten untrennbar sind (z.B. "ar-bre", "com-pren-dre")
-            else if (konsonanten.length >= 3 && untrennbar.includes(kLow.slice(-2))) {
+            } else if (konsonanten.length >= 3 && untrennbar.includes(kLow.slice(-2))) {
               const bleiben = konsonanten.slice(0, -2);
               aktuell += bleiben;
               i += bleiben.length;
               silben.push(aktuell);
               aktuell = "";
-            }
-            // Standard bei 2 verschiedenen Konsonanten (z.B. "par-ler", "bon-jour"): ersten behalten, zweiten rüber
-            else {
+            } else {
               aktuell += konsonanten[0];
               i += 1;
               silben.push(aktuell);
@@ -220,13 +207,32 @@
         silben.push(aktuell);
       }
 
-      // Stummes Endungs-e (e-muet) an vorherige Sprechsilbe anhängen (ta-ble -> table, pe-ti-te -> pe-tite)
-      if (silben.length > 1 && /^[bcdfghjklmnpqrstvwxz]*e(s|nt)?$/i.test(silben[silben.length - 1])) {
-        const letzte = silben.pop();
-        silben[silben.length - 1] += letzte;
+      // 2. Stummes "e" im Wortinneren (e caduc) erkennen & Silbe zusammenziehen
+      let sprechSilben = [];
+      for (let s = 0; s < silben.length; s++) {
+        const aktuelleSilbe = silben[s];
+        if (
+          s > 0 && 
+          s < silben.length - 1 && 
+          /^(ch|ph|gn|th|qu|gu|[bcdfghjklmnpqrstvwxz])e$/i.test(aktuelleSilbe)
+        ) {
+          const vorherige = sprechSilben[sprechSilben.length - 1];
+          if (istVokal(vorherige.slice(-1))) {
+            const markiert = aktuelleSilbe.slice(0, -1) + "\u200B" + aktuelleSilbe.slice(-1);
+            sprechSilben[sprechSilben.length - 1] += markiert;
+            continue;
+          }
+        }
+        sprechSilben.push(aktuelleSilbe);
       }
 
-      return silben;
+      // 3. Stummes Endungs-e (e-muet) am Wortende an vorherige Sprechsilbe anhängen
+      if (sprechSilben.length > 1 && /^[bcdfghjklmnpqrstvwxz]*e(s|nt)?$/i.test(sprechSilben[sprechSilben.length - 1])) {
+        const letzte = sprechSilben.pop();
+        sprechSilben[sprechSilben.length - 1] += letzte;
+      }
+
+      return sprechSilben;
     }
 
     function verarbeiteText() {
@@ -234,21 +240,27 @@
       const mitPunkten = document.getElementById("trennpunkte").checked;
       const ausgabeDiv = document.getElementById("ausgabe");
 
+      ausgabeDiv.innerHTML = "";
       const tokens = text.split(/(\s+|[.,!?;:"«»()']+)/);
-      let html = "";
 
       for (let i = 0; i < tokens.length; i++) {
-        let token = tokens[i];
+        const token = tokens[i];
 
         if (!/[a-zA-ZÀ-ÿœæŒÆ]/.test(token)) {
-          html += token.replace(/\n/g, "<br>");
+          if (token.includes("\n")) {
+            token.split("\n").forEach((part, idx, arr) => {
+              ausgabeDiv.appendChild(document.createTextNode(part));
+              if (idx < arr.length - 1) ausgabeDiv.appendChild(document.createElement("br"));
+            });
+          } else {
+            ausgabeDiv.appendChild(document.createTextNode(token));
+          }
           continue;
         }
 
         const lowerWort = token.toLowerCase();
         const silben = zerlegeInSprechsilben(token);
 
-        // Prüfung auf Liaison zum nächsten Wort
         let hatLiaison = false;
         if (i + 2 < tokens.length && /^\s+$/.test(tokens[i + 1])) {
           const naechstesWort = tokens[i + 2].toLowerCase();
@@ -257,44 +269,50 @@
           }
         }
 
-        const silbenHtml = silben.map((silbe, idx) => {
-          const klasse = idx % 2 === 0 ? "silbe-0" : "silbe-1";
-          let formSilbe = silbe;
+        const wortSpan = document.createElement("span");
+        wortSpan.className = "wort";
+        wortSpan.title = `Anhören: ${token}`;
+        wortSpan.addEventListener("click", () => vorlesen(token));
+
+        silben.forEach((silbe, idx) => {
+          const silbeSpan = document.createElement("span");
+          silbeSpan.className = idx % 2 === 0 ? "silbe-0" : "silbe-1";
+
+          let arbeitsSilbe = silbe;
+          let stummesEnde = "";
 
           if (idx === silben.length - 1 && token.length > 2 && !keinStummesEnde.includes(lowerWort) && !hatLiaison) {
-            formSilbe = silbe.replace(/(e|es|ent|s|t|d|x|z)$/i, '<span class="stumm">$1</span>');
+            const match = arbeitsSilbe.match(/^(.*?)(e|es|ent|s|t|d|x|z)$/i);
+            if (match) {
+              arbeitsSilbe = match[1];
+              stummesEnde = match[2];
+            }
           }
 
-          return `<span class="${klasse}">${formSilbe}</span>`;
-        }).join(mitPunkten ? '<span class="stumm">·</span>' : "");
+          if (arbeitsSilbe.includes("\u200B")) {
+            const teile = arbeitsSilbe.split("\u200B");
+            silbeSpan.appendChild(document.createTextNode(teile[0]));
+            const innerStumm = document.createElement("span");
+            innerStumm.className = "stumm";
+            innerStumm.textContent = teile[1].charAt(0);
+            silbeSpan.appendChild(innerStumm);
+            silbeSpan.appendChild(document.createTextNode(teile[1].slice(1)));
+          } else {
+            silbeSpan.textContent = arbeitsSilbe;
+          }
 
-        const escapedWort = token.replace(/'/g, "\\'");
-        html += `<span class="wort" onclick="vorlesen('${escapedWort}')" title="Anhören: ${token}">${silbenHtml}</span>`;
+          if (stummesEnde) {
+            const stummSpan = document.createElement("span");
+            stummSpan.className = "stumm";
+            stummSpan.textContent = stummesEnde;
+            silbeSpan.appendChild(stummSpan);
+          }
 
-        if (hatLiaison) {
-          html += `<span class="liaison" title="Liaison (Bindung)">‿</span>`;
-        }
-      }
+          wortSpan.appendChild(silbeSpan);
 
-      ausgabeDiv.innerHTML = html;
-    }
-
-    function vorlesen(text) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "fr-FR";
-      utterance.rate = 0.85;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function allesVorlesen() {
-      const text = document.getElementById("eingabe").value;
-      vorlesen(text);
-    }
-
-    // Beim Start ausführen
-    verarbeiteText();
-  </script>
-
-</body>
-</html>
+          if (mitPunkten && idx < silben.length - 1) {
+            const punktSpan = document.createElement("span");
+            punktSpan.className = "stumm";
+            punktSpan.textContent = "·";
+            wortSpan.appendChild(punktSpan);
+          }

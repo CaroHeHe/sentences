@@ -55,6 +55,8 @@
 <dialog id="testDlg"><p id="testText"></p></dialog>
 
 <script src="../aussprache/lib/regeln.js"></script>
+<script src="../aussprache/lib/sprache.js"></script>
+<script>function syllableCuts(w) { return sprechCuts(w); }</script>
 <script>
 const $ = id => document.getElementById(id);
 
@@ -235,7 +237,7 @@ function akzentHinweise(w) {
     const next = sil[k + 1];
     let akz = null, regel;
     if (w.endsWith('ès') && i === w.length - 2) { akz = 'è'; regel = 'Wort endet auf -ès'; }
-    else if (next !== undefined && /e(s|nt)?$/.test(next)) { akz = 'è'; regel = 'vor einer stummen Endsilbe'; }
+    else if (next !== undefined && /e(s|nt)?$/.test(next)) { akz = 'è'; regel = 'vor einer Silbe mit stummem e'; }
     else if (/^(e|s|es)?$/.test(rest)) { akz = 'é'; regel = 'am Wortende ohne stummes e'; }
     else if (/[aeiouyàâäéèêëîïôöùûüœ]$/.test(sil[k])) { akz = 'é'; regel = 'offene Silbe'; }
     if (akz === null) out.push('Für ' + w[i] + ' gibt es keine eindeutige Schreibregel.');

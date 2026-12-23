@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Objektpronomen Französisch</title>
+<title>Direkte und indirekte Objektpronomen Französisch</title>
 <link rel="icon" href="../svo/icon.svg" type="image/svg+xml">
 <style>
   :root { --bg:#f6f4ef; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --border:#cfcabe;
@@ -17,6 +17,10 @@
   .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
   select, button { font:inherit; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#fff; }
   button { cursor:pointer; }
+  dialog { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:16px; padding:20px; max-width:90vw; box-shadow:0 10px 30px rgba(0,0,0,.3); }
+  dialog::backdrop { background:rgba(0,0,0,.4); }
+  .confirm-text { font-size:1.5rem; font-weight:600; margin:6px 0 16px; }
+  .sentences { line-height:1.7; font-size:1.1rem; padding-left:1.4em; margin:0 0 10px; }
   .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:16px; }
   .label { color:var(--muted); font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
   .source { font-size:1.35rem; }
@@ -25,13 +29,13 @@
   .field { min-width:120px; min-height:56px; border:2px dashed var(--border); border-radius:14px;
            display:flex; align-items:center; justify-content:center; padding:4px 8px; transition:border-color .15s; }
   .field.pron { border:2px solid var(--violet); }
-  .field.case { min-width:90px; }
   .field.over { border-style:solid; border-color:var(--text); }
   .field .empty { color:var(--muted); font-size:.9rem; }
   .pool { display:flex; flex-wrap:wrap; gap:10px; min-height:52px; }
   .bubble { display:inline-block; background:#fff; border:2px solid var(--subj); border-radius:999px;
             padding:8px 16px; font-size:1.15rem; cursor:grab; user-select:none; touch-action:none; box-shadow:0 2px 0 rgba(0,0,0,.06); }
   .bubble.case { border-color:var(--muted); }
+  .case-item .bubble.selected { border-color:var(--violet); background:#f3efff; box-shadow:0 0 0 2px var(--violet); }
   .ghost { position:fixed; pointer-events:none; z-index:50; opacity:.9; transform:translate(-50%,-50%); }
   .entry { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   .entry-right { border-left:1px solid var(--border); padding-left:12px; }
@@ -48,15 +52,15 @@
 </head>
 <body>
 <main>
-  <h1>Objektpronomen</h1>
+  <h1>Direkte und indirekte Objektpronomen</h1>
   <p class="lead">Ersetze das Objekt durch ein Pronomen. Akkusativ oder Dativ, je nach Verb.</p>
   <p class="lead"><a href="../index.html">← Menü</a></p>
 
   <div class="controls">
-    <label>Sätze <select id="sentList">
-      <option value="akk">Akkusativ-Beispiele</option>
-      <option value="dat">Dativ-Beispiele</option>
-      <option value="mix">Gemischt</option>
+    <label>Sätze <select id="sentList" autocomplete="off">
+      <option value="akk">Direktes Objektpronomen (Akk)</option>
+      <option value="dat">Indirektes Objektpronomen (Dat)</option>
+      <option value="mix" selected>Gemischt</option>
       <option value="ch">Sätze aus Kapitel 1–3</option>
     </select></label>
     <button id="btnNew" type="button">Neuer Satz</button>
@@ -80,19 +84,38 @@
       </div>
     </div>
     <div class="feedback" id="feedback"></div>
-    <p class="hint">Bubbles in die Felder ziehen oder antippen. Ein Feld leeren: Bubble antippen.</p>
+    <div class="hint" id="uebersetzung"></div>
+    
   </section>
 
   <section class="card">
     <div class="label">Bubbles</div>
     <div class="pool" id="pool"></div>
   </section>
+  <section class="card">
+    <div class="label">Richtige Sätze (<span id="count">0</span>)</div>
+    <ol class="sentences" id="sentences"></ol>
+    <p><button id="btnClear" type="button">Liste leeren</button></p>
+  </section>
 </main>
+
+<dialog id="confirmDlg" title="Klicken zum Schließen">
+  <p class="hint">Richtig!</p>
+  <p id="confirmText" class="confirm-text"></p>
+</dialog>
 
 <script>
 /* ---------- Daten ---------- */
-const AKK_LINES = ["# Akkusativ-Beispiele (direktes Objekt: le, la, les)","# Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen","elle|aide||sa sœur|akk|la|aider qn|Sie hilft ihrer Schwester.","tu|attends||le bus|akk|le|attendre qc|Du wartest auf den Bus.","nous|regardons||le match|akk|le|regarder qc|Wir schauen uns das Spiel an.","il|prend||le bus|akk|le|prendre qc|Er nimmt den Bus.","elle|porte||sa nouvelle veste|akk|la|porter qc|Sie trägt ihre neue Jacke.","nous|invitons||nos voisins|akk|les|inviter qn|Wir laden unsere Nachbarn ein.","je|aime||la musique|akk|la|aimer qc|Ich mag die Musik.","je|trouve||mes clés|akk|les|trouver qc|Ich finde meine Schlüssel.","elle|cherche||ses lunettes|akk|les|chercher qc|Sie sucht ihre Brille.","il|range||sa chambre|akk|la|ranger qc|Er räumt sein Zimmer auf.","je|vois||Léa|akk|la|voir qn|Ich sehe Léa.","nous|visitons||la cathédrale|akk|la|visiter qc|Wir besichtigen die Kathedrale.","tu|achètes||le pull|akk|le|acheter qc|Du kaufst den Pullover.","elle|fait||la tarte|akk|la|faire qc|Sie macht den Kuchen.","vous|écoutez||la radio|akk|la|écouter qc|Ihr hört das Radio.","ils|regardent||la télé|akk|la|regarder qc|Sie sehen fern.","je|prends||le train|akk|le|prendre qc|Ich nehme den Zug.","nous|cherchons||les clés|akk|les|chercher qc|Wir suchen die Schlüssel.","tu|vois||ton frère|akk|le|voir qn|Du siehst deinen Bruder.","elle|aime||les chats|akk|les|aimer qc|Sie mag die Katzen.","vous|visitez||le musée|akk|le|visiter qc|Ihr besucht das Museum.","il|porte||le sac|akk|le|porter qc|Er trägt die Tasche.","je|range||la chambre|akk|la|ranger qc|Ich räume das Zimmer auf.","ils|invitent||leurs amis|akk|les|inviter qn|Sie laden ihre Freunde ein.","tu|trouves||ton livre|akk|le|trouver qc|Du findest dein Buch.","nous|attendons||le train|akk|le|attendre qc|Wir warten auf den Zug.","elle|appelle||sa mère|akk|la|appeler qn|Sie ruft ihre Mutter an.","je|connais||ton frère|akk|le|connaître qn|Ich kenne deinen Bruder.","il|mange||la pomme|akk|la|manger qc|Er isst den Apfel."];
-const DAT_LINES = ["# Dativ-Beispiele (indirektes Objekt mit à: lui, leur; nur Personen)","# Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen","je|parle|à|Léa|dat|lui|parler à qn|Ich spreche mit Léa.","tu|téléphones|à|ta grand-mère|dat|lui|téléphoner à qn|Du rufst deine Großmutter an.","je|téléphone|à|ma tante|dat|lui|téléphoner à qn|Ich rufe meine Tante an.","il|parle|à|les élèves|dat|leur|parler à qn|Er spricht mit den Schülern.","elle|répond|à|ses parents|dat|leur|répondre à qn|Sie antwortet ihren Eltern.","je|écris|à|mes cousins|dat|leur|écrire à qn|Ich schreibe meinen Cousins.","elle|écrit|à|ses cousins|dat|leur|écrire à qn|Sie schreibt ihren Cousins.","tu|demandes|à|ton professeur|dat|lui|demander à qn|Du fragst deinen Lehrer.","nous|demandons|à|nos voisins|dat|leur|demander à qn|Wir fragen unsere Nachbarn.","il|téléphone|à|sa sœur|dat|lui|téléphoner à qn|Er ruft seine Schwester an.","vous|parlez|à|votre frère|dat|lui|parler à qn|Ihr sprecht mit eurem Bruder.","elle|parle|à|son fils|dat|lui|parler à qn|Sie spricht mit ihrem Sohn.","ils|téléphonent|à|leurs parents|dat|leur|téléphoner à qn|Sie rufen ihre Eltern an.","je|parle|à|mon amie|dat|lui|parler à qn|Ich spreche mit meiner Freundin.","tu|écris|à|ta sœur|dat|lui|écrire à qn|Du schreibst deiner Schwester.","il|écrit|à|ses amis|dat|leur|écrire à qn|Er schreibt seinen Freunden.","elle|demande|à|sa mère|dat|lui|demander à qn|Sie fragt ihre Mutter.","vous|téléphonez|à|vos amis|dat|leur|téléphoner à qn|Ihr ruft eure Freunde an.","nous|téléphonons|à|la voisine|dat|lui|téléphoner à qn|Wir rufen die Nachbarin an.","je|réponds|à|mes parents|dat|leur|répondre à qn|Ich antworte meinen Eltern.","il|répond|à|le professeur|dat|lui|répondre à qn|Er antwortet dem Lehrer.","ils|parlent|à|les enfants|dat|leur|parler à qn|Sie sprechen mit den Kindern.","tu|parles|à|le garçon|dat|lui|parler à qn|Du sprichst mit dem Jungen.","elle|parle|à|la fille|dat|lui|parler à qn|Sie spricht mit dem Mädchen.","nous|parlons|à|nos amis|dat|leur|parler à qn|Wir sprechen mit unseren Freunden.","vous|écrivez|à|les grands-parents|dat|leur|écrire à qn|Ihr schreibt den Großeltern."];
+const AKK_LINES = ["# Akkusativ-Beispiele (direktes Objekt: le, la, les)","# Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen|Hinweis|Deutsch|anderes Objekt|Lage (vor/nach)",
+"il|montre||la ville|akk|la|montrer qc à qn|Er zeigt die Stadt den Touristen.|aux touristes|nach",
+"elle|donne||le livre|akk|le|donner qc à qn|Sie gibt das Buch ihrem Bruder.|à son frère|nach",
+"nous|envoyons||la lettre|akk|la|envoyer qc à qn|Wir schicken den Brief dem Lehrer.|au professeur|nach",
+"je|prête||mon stylo|akk|le|prêter qc à qn|Ich leihe meinen Stift meiner Freundin.|à ma copine|nach","elle|aide||sa sœur|akk|la|aider qn|Sie hilft ihrer Schwester.","tu|attends||le bus|akk|le|attendre qc|Du wartest auf den Bus.","nous|regardons||le match|akk|le|regarder qc|Wir schauen uns das Spiel an.","il|prend||le bus|akk|le|prendre qc|Er nimmt den Bus.","elle|porte||sa nouvelle veste|akk|la|porter qc|Sie trägt ihre neue Jacke.","nous|invitons||nos voisins|akk|les|inviter qn|Wir laden unsere Nachbarn ein.","je|aime||la musique|akk|la|aimer qc|Ich mag die Musik.","je|trouve||mes clés|akk|les|trouver qc|Ich finde meine Schlüssel.","elle|cherche||ses lunettes|akk|les|chercher qc|Sie sucht ihre Brille.","il|range||sa chambre|akk|la|ranger qc|Er räumt sein Zimmer auf.","je|vois||Léa|akk|la|voir qn|Ich sehe Léa.","nous|visitons||la cathédrale|akk|la|visiter qc|Wir besichtigen die Kathedrale.","tu|achètes||le pull|akk|le|acheter qc|Du kaufst den Pullover.","elle|fait||la tarte|akk|la|faire qc|Sie macht den Kuchen.","vous|écoutez||la radio|akk|la|écouter qc|Ihr hört das Radio.","ils|regardent||la télé|akk|la|regarder qc|Sie sehen fern.","je|prends||le train|akk|le|prendre qc|Ich nehme den Zug.","nous|cherchons||les clés|akk|les|chercher qc|Wir suchen die Schlüssel.","tu|vois||ton frère|akk|le|voir qn|Du siehst deinen Bruder.","elle|aime||les chats|akk|les|aimer qc|Sie mag die Katzen.","vous|visitez||le musée|akk|le|visiter qc|Ihr besucht das Museum.","il|porte||le sac|akk|le|porter qc|Er trägt die Tasche.","je|range||la chambre|akk|la|ranger qc|Ich räume das Zimmer auf.","ils|invitent||leurs amis|akk|les|inviter qn|Sie laden ihre Freunde ein.","tu|trouves||ton livre|akk|le|trouver qc|Du findest dein Buch.","nous|attendons||le train|akk|le|attendre qc|Wir warten auf den Zug.","elle|appelle||sa mère|akk|la|appeler qn|Sie ruft ihre Mutter an.","je|connais||ton frère|akk|le|connaître qn|Ich kenne deinen Bruder.","il|mange||la pomme|akk|la|manger qc|Er isst den Apfel."];
+const DAT_LINES = ["# Dativ-Beispiele (indirektes Objekt mit à: lui, leur; nur Personen)","# Format: Subjekt|Verb|Präposition|Objekt|Fall|Pronomen|Hinweis|Deutsch|anderes Objekt|Lage (vor/nach)",
+"il|montre||aux touristes|dat|leur|montrer qc à qn|Er zeigt den Touristen die Stadt.|la ville|vor",
+"elle|donne||à son frère|dat|lui|donner qc à qn|Sie gibt ihrem Bruder das Buch.|le livre|vor",
+"nous|envoyons||au professeur|dat|lui|envoyer qc à qn|Wir schicken dem Lehrer den Brief.|la lettre|vor",
+"je|prête||à ma copine|dat|lui|prêter qc à qn|Ich leihe meiner Freundin meinen Stift.|mon stylo|vor","je|parle|à|Léa|dat|lui|parler à qn|Ich spreche mit Léa.","tu|téléphones|à|ta grand-mère|dat|lui|téléphoner à qn|Du rufst deine Großmutter an.","je|téléphone|à|ma tante|dat|lui|téléphoner à qn|Ich rufe meine Tante an.","il|parle|à|les élèves|dat|leur|parler à qn|Er spricht mit den Schülern.","elle|répond|à|ses parents|dat|leur|répondre à qn|Sie antwortet ihren Eltern.","je|écris|à|mes cousins|dat|leur|écrire à qn|Ich schreibe meinen Cousins.","elle|écrit|à|ses cousins|dat|leur|écrire à qn|Sie schreibt ihren Cousins.","tu|demandes|à|ton professeur|dat|lui|demander à qn|Du fragst deinen Lehrer.","nous|demandons|à|nos voisins|dat|leur|demander à qn|Wir fragen unsere Nachbarn.","il|téléphone|à|sa sœur|dat|lui|téléphoner à qn|Er ruft seine Schwester an.","vous|parlez|à|votre frère|dat|lui|parler à qn|Ihr sprecht mit eurem Bruder.","elle|parle|à|son fils|dat|lui|parler à qn|Sie spricht mit ihrem Sohn.","ils|téléphonent|à|leurs parents|dat|leur|téléphoner à qn|Sie rufen ihre Eltern an.","je|parle|à|mon amie|dat|lui|parler à qn|Ich spreche mit meiner Freundin.","tu|écris|à|ta sœur|dat|lui|écrire à qn|Du schreibst deiner Schwester.","il|écrit|à|ses amis|dat|leur|écrire à qn|Er schreibt seinen Freunden.","elle|demande|à|sa mère|dat|lui|demander à qn|Sie fragt ihre Mutter.","vous|téléphonez|à|vos amis|dat|leur|téléphoner à qn|Ihr ruft eure Freunde an.","nous|téléphonons|à|la voisine|dat|lui|téléphoner à qn|Wir rufen die Nachbarin an.","je|réponds|à|mes parents|dat|leur|répondre à qn|Ich antworte meinen Eltern.","il|répond|à|le professeur|dat|lui|répondre à qn|Er antwortet dem Lehrer.","ils|parlent|à|les enfants|dat|leur|parler à qn|Sie sprechen mit den Kindern.","tu|parles|à|le garçon|dat|lui|parler à qn|Du sprichst mit dem Jungen.","elle|parle|à|la fille|dat|lui|parler à qn|Sie spricht mit dem Mädchen.","nous|parlons|à|nos amis|dat|leur|parler à qn|Wir sprechen mit unseren Freunden.","vous|écrivez|à|les grands-parents|dat|leur|écrire à qn|Ihr schreibt den Großeltern."];
 const ELIDE = /^[aeiouyàâéèêëîïôœùûh]/i;
 // Pronomen je Fall: Akkusativ (le, la, les) bzw. Dativ (lui, leur)
 function pronPoolFor(s) {
@@ -109,16 +132,16 @@ function parseLines(text) {
     if (!line || line.startsWith('#')) continue;
     const f = line.split('|').map(s => s.trim());
     if (f.length < 6) continue;
-    const [subj, verb, prep, obj, fall, pron, hint = '', de = ''] = f;
+    const [subj, verb, prep, obj, fall, pron, hint = '', de = '', andere = '', lage = ''] = f;
     if (!subj || !verb || !obj || !['akk', 'dat'].includes(fall)) continue;
-    out.push({ subj, verb, prep, obj, fall, pron, hint, de });
+    out.push({ subj, verb, prep, obj, fall, pron, hint, de, andere, lage });
   }
   return out;
 }
 
 /* ---------- Zustand ---------- */
-let sentences = parseLines(AKK_LINES.join('\n'));
-let sentList = 'akk';
+let sentences = parseLines(AKK_LINES.join('\n')).concat(parseLines(DAT_LINES.join('\n')));
+let sentList = 'mix';
 let current = null;     // aktueller Satz
 let items = [];         // alle Bubbles: {id, text, type ('pron'|'case'), where: null|'pron'|'case'}
 let lastIdx = -1;
@@ -180,13 +203,16 @@ function render() {
   $('construct').textContent = parts.join(' · ');
   src.textContent = '';
   src.title = current && current.de ? current.de : '';
+  $('uebersetzung').textContent = current && current.de ? current.de : '';
   if (current) {
     const p = sourceParts(current);
     src.appendChild(document.createTextNode(p.head + ' '));
+    if (current.lage === 'vor') src.appendChild(document.createTextNode(current.andere + ' '));
     const o = document.createElement('span');
     o.className = 'obj';
     o.textContent = p.obj;
     src.appendChild(o);
+    if (current.lage === 'nach') src.appendChild(document.createTextNode(' ' + current.andere));
     src.appendChild(document.createTextNode('.'));
   }
   // Eingabezeile: je [Pronomen] verb.
@@ -196,12 +222,10 @@ function render() {
     const subj = current.subj === 'je' && ELIDE.test(current.verb) ? 'je' : current.subj;
     line.appendChild(document.createTextNode(subj));
     line.appendChild(fieldEl('pron', 'Pronomen'));
-    line.appendChild(document.createTextNode(current.verb + '.'));
-    line.appendChild(document.createTextNode('  '));
-    line.appendChild(fieldEl('case', 'Fall'));
+    line.appendChild(document.createTextNode(current.verb + (current.andere ? ' ' + current.andere : '') + '.'));
   }
   // Felder füllen
-  ['pron', 'case'].forEach(t => {
+  ['pron'].forEach(t => {
     const f = line.querySelector('.field[data-type="' + t + '"]');
     if (!f) return;
     const placed = items.find(i => i.where === t);
@@ -219,12 +243,14 @@ function render() {
   pool.textContent = '';
   const casePool = $('casePool');
   casePool.textContent = '';
-  items.filter(i => i.where === null).sort((a, b) => a.sort - b.sort).forEach(it => {
-    if (it.type !== 'case') { pool.appendChild(bubbleEl(it)); return; }
+  items.filter(i => i.type === 'pron' && i.where === null).sort((a, b) => a.sort - b.sort).forEach(it => { pool.appendChild(bubbleEl(it)); });
+  items.filter(i => i.type === 'case').forEach(it => {
     // Fall-Bubble mit Frage darunter: akk = Wen oder was?, dat = Wem oder was?
     const wrap = document.createElement('div');
     wrap.className = 'case-item';
-    wrap.appendChild(bubbleEl(it));
+    const b = bubbleEl(it);
+    if (it.where === 'case') b.classList.add('selected');
+    wrap.appendChild(b);
     const q = document.createElement('div');
     q.className = 'case-q';
     q.textContent = it.value === 'dat' ? 'Wem oder was?' : 'Wen oder was?';
@@ -249,9 +275,10 @@ function check() {
   const caseOk = c.value === current.fall;
   const fb = $('feedback');
   if (pronOk && caseOk) {
-    fb.textContent = 'Richtig!';
-    fb.className = 'feedback ok';
-    nextTimer = setTimeout(newSentence, 1400);
+    const satz = listeEintragen(p);
+    if (satz) richtigAnzeigen(satz);
+    fb.textContent = '';
+    fb.className = 'feedback';
   } else {
     const msgs = [];
     if (!pronOk) msgs.push('Pronomen stimmt nicht');
@@ -260,6 +287,32 @@ function check() {
     fb.className = 'feedback bad';
   }
 }
+
+/* ---------- Liste der richtigen Sätze ---------- */
+let listedFor = null;
+function listeEintragen(p) {
+  if (listedFor === current) return null;
+  listedFor = current;
+  const subj = current.subj === 'je' && ELIDE.test(current.verb) ? 'je' : current.subj;
+  const sep = p.text.endsWith("'") ? '' : ' ';
+  const li = document.createElement('li');
+  const satz = cap(subj + ' ' + p.text + sep + current.verb + (current.andere ? ' ' + current.andere : '')) + '.';
+  li.textContent = satz;
+  $('sentences').appendChild(li);
+  $('count').textContent = $('sentences').children.length;
+  return satz;
+}
+// Richtig-Meldung im Dialog; Schließen (Klick oder nach 2,5 s) lädt den nächsten Satz
+function richtigAnzeigen(satz) {
+  const dlg = $('confirmDlg');
+  $('confirmText').textContent = satz;
+  if (!dlg.open) dlg.showModal();
+  clearTimeout(nextTimer);
+  nextTimer = setTimeout(() => { if (dlg.open) dlg.close(); }, 2500);
+}
+$('confirmDlg').addEventListener('click', () => $('confirmDlg').close());
+$('confirmDlg').addEventListener('close', () => { clearTimeout(nextTimer); newSentence(); });
+$('btnClear').addEventListener('click', () => { $('sentences').textContent = ''; $('count').textContent = '0'; });
 
 /* ---------- Ziehen und Antippen ---------- */
 let drag = null;
@@ -295,6 +348,7 @@ function onUp(e) {
   if (!drag) return;
   const d = drag;
   end();
+  if (d.it.type === 'case') { if (!d.moved) selectCase(d.it); return; }
   if (d.moved) {
     const f = fieldAt(e.clientX, e.clientY);
     if (f && f.dataset.type === d.it.type) place(d.it, d.it.type);
@@ -313,6 +367,12 @@ function end() {
   window.removeEventListener('pointerup', onUp);
   window.removeEventListener('pointercancel', onCancel);
   drag = null;
+}
+function selectCase(it) {
+  const war = it.where === 'case';
+  items.filter(i => i.type === 'case').forEach(i => { i.where = null; });
+  if (!war) it.where = 'case';
+  changed();
 }
 function place(it, type) {
   items.filter(i => i.where === type).forEach(i => { i.where = null; });

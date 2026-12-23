@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aussprache Französisch</title>
+<link rel="icon" href="../svo/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lib/aussprache.css">
+</head>
+<body>
+<main>
+  <div class="titlebar">
+    <h1>Aussprache</h1>
+    <a class="menulink" href="../index.html">← Menü</a>
+  </div>
+  <p class="lead">Die Regeln werden auf jedes Wort angewendet. Die angewendeten Regeln stehen unter dem Wort.</p>
+
+  <div class="controls">
+    <div class="regelgrp"><label>Regel <select id="group">
+      <option value="all">Alle Regeln</option>
+      <option value="stumm">Stummer Endkonsonant</option>
+      <option value="inf">-er, -ez, -ent</option>
+      <option value="c">Auslaut c</option>
+      <option value="c-weich">c weich (s) und ç</option>
+      <option value="c-hart">c hart (k)</option>
+      <option value="l-mouille">l mouillé (j)</option>
+      <option value="einzel">Einzelne Buchstaben</option>
+      <option value="kombi">Buchstabenkombinationen</option>
+      <option value="nasal">Nasale</option>
+      <option value="e">e-Regeln (alle)</option>
+      <option value="e1">e in einsilbigen Wörtern</option>
+      <option value="accent">é und è</option>
+      <option value="ng">ng (ŋ)</option>
+      <option value="gn">gn (ñ)</option>
+      <option value="ch">Laut ch</option>
+      <option value="g">g (weich und hart)</option>
+      <option value="y">uy, ay, oy</option>
+    </select></label>
+    <label class="chk"><input type="checkbox" id="onlyRule"> nur diese Regel</label>
+    <label class="chk"><input type="checkbox" id="showAnn" checked> Annotation zeigen</label></div>
+    <div class="stylegrp"><label>Darstellung <select id="style">
+      <option value="frame">Rahmen</option>
+      <option value="tint">Farbe</option>
+    </select></label>
+    <label>Annotation <select id="asize">
+      <option value="xs">sehr klein</option>
+      <option value="s">klein</option>
+      <option value="m" selected>mittel</option>
+      <option value="l">groß</option>
+    </select></label>
+    </div>
+  </div>
+
+  <div class="own">
+    <label>Eigenes Wort <input id="ownWord" type="text" autocomplete="off" placeholder="z. B. chaise"></label>
+    <button id="btnOwn" type="button">Anzeigen</button>
+    <span class="lbl">Aus Liste</span> <button id="btnNext" type="button">Nächstes Wort</button> <button id="btnVorlesen" type="button" class="secondary" onclick="vorlesen(lastWord || lastSentence || '')">🔊 Vorlesen</button>
+    <span id="ownMsg" class="ownmsg"></span>
+  </div>
+
+  <div class="own">
+    <label>Ganzer Satz <input id="sentence" type="text" autocomplete="off" placeholder="z. B. Il mange une pomme."></label>
+    <button id="btnSentence" type="button">Satz anzeigen</button> <button id="btnSentenceVorlesen" type="button" class="secondary" onclick="vorlesen($('sentence').value.trim())">🔊 Vorlesen</button>
+  </div>
+
+  <section class="card">
+    <div class="label">Wort</div>
+    <div class="trans" id="trans"></div>
+    <div class="word" id="word"></div>
+    <div class="rule" id="rule"></div>
+  </section>
+
+  <section class="card rules">
+    <div class="label">Regeln</div>
+    <h3>1. Stumme Buchstaben</h3>
+    <p><b>Stummer Endkonsonant:</b> d, p, s, t, x, z am Wortende sind meist stumm (salut, grand, trop, nez). Mehrere davon am Schluss sind alle stumm (chats). Endung -es: e und s sind stumm (tables).</p>
+    <p><b>Stummes e am Wortende:</b> Normales e am Wortende ist stumm (table, porte).</p>
+    <p><b>Stummes e in der Wortmitte:</b> Zwischen Konsonanten fällt es oft weg (samedi → sam’di). Bei 3 oder mehr Konsonanten wird es nicht stumm (Drei-Konsonanten-Regel).</p>
+    <p><b>Stummes h am Anfang:</b> homme, heure, hiver.</p>
+    <p><b>Auslaut c:</b> c wird gesprochen, außer nach einem Nasal (n, m). Dann ist es stumm, und der Nasal davor wird im Schild genannt.</p>
+    <p><b>Stummes u:</b> u nach g vor e/i (guerre) und u nach q (qui).</p>
+    <p><b>Stummes i:</b> nach Vokal vor l (soleil, feuille).</p>
+    <h3>2. é als Endung</h3>
+    <p><b>Infinitiv -er:</b> Das -er klingt wie é, das r ist stumm (parler).</p>
+    <p><b>Nomen und Adjektive auf -er:</b> ebenfalls wie é (boulanger, premier, léger). Einsilbige Wörter wie mer, fer, cher, hier sprechen das er.</p>
+    <p><b>Endung -ez:</b> z ist stumm, das e klingt wie é (nez, parlez).</p>
+    <h3>3. Aussprache einzelner Buchstaben</h3>
+    <p><b>u als ü:</b> u wird als ü gesprochen, außer in ou, eu, au und nach q.</p>
+    <p><b>v als w:</b> v wird wie deutsch w gesprochen (vous, avec, vrai).</p>
+    <p><b>Vokale am Wortende:</b> a, i, o, u, y werden deutlich gesprochen (ici, menu).</p>
+    <p><b>et (und):</b> das e wird é gesprochen, das t ist stumm.</p>
+    <p><b>e als ö oder e:</b> Ein gesprochenes e ist meist ö (Schwa). In geschlossener Silbe bleibt es e. Einsilbige Wörtchen le, je, me, te, se, que, ce, de, ne sprechen ö.</p>
+    <h3>4. Buchstabenkombinationen</h3>
+    <p><b>ch:</b> meist sch; k vor l, n, r und bei griechischen Wörtern; tsch bei Fremdwörtern.</p>
+    <p><b>ng am Wortende:</b> klingt wie ŋ (wie in Ring): parking, camping, meeting.</p>
+    <p><b>Nasale:</b> an, am, en, em (a(ng)); on, om (o(ng)); in, im, ain, aim, ein, eim (ä(ng)); un, um (ä(ng)). Vor nn/mm oder einem Vokal bleibt der Vokal offen.</p>
+    <p><b>ou:</b> u (Buch). <b>au, eau:</b> o (Boot). <b>ai, ei:</b> ä (Bär). <b>eu, œu, oeu:</b> ö (schön). <b>oi:</b> oa (Koala). <b>ui:</b> üi.</p>
+    <p><b>gu vor e/i:</b> u stumm, g hart (Garten). <b>qu:</b> k (hart), u stumm.</p>
+    <p><b>c vor a, o, u und Konsonant:</b> klingt hart wie k (carte, café, classe, clair). Die Übung zeigt die Annotation k (hart).</p>
+    <p><b>c vor e, i, y:</b> klingt weich wie s (difficile, cerise). <b>ç</b> steht vor a, o, u und klingt s (leçon, français). Ohne Cedille wäre c vor a, o, u ein k.</p>
+    <p><b>y zwischen zwei Vokalen:</b> das y wird wie doppeltes i gedacht (i + i). Das erste i gehört zum Vokal davor, das zweite klingt wie deutsches j.</p>
+    <p><b>ay:</b> ay führt zu aij, ai wird zu ä/e → <b>ej</b> (payer, rayer). <b>oy:</b> oy führt zu oij, oi wird zu ua → <b>uaj</b> (voyage, joyeux). <b>uy:</b> uy führt zu uij, ui wird zu üi → <b>üij</b> (appuyer, bruyant).</p>
+    <p><b>l mouillé:</b> -il, -ill nach Vokal wird j (soleil, feuille, paille). -ille nach Konsonant: ij (fille, famille). Bei oil wird zuerst oi zu oa/ua verschmolzen, danach gibt es kein il mehr: das l bleibt normal (toile, toilette). Ausnahmen: ville, mille, tranquille (normales l).</p>
+      <h3>5. Silbentrennung</h3>
+    <p><b>Jeder Vokallaut ist eine eigene Silbe:</b> ré|us|sir, po|è|me. Nebeneinanderstehende Vokale bilden nur bei ai, au, ei, eu, ou, oi, oy, ui, eau und œu einen Laut (beau, chaude). Ein i vor e, é, è, ê ist ein Gleitvokal und kein eigener Silbenkern (pied, pièce, lièvre). -ion ist eine Gleitsilbe: das i gehört zum o (ques|tion).</p>
+    <p><b>y:</b> gilt als doppeltes i. Nach dem y wird getrennt (pay|er, joy|eux).</p>
+    <p><b>Stummes e am Wortende zählt nicht:</b> table, porte und langue sind einsilbig. Auch das u in gue, gui zählt nicht (langue, guerre).</p>
+    <p><b>Ein Konsonant zwischen zwei Vokalen</b> gehört zur nächsten Silbe (a|mi, a|mour). Das gilt auch für n und m vor einem Vokal (ami), aber nicht, wenn das e am Ende stumm ist (une, ruine).</p>
+    <p><b>Zwei Konsonanten</b> werden getrennt (man|ger, ou|vrir). Bleibt die Verbindung zusammen, wenn sie mit l oder r beginnt (pl, bl, cl, fl, gl, pr, br, cr, dr, fr, gr, tr, vr) oder ch, ph, th, gn heißt (pu|blic).</p>
+    <p><b>Drei Konsonanten:</b> der letzte gehört zur nächsten Silbe (sand|wich).</p>
+    <p><b>Doppelkonsonanten</b> werden getrennt (ten|nis, cel|lule, ré|us|sir). Folgt kein Vokal mehr, bleibt er bei der Vorsilbe (bonne, ville).</p>
+    <p><b>ï und ë</b> trennen die Vokale auch in Sprechsilben (ha|ïr, No|ël, hé|ro|ïne).</p>
+    <p><b>Die Trennung ist eine Näherung.</b> Sie zeigt die Silbengrenzen für die Aussprache, nicht für Wörterbücher.</p>
+  </section>
+</main>
+
+<script src="lib/regeln.js"></script>
+<script src="lib/sprache.js"></script>
+<script>function syllableCuts(w) { return sprechCuts(w); }</script>
+<script>const $ = id => document.getElementById(id);
+let lastWord = null;
+let lastSentence = null;
+
+function groupMatches(kinds, g, word) {
+  if (g === 'all') return true;
+  if (g === 'accent') return word.includes('é') || word.includes('è');
+  if (g === 'stumm') return kinds.some(k => k === 'stumm' || k === 'es' || k === 'ez');
+  if (g === 'g') return kinds.some(k => k === 'gsoft' || k === 'ghard' || k === 'gu');
+  if (g === 'y') return kinds.includes('yij');
+  if (g === 'c-weich') return kinds.includes('csoft');
+  if (g === 'c-hart') return kinds.includes('chard');
+  if (g === 'l-mouille') return kinds.includes('lmouille') || kinds.includes('lnormal');
+  if (g === 'einzel') return kinds.some(k => ['schwa', 'acute', 'v', 'ue', 'vokal', 'et'].includes(k));
+  if (g === 'e1') return kinds.includes('einsilbig');
+  if (g === 'inf') return kinds.some(k => ['inf', 'ez', 'entverb'].includes(k));
+  if (g === 'e') return kinds.some(k => ['schwa', 'acute', 'drei', 'es', 'ez', 'inf', 'nomen', 'et', 'vokal', 'estumm', 'enpre', 'eu'].includes(k));
+  if (g === 'kombi') return kinds.some(k => ['ou', 'au', 'ai', 'eu', 'oi', 'ui', 'qu', 'gu', 'ch', 'lmouille', 'yij'].includes(k));
+  if (g === 'nasal') return kinds.some(k => k === 'nasal' || k === 'oral');
+  if (g === 'ng') return kinds.includes('ng');
+  if (g === 'gn') return kinds.includes('gn');
+  return kinds.includes(g);
+}
+// Welcher Regelgruppe gehört eine Annotation an? (für "nur diese Regel")
+function hintGroup(h) {
+  const t = h.text || '', c = h.cls || '';
+  if (c.includes('acc-nasal')) return 'nasal';
+  if (c.includes('acc-ch')) return 'ch';
+  if (c.includes('acc-gu') || c.includes('acc-qu')) return 'kombi';
+  if (c.includes('acc-ee') || c.includes('acc-ue')) return 'einzel';
+  if (['acc-ou', 'acc-au', 'acc-ai', 'acc-eu', 'acc-oi', 'acc-ui'].some(x => c.includes(x))) return 'kombi';
+  if (t === 'sch (weich)' || t === 'g (hart)') return 'g';
+  if (t === 's (weich)') return 'c-weich';
+  if (t === 'k (hart)') return 'c-hart';
+  if (t === 'i + j' || t === 'ej' || t === 'uaj' || t === 'üij') return 'y';
+  if (t === 'j' || t === 'ij') return 'l-mouille';
+  if (t === 'ŋ (ng)') return 'ng';
+  if (t === 'ñ') return 'gn';
+  if (t === 'w' || t === 'ö' || t === 'e') return 'einzel';
+  return null;
+}
+// Gehört eine Annotation zu den e-Regeln? (é, ö/e, e-Ausnahmen wie femme, -er/-ez)
+function isEHint(h) {
+  const c = h.cls || '', t = h.text || '';
+  if (c.includes('acc-ee') || c.includes('acc-eu')) return true;
+  if (c.includes('acc-nasal') && h.eNasal && t === 'a(ng)') return true;
+  return c.includes('acc-vokal') && ['ö', 'e', 'a', 'é'].includes(t);
+}
+function showWord() {
+  hideArrowNums = false;
+  lastSentence = null;
+  const g = $('group').value;
+  const pool = WORDS.filter(x => groupMatches(analyze(x).kinds, g, x));
+  if (!pool.length) { $('word').textContent = ''; $('rule').textContent = 'Keine Wörter für diese Regel.'; return; }
+  let w = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && w === lastWord) w = pool[(pool.indexOf(w) + 1) % pool.length];
+  lastWord = w;
+  renderWord(w);
+}
+// Gebogener Pfeil unter dem Wort: zeigt, welcher Vokal das c weich macht
+function renderWord(w) {
+  applyAsize();
+  $('trans').textContent = TRANS[w] || '';
+  lastSentence = null;
+  const el = $('word');
+  el.classList.remove('sentence');
+  el.textContent = '';
+  const letters = w.replace(/'/g, '');
+  const apos = [];
+  let cnt = 0;
+  for (const ch of w) { if (ch === "'") apos.push(cnt); else cnt++; }
+  showRules(drawWordInto(el, letters, true, apos, pageOpts()), $('rule'));
+}
+
+// Zeichnet ein Wort mit allen Annotationen in das Element el und gibt die Regeln zurück
+// Annotation zeigen: ohne Haken werden die Annotationen in den Boxen ausgeblendet
+$('showAnn').addEventListener('change', () => {
+  document.body.classList.toggle('noann', !$('showAnn').checked);
+});
+
+// Optionen geändert: aktuelles Wort oder Satz neu zeichnen
+function refresh() {
+  if (lastSentence) showSentence(lastSentence);
+  else if (lastWord) renderWord(lastWord);
+}
+
+function addOwn() {
+  const w = $('ownWord').value.trim().toLowerCase().replace(/’/g, "'");
+  if (!w) { $('ownMsg').textContent = 'Bitte ein Wort eingeben.'; return; }
+  if (!new RegExp('^[a-zàâäçéèêëîïôöùûüœ]+(?:\'[a-zàâäçéèêëîïôöùûüœ]+)*$').test(w)) { $('ownMsg').textContent = 'Nur Buchstaben, ein Apostroph ist erlaubt (c\'est). Ohne Leerzeichen oder Bindestrich.'; return; }
+  if (!w.includes("'") && !WORDS.includes(w)) WORDS.push(w);
+  lastWord = w;
+  renderWord(w);
+  $('ownMsg').textContent = 'Wort angezeigt. Es gilt nur für diese Sitzung und ist nicht gespeichert.';
+}
+$('btnOwn').addEventListener('click', addOwn);
+$('ownWord').addEventListener('keydown', e => { if (e.key === 'Enter') addOwn(); });
+$('btnNext').addEventListener('click', showWord);
+$('group').addEventListener('change', () => { if (lastSentence) refresh(); else showWord(); });
+$('style').addEventListener('change', refresh);
+$('onlyRule').addEventListener('change', refresh);
+// Optionen der Seite für die Bibliothek
+function pageOpts() {
+  return { group: $('group').value, onlyRule: $('onlyRule').checked, style: $('style').value };
+}
+function showSentence(s) {
+  lastSentence = s;
+  $('trans').textContent = '';
+  applyAsize();
+  renderSentence(s, $('word'), pageOpts());
+  $('rule').textContent = 'Regeln: mit der Maus über eine Box oder einen Buchstaben fahren.';
+}
+
+function applyAsize() {
+  const el = $('word');
+  el.classList.remove('as-xs', 'as-s', 'as-m', 'as-l');
+  el.classList.add('as-' + $('asize').value);
+}
+$('asize').addEventListener('change', () => { applyAsize(); refresh(); });
+function sentenceFromInput() { const s = $('sentence').value.trim(); if (s) showSentence(s); }
+$('btnSentence').addEventListener('click', sentenceFromInput);
+$('sentence').addEventListener('keydown', e => { if (e.key === 'Enter') sentenceFromInput(); });
+showWord();
+</script>
+</body>
+</html>

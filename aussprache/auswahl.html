@@ -32,7 +32,8 @@
     <div class="controls">
       <button id="btnNext" type="button">Nächstes Wort</button>
       <label class="chk"><input type="checkbox" id="showBox" checked> Box und Farbe zeigen</label>
-      <label class="chk"><input type="checkbox" id="showAnn"> Annotation zeigen</label>
+      <label class="chk"><input type="checkbox" id="autoVorlesen"> Wort wird gleich ausgesprochen</label>
+    <label class="chk"><input type="checkbox" id="showAnn"> Annotation zeigen</label>
       <div class="stylegrp"><label>Darstellung <select id="style">
         <option value="frame">Rahmen</option>
         <option value="tint" selected>Farbe</option>
@@ -54,6 +55,8 @@
 </main>
 
 <script src="lib/regeln.js"></script>
+<script src="lib/sprache.js"></script>
+<script>function syllableCuts(w) { return sprechCuts(w); }</script>
 <script>const $ = id => document.getElementById(id);
 let lastWord = null;
 
@@ -210,6 +213,7 @@ function naechstesWort() {
   let w = pool[Math.floor(Math.random() * pool.length)];
   if (pool.length > 1 && w === lastWord) w = pool[(pool.indexOf(w) + 1) % pool.length];
   zeige(w);
+  if ($('autoVorlesen').checked) vorlesen(w.replace(/'/g, ''));
 }
 
 // Optionen-Checkboxen aufbauen

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Französisch Lesetraining & Sprechsilben</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #f4f7f9;
+      color: #333;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: #1e293b;
+      margin-bottom: 15px;
+    }
+    textarea {
+      width: 100%;
+      height: 110px;
+      padding: 12px;
+      font-size: 1.1rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    button {
+      background-color: #0055A4;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #003d7a;
+    }
+    button.sec {
+      background-color: #475569;
+    }
+    button.sec:hover {
+      background-color: #334155;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    #ausgabe {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      font-size: 2rem;
+      line-height: 2.3;
+      letter-spacing: 0.03em;
+      min-height: 110px;
+    }
+    .wort {
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .wort:hover {
+      background-color: #e2e8f0;
+    }
+    .s0 { color: #0055A4; font-weight: 600; }
+    .s1 { color: #D93829; font-weight: 600; }
+    .stumm { color: #94a3b8; font-weight: 400; }
+    .liaison { color: #16a34a; font-weight: bold; margin: 0 -2px; }
+    .legende {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: #64748b;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Französisch Lesetraining &amp; Aussprachehilfe</h1>
+  <textarea id="eingabe">Le pèlerin va à Paris samedi avec son petit souvenir. Bonjour, comment allez-vous ?</textarea>
+  
+  <div class="controls">
+    <button id="btn-show">Text anzeigen</button>
+    <button id="btn-read" class="sec">🔊 Ganzen Text vorlesen</button>
+    <label><input type="checkbox" id="punkte" checked> Trennpunkte (&middot;) zeigen</label>
+  </div>
+
+  <div id="ausgabe"></div>
+
+  <div class="legende">
+    <span><strong style="color:#0055A4">Blau</strong> / <strong style="color:#D93829">Rot</strong> = Sprechsilben</span>
+    <span><span style="color:#94a3b8">Grau</span> = Stummes e / Endung</span>
+    <span><strong style="color:#16a34a">&#8255;</strong> = Liaison (Bindung)</span>
+    <span>💡 <em>Klicke auf ein Wort, um es anzuhören.</em></span>
+  </div>
+
+  <script>
+    const keinStummesEnde = [
+      "avec", "est", "et", "sept", "huit", "neuf", "bus", "fils",
+      "ours", "comment", "souvent", "vraiment", "mer", "fer", "hier"
+    ];
+    const liaisonWoerter = [
+      "les", "des", "ces", "mes", "tes", "ses", "nos", "vos", "leurs",
+      "un", "mon", "ton", "son", "en", "on", "nous", "vous", "ils",
+      "elles", "très", "plus", "moins", "tout", "petit", "grand"
+    ];
+    const vokale = "aeiouyàâäéèêëîïôöùûüÿœæ";
+    const untrennbar = [
+      "bl", "br", "cl", "cr", "dr", "fl", "fr", "gl", "gr",
+      "pl", "pr", "tr", "vr", "ch", "ph", "gn", "th", "qu", "gu"
+    ];
+    const istVokal = (c) => vokale.includes(c.toLowerCase());
+
+    function zerlegeInSprechsilben(wort) {
+      if (wort.length <= 2) return [wort];
+      let silben = [];
+      let aktuell = "";
+      let i = 0;
+
+      while (i < wort.length) {
+        aktuell += wort[i];
+        if (istVokal(wort[i])) {
+          while (i + 1 < wort.length && istVokal(wort[i + 1])) {
+            const paar = (wort[i] + wort[i + 1]).toLowerCase();
+            if (["ée", "aé", "éo", "éa", "réu"].includes(paar)) break;
+            i++;
+            aktuell += wort[i];
+          }
+          let kStart = i + 1;
+          let kEnde = kStart;
+          while (kEnde < wort.length && !istVokal(wort[kEnde])) {
+            kEnde++;
+          }
+          const kons = wort.slice(kStart, kEnde);
+
+          if (kEnde >= wort.length) {
+            silben.push(aktuell + kons);
+            aktuell = "";
+            break;
+          }
+
+          const kLow = kons.toLowerCase();
+          if (kons.length <= 1 || (kons.length === 2 && (kLow[0] === kLow[1] || untrennbar.includes(kLow)))) {
+            silben.push(aktuell);
+            aktuell = "";
+          } else if (kons.length >= 3 && untrennbar.includes(kLow.slice(-2))) {
+            const bl = kons.slice(0, -2);
+            aktuell += bl;
+            i += bl.length;
+            silben.push(aktuell);
+            aktuell = "";
+          } else {
+            aktuell += kons[0];
+            i++;
+            silben.push(aktuell);
+            aktuell = "";
+          }
+        }
+        i++;
+      }
+      if (aktuell) silben.push(aktuell);
+
+      // Stummes "e" im Wortinneren (e caduc) zusammenziehen (z.B. pè-le-rin -> pèle-rin)
+      let sprech = [];
+      for (let s = 0; s < silben.length; s++) {
+        if (
+          s > 0 &&
+          s < silben.length - 1 &&
+          /^(ch|ph|gn|th|qu|gu|[bcdfghjklmnpqrstvwxz])e$/i.test(silben[s]) &&
+          istVokal(sprech[sprech.length - 1].slice(-1))
+        ) {
+          sprech[sprech.length - 1] += silben[s].slice(0, -1) + "\u200B" + silben[s].slice(-1);
+        } else {
+          sprech.push(silben[s]);
+        }
+      }
+
+      // Stummes Endungs-e an vorherige Sprechsilbe anhängen
+      if (sprech.length > 1 && /^[bcdfghjklmnpqrstvwxz]*e(s|nt)?$/i.test(sprech[sprech.length - 1])) {
+        sprech[sprech.length - 2] += sprech.pop();
+      }
+      return sprech;
+    }
+
+    function verarbeiteText() {
+      const text = document.getElementById("eingabe").value;
+      const mitPunkten = document.getElementById("punkte").checked;
+      const out = document.getElementById("ausgabe");
+      out.innerHTML = "";
+
+      const tokens = text.split(/(\s+|[.,!?;:"«»()']+)/);
+      tokens.forEach((tok, i) => {
+        if (!/[a-zA-ZÀ-ÿœæŒÆ]/.test(tok)) {
+          tok.split("\n").forEach((p, idx, arr) => {
+            out.appendChild(document.createTextNode(p));
+            if (idx < arr.length - 1) out.appendChild(document.createElement("br"));
+          });
+          return;
+        }
+
+        const low = tok.toLowerCase();
+        const silben = zerlegeInSprechsilben(tok);
+        const hatLiaison =
+          i + 2 < tokens.length &&
+          /^\s+$/.test(tokens[i + 1]) &&
+          liaisonWoerter.includes(low) &&
+          /^[aeiouyàâéèêëîïôùûüh]/i.test(tokens[i + 2]);
+
+        const wSpan = document.createElement("span");
+        wSpan.className = "wort";
+        wSpan.title = "Anhören: " + tok;
+        wSpan.onclick = () => vorlesen(tok);
+
+        silben.forEach((sil, idx) => {
+          const sSpan = document.createElement("span");
+          sSpan.className = idx % 2 === 0 ? "s0" : "s1";
+          let rest = sil;
+          let ende = "";
+
+          if (idx === silben.length - 1 && tok.length > 2 && !keinStummesEnde.includes(low) && !hatLiaison) {
+            const m = rest.match(/^(.*?)(e|es|ent|s|t|d|x|z)$/i);
+            if (m) {
+              rest = m[1];
+              ende = m[2];
+            }
+          }
+
+          if (rest.includes("\u200B")) {
+            const teile = rest.split("\u200B");
+            sSpan.appendChild(document.createTextNode(teile[0]));
+            const st = document.createElement("span");
+            st.className = "stumm";
+            st.textContent = teile[1][0];
+            sSpan.appendChild(st);
+            sSpan.appendChild(document.createTextNode(teile[1].slice(1)));
+          } else {
+            sSpan.textContent = rest;
+          }
+
+          if (ende) {
+            const st = document.createElement("span");
+            st.className = "stumm";
+            st.textContent = ende;
+            sSpan.appendChild(st);
+          }
+          wSpan.appendChild(sSpan);
+
+          if (mitPunkten && idx < silben.length - 1) {
+            const p = document.createElement("span");
+            p.className = "stumm";
+            p.textContent = "\u00B7";
+            wSpan.appendChild(p);
+          }
+        });
+
+        out.appendChild(wSpan);
+        if (hatLiaison) {
+          const l = document.createElement("span");
+          l.className = "liaison";
+          l.title = "Liaison (Bindung)";
+          l.textContent = "\u203F";
+          out.appendChild(l);
+        }
+      });
+    }
+
+    function vorlesen(t) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = "fr-FR";
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+
+    document.getElementById("btn-show").onclick = verarbeiteText;
+    document.getElementById("btn-read").onclick = () => vorlesen(document.getElementById("eingabe").value);
+    document.getElementById("punkte").onchange = verarbeiteText;
+    verarbeiteText();
+  </script>
+</body>
+</html>
