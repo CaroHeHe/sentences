@@ -134,7 +134,7 @@ function analyze(word) {
         const closedD = ncD === undefined || ncD > k + 1;
         vokals.push({ from: k, to: k, text: closedD ? 'e' : 'ö' });
         kinds.push('schwa');
-        rules.push({ pos: k, text: closedD ? 'e in geschlossener Silbe bleibt e' : 'e in offener Silbe: ö' });
+        rules.push({ pos: k, text: closedD ? 'e in geschlossener Silbe bleibt e' : 'e in offener Silbe: ö oder stumm' });
         continue;
       }
       // Vokal vor und nach der Konsonantengruppe (ch zählt als eine Gruppe mit c und h)
@@ -159,7 +159,7 @@ function analyze(word) {
     vokals.push({ from: p, to: p, text: 'ö' });
     kinds.push('schwa');
     rules.push({ pos: p, text: 'Einsilbiges Wort: e wie ö' });
-    rules.push({ pos: p, text: 'e in offener Silbe: ö' });
+    rules.push({ pos: p, text: 'e in offener Silbe: ö oder stumm' });
   }
   // Regel 9: unbetontes e am Wortende ist stumm (einsilbige Wörtchen bleiben gesprochen)
   if (w.endsWith('e') && n > 2 && !EINS_E.includes(w)) {
@@ -519,7 +519,7 @@ function analyze(word) {
       const closedI = ncI === undefined || ncI > 1;
       vokals.push({ from: 0, to: 0, text: closedI ? 'e' : 'ö' });
       kinds.push('schwa');
-      rules.push({ pos: 0, text: closedI ? 'e in geschlossener Silbe bleibt e' : 'e in offener Silbe: ö' });
+      rules.push({ pos: 0, text: closedI ? 'e in geschlossener Silbe bleibt e' : 'e in offener Silbe: ö oder stumm' });
     }
     for (let k = 1; k < n - 1; k++) {
       if (w[k] !== 'e' || st[k] || covered.has(k)) continue;
@@ -532,7 +532,7 @@ function analyze(word) {
       const closed = nextCut === undefined ? true : nextCut > k + 1;
       vokals.push({ from: k, to: k, text: closed ? 'e' : 'ö' });
       kinds.push('schwa');
-      rules.push({ pos: k, text: closed ? 'e in geschlossener Silbe bleibt e' : 'e in offener Silbe: ö' });
+      rules.push({ pos: k, text: closed ? 'e in geschlossener Silbe bleibt e' : 'e in offener Silbe: ö oder stumm' });
     }
   }
   // Nasal geht vor: ein e, das zu einem Nasal (en, em) gehört, ist kein eigenes e. Drei-Konsonanten- und Silbenregel entfallen dafür (parent)
