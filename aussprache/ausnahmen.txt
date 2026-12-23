@@ -37,3 +37,5 @@ week-end|vokal:ee=i+oral+spoken|Anglizismus aus dem Englischen (week-end): ee wi
 seine|vokal:ei=e|Name (Fluss Seine)
 client|nasal:a(ng)|Ausnahme zur Regel en nach i = ä(ng): hier a(ng) (klijɑ̃)
 week|vokal:ee=i|Anglizismus aus dem Englischen
+fil|lnormal|Ausnahme vom l mouillé
+il|lnormal|Ausnahme vom l mouillé
