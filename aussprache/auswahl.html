@@ -100,7 +100,7 @@ const OPTIONEN = [
   { id: 'ghard', label: 'g hart', laut: 'g', test: a => a.kinds.includes('ghard') || a.kinds.includes('gu'),
     box: b => b.text.includes('g (hart)') || b.cls.includes('acc-gu') },
   { id: 'gsoft', label: 'g weich', laut: 'sch', test: a => a.kinds.includes('gsoft'),
-    box: b => b.text.includes('sch (weich)') },
+    box: b => b.text.includes('sch') },
   { id: 'chard', label: 'c hart (k)', laut: 'k', test: a => a.kinds.includes('chard'),
     box: b => b.text === 'c!' && !b.cls.includes('acc-qu') },
   { id: 'csoft', label: 'c weich (s)', laut: 's', test: a => a.kinds.includes('csoft'),

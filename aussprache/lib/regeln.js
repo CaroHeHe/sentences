@@ -488,7 +488,7 @@ function analyze(word) {
     if (w[k] === 'é' || w[k] === 'è' || w[k] === 'ê') {
       // é wird e gesprochen, è und ê werden ä gesprochen
       const laut = w[k] === 'é' ? 'e' : 'ä';
-      vokals.push({ from: k, to: k, text: w[k] === 'é' ? 'e' : 'e/ä' });
+      vokals.push({ from: k, to: k, text: w[k] === 'é' ? 'e' : 'e[ä]' });
       kinds.push('acute');
       rules.push({ pos: k, text: w[k] + ' wird e/' + laut + ' gesprochen' });
       // Am Wortende -ès: ohne den Akzent wäre das es stumm
@@ -712,7 +712,7 @@ function drawWordInto(el, w, tip, apos = [], opts = {}) {
   // au / eau: Rahmen mit schwebendem o
   a.aus.forEach(x => hints.push({ from: x.from, to: x.to, text: 'o', cls: 'acc acc-au', combo: true }));
   // ai / ei: Rahmen mit schwebendem ä
-  a.ais.forEach(x => hints.push({ from: x.from, to: x.to, text: ['ai', 'aî'].includes(w.substr(x.from, 2)) ? 'e' : 'ä', cls: 'acc acc-ai', combo: true }));
+  a.ais.forEach(x => hints.push({ from: x.from, to: x.to, text: ['ai', 'aî'].includes(w.substr(x.from, 2)) ? 'e' : 'e[ä]', cls: 'acc acc-ai', combo: true }));
   // eu / œu: Rahmen mit schwebendem ö
   a.eus.forEach(x => hints.push({ from: x.from, to: x.to, text: 'ö', cls: 'acc acc-eu', combo: true }));
   // oi: Rahmen mit schwebendem oa
@@ -734,7 +734,9 @@ function drawWordInto(el, w, tip, apos = [], opts = {}) {
       last.members.push(h);
     } else merged.push({ from: h.from, to: h.to, text: h.text, cls: h.cls, combo: h.combo, members: [h] });
   });
-  const textOf = ms => { const out = []; ms.forEach(m => { if (m.text && !out.includes(m.text)) out.push(m.text); }); if (out.includes('üi') && out.includes('ä(ng)')) return 'u-ä(ng)'; return out.join(' / '); };
+  // Anzeige: ch mit sch wird sch!, g mit sch (weich) wird sch (nur Anzeige, die Erkennung bleibt)
+  const disp = m => m.cls && m.cls.includes('acc-ch') && m.text === 'sch' ? 'sch!' : m.text === 'sch (weich)' ? 'sch' : m.text;
+  const textOf = ms => { const out = []; ms.forEach(m => { const t = disp(m); if (t && !out.includes(t)) out.push(t); }); if (out.includes('üi') && out.includes('ä(ng)')) return 'u-ä(ng)'; return out.join(' / '); };
   let shown = merged.map(m => { m.text = textOf(m.members); return m; });
   // Nur diese Regel: Boxen anderer Regeln ausblenden, Rest bleibt wie berechnet
   if (onlyRule) {
