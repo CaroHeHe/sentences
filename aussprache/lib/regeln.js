@@ -752,7 +752,7 @@ function drawWordInto(el, w, tip, apos = [], opts = {}) {
 
   const letter = (idx, parent) => {
     const span = document.createElement('span');
-    span.textContent = w[idx];
+    span.textContent = (opts.display || w)[idx]; // Anzeige mit Groß-/Kleinschreibung des Textes
     if (tip) { const tt = tipAt(idx, idx); if (tt) span.title = tt; }
     span.dataset.i = idx;
     if (a.st[idx]) span.className = a.st[idx];
@@ -876,7 +876,7 @@ function renderSentence(s, el, opts = {}) {
         isLiaison = (base.st[last] === 'silent' && 'dpstxz'.includes(lc)) || (base.st[last] === 'nasal' && 'nm'.includes(lc));
       }
       liaisonOn = isLiaison ? kind : false;
-      drawWordInto(span, lw, true, apos, opts);
+      drawWordInto(span, lw, true, apos, { ...opts, display: tok.replace(/['’]/g, '') });
       liaisonOn = false;
       if (isLiaison) liaisons.push({ from: span, k: last, to: j, sup: LIAISON_SUP });
     } else {
