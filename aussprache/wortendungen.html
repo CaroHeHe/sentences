@@ -73,6 +73,8 @@ const ENDUNGEN = [
   { e: 'eau', laut: '[o]', klingt: '„oh“ (langes, geschlossenes o)', info: 'Plural -eaux klingt genau gleich' },
   { e: 'ible', laut: '[ibl]', klingt: '„ibl“', info: 'Das -e am Ende ist stumm' },
   { e: 'able', laut: '[abl]', klingt: '„abl“', info: 'Das -e am Ende ist stumm' },
+  { e: 'ver', laut: '[ɛʁ]', klingt: '„ähr“ (hörbares r)', info: 'Bei Nomen wird das r gesprochen: l’hiver' },
+  { e: 'fer', laut: '[ɛʁ]', klingt: '„ähr“ (hörbares r)', info: 'Bei Nomen wird das r gesprochen: le fer' },
 ];
 const ENDUNGEN_SORTIERT = [...ENDUNGEN].sort((a, b) => b.e.length - a.e.length);
 
@@ -104,7 +106,7 @@ const VERBENDUNGEN_SORTIERT = [...VERBENDUNGEN].sort((a, b) => b.e.length - a.e.
 function endungVon(w, art) {
   const lw = w.toLowerCase();
   const liste = art === 'verb' ? VERBENDUNGEN_SORTIERT : ENDUNGEN_SORTIERT;
-  return liste.find(x => lw.endsWith(x.e) && lw.length > x.e.length) || null;
+  return liste.find(x => lw.endsWith(x.e) && lw.length >= x.e.length) || null;
 }
 
 function wortEl(t) {
