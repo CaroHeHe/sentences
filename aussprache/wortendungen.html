@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wortendungen: Verben und Nomen</title>
+  <link rel="icon" href="../svo/icon.svg" type="image/svg+xml">
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 850px; margin: 40px auto; padding: 20px; background-color: #f4f7f9; color: #333; }
+    h1 { font-size: 1.5rem; color: #1e293b; margin-bottom: 15px; }
+    textarea { width: 100%; height: 140px; padding: 12px; font-size: 1.1rem; border: 2px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; margin-bottom: 12px; font: inherit; }
+    button { background-color: #0055A4; color: white; border: none; padding: 10px 18px; font-size: 1rem; border-radius: 6px; cursor: pointer; }
+    button:hover { background-color: #003d7a; }
+    #out { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); font-size: 1.5rem; line-height: 2.1; white-space: pre-wrap; margin-top: 20px; min-height: 80px; }
+    .verb { color: #1d4ed8; }
+    .nomen { color: #b91c1c; }
+    .adjektiv { color: #15803d; }
+    u.endung { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    #liste { font-size: 0.95rem; line-height: 1.7; }
+    .kopf { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+    .menulink { white-space:nowrap; }
+    .legende { margin-top: 16px; font-size: 0.95rem; color: #64748b; display: flex; gap: 20px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <div class="kopf">
+    <h1>Wortendungen: Verben und Nomen</h1>
+    <a class="menulink" href="../index.html">← Menü</a>
+  </div>
+
+  <textarea id="text">Le chat mange la souris. Je dîne à huit heures avec mes amis. Nous avons un beau voyage en France.</textarea>
+  <button id="btnMarkieren" type="button">Markieren</button>
+
+  <div id="out"></div>
+
+  <h3>Gefundene Endungen</h3>
+  <ul id="liste"></ul>
+
+  <div class="legende">
+    <span><strong class="verb">Blau</strong> = Verb</span>
+    <span><strong class="nomen">Rot</strong> = Nomen</span>
+    <span><strong class="adjektiv">Grün</strong> = Adjektiv</span>
+    <span><u>Unterstrichen</u> = Endung (Info im Hinweis und unten)</span>
+  </div>
+  <p class="legende">Die Erkennung ist automatisch und kann Fehler machen, z. B. bei Wörtern, die Verb und Nomen sein können.</p>
+
+<script src="lib/fr-compromise.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+
+// Wortart aus den Tags von fr-compromise; Pronomen sind keine Nomen
+function wortArt(tags) {
+  if (tags.includes('Pronoun') || tags.includes('Determiner') || tags.includes('Possessive')) return ''; // Pronomen, Begleiter und Possessive (mes) sind keine Nomen
+  if (tags.includes('Adjective')) return 'adjektiv';
+  if (tags.includes('Verb')) return 'verb';
+  if (tags.includes('Noun')) return 'nomen';
+  return '';
+}
+
+// Endungen mit Aussprache (aus der Tabelle "Endsilben"); nurVerb: nur bei Verben
+const ENDUNGEN = [
+  { e: 'tion', laut: '[sjɔ̃]', klingt: '„ssj-ong“ (nasal)', info: 'Nach s → [tjɔ̃] (question)' },
+  { e: 'sion', laut: '[zjɔ̃] / [sjɔ̃]', klingt: '„sj-ong“ / „ssj-ong“', info: 'Stimmhaft nach Vokal (z), stimmlos nach Konsonant/Doppel-s' },
+  { e: 'ment', laut: '[mɑ̃]', klingt: '„mang“ (nasal)', info: 'Das -t am Ende ist stumm' },
+  { e: 'eur', laut: '[œʁ]', klingt: '„öhr“ (offenes ö)', info: 'Im Plural -eurs ebenfalls [œʁ]' },
+  { e: 'euse', laut: '[øz]', klingt: '„öh-s“ (geschlossenes ö, weiches s)', info: 'Weibliche Form zu -eur / -eux' },
+  { e: 'eux', laut: '[ø]', klingt: '„öh“ (geschlossenes ö)', info: 'Das -x ist stumm' },
+  { e: 'age', laut: '[aʒ]', klingt: '„a-sch“ (weiches sch wie in Journal)', info: 'Fast immer männlich (le garage)' },
+  { e: 'ette', laut: '[ɛt]', klingt: '„ätt“ (offenes ä, kurzes t)', info: 'Meist weiblich (la baguette)' },
+  { e: 'ière', laut: '[jɛʁ]', klingt: '„jähr“ (offenes ä, hörbares r)', info: 'Durch das -e wird das r hörbar' },
+  { e: 'ier', laut: '[je]', klingt: '„jeh“ (geschlossenes e)', info: 'Das -r wird nicht gesprochen' },
+  { e: 'eau', laut: '[o]', klingt: '„oh“ (langes, geschlossenes o)', info: 'Plural -eaux klingt genau gleich' },
+  { e: 'ible', laut: '[ibl]', klingt: '„ibl“', info: 'Das -e am Ende ist stumm' },
+  { e: 'able', laut: '[abl]', klingt: '„abl“', info: 'Das -e am Ende ist stumm' },
+];
+const ENDUNGEN_SORTIERT = [...ENDUNGEN].sort((a, b) => b.e.length - a.e.length);
+
+// Verbendungen (Person, Zeit, Infinitiv); nur für Wörter, die als Verb erkannt werden
+const VERBENDUNGEN = [
+  { e: 'e', laut: '(stumm)', klingt: '„parl“', info: 'je / il parle: das -e ist stumm' },
+  { e: 'es', laut: '(stumm)', klingt: '„parl“', info: 'tu parles: das -es ist stumm' },
+  { e: 'ent', laut: '(stumm)', klingt: '„parl“ (nie „-ang“!)', info: 'ils parlent: das -ent ist stumm' },
+  { e: 'er', laut: '[e]', klingt: '„parleh“ (kein -r!)', info: 'Infinitiv (1. Gruppe)' },
+  { e: 'ez', laut: '[e]', klingt: '„parleh“ (kein -z!)', info: 'vous parlez' },
+  { e: 'ées', laut: '[e]', klingt: '„alleh“', info: 'Partizip Perfekt' },
+  { e: 'ée', laut: '[e]', klingt: '„alleh“', info: 'Partizip Perfekt' },
+  { e: 'és', laut: '[e]', klingt: '„parleh“', info: 'Partizip Perfekt' },
+  { e: 'é', laut: '[e]', klingt: '„parleh“', info: 'Partizip Perfekt: j’ai parlé' },
+  { e: 'ai', laut: '[e]', klingt: '„parlereh“', info: 'je parlerai: Futur / Passé simple' },
+  { e: 'aient', laut: '[ɛ]', klingt: '„parlä“', info: 'ils parlaient: Imparfait / Konditional, das -ent ist stumm' },
+  { e: 'ais', laut: '[ɛ]', klingt: '„parlä“ / „parlerä“', info: 'je parlais, tu parlerais' },
+  { e: 'ait', laut: '[ɛ]', klingt: '„parlä“ / „parlerä“', info: 'il parlait, il parlerait' },
+  { e: 'ons', laut: '[ɔ̃]', klingt: '„ong“ (nasal)', info: 'nous parlons' },
+  { e: 'ant', laut: '[ɑ̃]', klingt: '„ang“ (nasal)', info: 'en parlant: Partizip Präsens / Gérondif' },
+  { e: 'is', laut: '[i]', klingt: '„ih“ (kurzes i)', info: 'je finis: 2. Gruppe' },
+  { e: 'it', laut: '[i]', klingt: '„ih“ (kurzes i)', info: 'il finit: 2. Gruppe' },
+  { e: 'ir', laut: '[iʁ]', klingt: '„ihr“ (hörbares r!)', info: 'finir, partir: Infinitiv (2. & 3. Gruppe)' },
+  { e: 're', laut: '[ʁ]', klingt: '„r“ (-e stumm)', info: 'prendre, vendre: Infinitiv (3. Gruppe)' }
+];
+const VERBENDUNGEN_SORTIERT = [...VERBENDUNGEN].sort((a, b) => b.e.length - a.e.length);
+
+// Verben zuerst nach Verbendungen, sonst nach Nomen-/Adjektivendungen
+function endungVon(w, art) {
+  const lw = w.toLowerCase();
+  const liste = art === 'verb' ? VERBENDUNGEN_SORTIERT : ENDUNGEN_SORTIERT;
+  return liste.find(x => lw.endsWith(x.e) && lw.length > x.e.length) || null;
+}
+
+function wortEl(t) {
+  const span = document.createElement('span');
+  const art = wortArt(t.tags || []);
+  const w = t.text;
+  if (!art) { span.textContent = w; return span; }
+  span.className = art;
+  const end = endungVon(w, art);
+  if (!end) { span.textContent = w; return span; }
+  span.appendChild(document.createTextNode(w.slice(0, w.length - end.e.length)));
+  const u = document.createElement('u');
+  u.className = 'endung';
+  u.textContent = w.slice(w.length - end.e.length);
+  u.title = end.laut + ' klingt ungefähr wie ' + end.klingt + ' – ' + end.info;
+  u.dataset.e = end.e;
+  u.dataset.laut = end.laut;
+  u.dataset.klingt = end.klingt;
+  u.dataset.info = end.info;
+  span.appendChild(u);
+  return span;
+}
+
+function markieren() {
+  const out = $('out');
+  out.textContent = '';
+  const text = $('text').value;
+  if (!text.trim()) return;
+  const saetze = window.frCompromise(text).json({ terms: { text: true, tags: true, pre: true, post: true } });
+  saetze.forEach(s => s.terms.forEach(t => {
+    if (t.pre) out.appendChild(document.createTextNode(t.pre));
+    if (t.text) out.appendChild(wortEl(t));
+    if (t.post) out.appendChild(document.createTextNode(t.post));
+  }));
+  // Liste der gefundenen Endungen, jede nur einmal
+  const liste = $('liste');
+  liste.textContent = '';
+  const gesehen = new Set();
+  out.querySelectorAll('u.endung').forEach(u => {
+    if (gesehen.has(u.dataset.e)) return;
+    gesehen.add(u.dataset.e);
+    const li = document.createElement('li');
+    li.textContent = '-' + u.dataset.e + '  ' + u.dataset.laut + '  klingt ungefähr wie ' + u.dataset.klingt + ' – ' + u.dataset.info;
+    liste.appendChild(li);
+  });
+}
+
+$('btnMarkieren').addEventListener('click', markieren);
+markieren();
+</script>
+
+</body>
+</html>
