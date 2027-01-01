@@ -59,7 +59,8 @@
   </div>
 
   <div class="own">
-    <label>Ganzer Satz <input id="sentence" type="text" autocomplete="off" placeholder="z. B. Il mange une pomme."></label>
+    <label>Ganzer Satz</label>
+    <textarea id="sentence" rows="4" autocomplete="off" placeholder="z. B. Il mange une pomme." style="width:100%;box-sizing:border-box;font:inherit;padding:8px"></textarea>
     <button id="btnSentence" type="button">Satz anzeigen</button> <button id="btnSentenceVorlesen" type="button" class="secondary" onclick="vorlesen($('sentence').value.trim())">🔊 Vorlesen</button>
   </div>
 
@@ -238,7 +239,6 @@ function applyAsize() {
 $('asize').addEventListener('change', () => { applyAsize(); refresh(); });
 function sentenceFromInput() { const s = $('sentence').value.trim(); if (s) showSentence(s); }
 $('btnSentence').addEventListener('click', sentenceFromInput);
-$('sentence').addEventListener('keydown', e => { if (e.key === 'Enter') sentenceFromInput(); });
 showWord();
 </script>
 </body>
