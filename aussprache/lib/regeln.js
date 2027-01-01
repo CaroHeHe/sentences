@@ -357,7 +357,7 @@ function analyze(word) {
       rules.push({ pos: k, text: 'ei vor l mouillé: e wird wie e gesprochen' });
       continue;
     }
-    if ((pair === 'ai' || pair === 'ei') && !VOKAL[w] && st[k] !== 'nasal' && st[k + 1] !== 'nasal' && w[k + 2] !== 'l') {
+    if ((pair === 'ai' || pair === 'ei' || pair === 'aî') && !VOKAL[w] && st[k] !== 'nasal' && st[k + 1] !== 'nasal' && w[k + 2] !== 'l') {
       ais.push({ from: k, to: k + 1 });
       kinds.push('ai');
       rules.push({ pos: k, text: 'ai/ei wird offenes ä (wie in Bär)' });
@@ -712,7 +712,7 @@ function drawWordInto(el, w, tip, apos = [], opts = {}) {
   // au / eau: Rahmen mit schwebendem o
   a.aus.forEach(x => hints.push({ from: x.from, to: x.to, text: 'o', cls: 'acc acc-au', combo: true }));
   // ai / ei: Rahmen mit schwebendem ä
-  a.ais.forEach(x => hints.push({ from: x.from, to: x.to, text: w.substr(x.from, 2) === 'ai' ? 'ä/e' : 'ä', cls: 'acc acc-ai', combo: true }));
+  a.ais.forEach(x => hints.push({ from: x.from, to: x.to, text: ['ai', 'aî'].includes(w.substr(x.from, 2)) ? 'e' : 'ä', cls: 'acc acc-ai', combo: true }));
   // eu / œu: Rahmen mit schwebendem ö
   a.eus.forEach(x => hints.push({ from: x.from, to: x.to, text: 'ö', cls: 'acc acc-eu', combo: true }));
   // oi: Rahmen mit schwebendem oa
