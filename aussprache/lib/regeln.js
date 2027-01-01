@@ -716,7 +716,7 @@ function drawWordInto(el, w, tip, apos = [], opts = {}) {
   // eu / œu: Rahmen mit schwebendem ö
   a.eus.forEach(x => hints.push({ from: x.from, to: x.to, text: 'ö', cls: 'acc acc-eu', combo: true }));
   // oi: Rahmen mit schwebendem oa
-  a.ois.forEach(x => hints.push({ from: x.from, to: x.to, text: 'oa/ua', cls: 'acc acc-oi', combo: true }));
+  a.ois.forEach(x => hints.push({ from: x.from, to: x.to, text: 'ua', cls: 'acc acc-oi', combo: true }));
   // ui: Rahmen mit schwebendem üi
   a.uis.forEach(x => hints.push({ from: x.from, to: x.to, text: 'üi', cls: 'acc acc-ui', combo: true }));
   a.qus.forEach(x => hints.push({ from: x.from, to: x.to, text: 'k (hart)', cls: 'acc acc-qu', combo: true }));
