@@ -147,8 +147,8 @@ function hintGroup(h) {
   if (c.includes('acc-ee') || c.includes('acc-ue')) return 'einzel';
   if (['acc-ou', 'acc-au', 'acc-ai', 'acc-eu', 'acc-oi', 'acc-ui'].some(x => c.includes(x))) return 'kombi';
   if (t === 'sch (weich)' || t === 'g (hart)') return 'g';
-  if (t === 's (weich)') return 'c-weich';
-  if (t === 'k (hart)') return 'c-hart';
+  if (t === 's') return 'c-weich';
+  if (t === 'k (hart)' || t === 'k!' || t === 'c!') return 'c-hart';
   if (t === 'i + j' || t === 'ej' || t === 'uaj' || t === 'üij') return 'y';
   if (t === 'j' || t === 'ij') return 'l-mouille';
   if (t === 'ŋ (ng)') return 'ng';

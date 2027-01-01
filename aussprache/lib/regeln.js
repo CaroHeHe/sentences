@@ -441,7 +441,7 @@ function analyze(word) {
       rules.push({ pos: k, text: 'c vor e/i/y: s (weich)' });
       csoftArrows.push({ c: k, v: k + 1 });
     } else if (w[k] === 'c' && k < n - 1 && 'aouâôûàùlrt'.includes(w[k + 1])) {
-      vokals.push({ from: k, to: k, text: 'k (hart)' });
+      vokals.push({ from: k, to: k, text: 'c!' });
       kinds.push('chard');
       rules.push({ pos: k, text: 'c vor a/o/u/Konsonant: k (hart)' });
       csoftArrows.push({ c: k, v: k + 1 });
@@ -719,7 +719,7 @@ function drawWordInto(el, w, tip, apos = [], opts = {}) {
   a.ois.forEach(x => hints.push({ from: x.from, to: x.to, text: 'ua', cls: 'acc acc-oi', combo: true }));
   // ui: Rahmen mit schwebendem üi
   a.uis.forEach(x => hints.push({ from: x.from, to: x.to, text: 'üi', cls: 'acc acc-ui', combo: true }));
-  a.qus.forEach(x => hints.push({ from: x.from, to: x.to, text: 'k (hart)', cls: 'acc acc-qu', combo: true }));
+  a.qus.forEach(x => hints.push({ from: x.from, to: x.to, text: 'k!', cls: 'acc acc-qu', combo: true }));
   // Überlappende Annotationen (z. B. c weich + Nasal oder é) werden zu einem Rahmen zusammengefasst
   const grp = O.group;
   const onlyRule = O.onlyRule && grp !== 'all';
@@ -734,7 +734,7 @@ function drawWordInto(el, w, tip, apos = [], opts = {}) {
       last.members.push(h);
     } else merged.push({ from: h.from, to: h.to, text: h.text, cls: h.cls, combo: h.combo, members: [h] });
   });
-  const textOf = ms => { const out = []; ms.forEach(m => { if (m.text && !out.includes(m.text)) out.push(m.text); }); return out.join(' / '); };
+  const textOf = ms => { const out = []; ms.forEach(m => { if (m.text && !out.includes(m.text)) out.push(m.text); }); if (out.includes('üi') && out.includes('ä(ng)')) return 'u-ä(ng)'; return out.join(' / '); };
   let shown = merged.map(m => { m.text = textOf(m.members); return m; });
   // Nur diese Regel: Boxen anderer Regeln ausblenden, Rest bleibt wie berechnet
   if (onlyRule) {
@@ -775,13 +775,13 @@ function drawWordInto(el, w, tip, apos = [], opts = {}) {
     if (h) {
       const wrap = document.createElement('span');
       wrap.className = 'hg' + (h.combo ? ' combo ' + O.style : '');
-      if (h.combo && h.text) wrap.setAttribute('data-label', h.text);
+      if (h.combo && h.text) wrap.setAttribute('data-label', h.text === 's (weich)' ? 's' : h.text); // Breite der Box nach der Anzeige
       if (tip) { const tt = tipAt(h.from, h.to); if (tt) wrap.title = tt; }
       for (let j = h.from; j <= h.to; j++) letter(j, wrap);
       if (h.text) {
         const acc = document.createElement('span');
         acc.className = h.cls;
-        acc.textContent = h.text;
+        acc.textContent = h.text === 's (weich)' ? 's' : h.text; // nur die Anzeige
         wrap.appendChild(acc);
       }
       el.appendChild(wrap);
