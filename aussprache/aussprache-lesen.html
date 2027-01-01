@@ -6,6 +6,11 @@
 <title>Aussprache Französisch</title>
 <link rel="icon" href="../svo/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="lib/aussprache.css">
+  <style>
+    /* nur im Satz, nur bei sehr klein und klein (--as wird von .as-xs/.as-s gesetzt) */
+    .zeile.kompakt .hg.combo.frame, .zeile.kompakt .hg.combo.tint { padding-top:calc(.15em * var(--as, 1)); padding-bottom:calc(.1em * var(--as, 1)); }
+    .zeile.kompakt .hg.combo.frame .acc, .zeile.kompakt .hg.combo.tint .acc { top:0; }
+  </style>
 </head>
 <body>
 <main>
@@ -227,7 +232,26 @@ function showSentence(s) {
   lastSentence = s;
   $('trans').textContent = '';
   applyAsize();
-  renderSentence(s, $('word'), pageOpts());
+  // Zeilenumbrüche aus dem Eingabetext bleiben erhalten; Leerzeilen als leere Zeile
+  const wort = $('word');
+  wort.textContent = '';
+  // Faktor wie .as-xs (0.5) und .as-s (0.7): Boxen, Innenabstand und Abstand zum Wort schrumpfen mit
+  const fac = { xs: 0.5, s: 0.7 }[$('asize').value];
+  for (const zeile of s.split('\n')) {
+    const zd = document.createElement('div');
+    // wie .word.sentence: Abstände zwischen den Boxen über Flex-Gap
+    zd.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.2em .3em;width:100%;';
+    zd.style.position = 'relative'; // Liaison-Bögen werden relativ zur Zeile gezeichnet
+    wort.appendChild(zd);
+    if (fac) zd.className = 'zeile kompakt';
+    if (zeile.trim()) {
+      // Die Box verliert oben Höhe; der Text würde dadurch nach oben rutschen. Der Ausgleich oben hält Text und Zeilenabstand fest.
+      if (fac) zd.style.paddingTop = (0.55 - 0.15 * fac) + 'em';
+      renderSentence(zeile, zd, { ...pageOpts(), keepSpaces: true });
+      // nur im Satz und nur bei sehr klein/klein: Boxen niedriger, Annotation näher am Text; Zeilenabstand bleibt
+    }
+    else zd.style.height = '1em';
+  }
   $('rule').textContent = 'Regeln: mit der Maus über eine Box oder einen Buchstaben fahren.';
 }
 
