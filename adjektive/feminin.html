@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adjektive: weibliche Form</title>
+<link rel="icon" href="../svo/icon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#f6f4ef; --text:#1f2a37; --muted:#5b6777; --blue:#3b7de0; --card:#ffffff; --border:#d9dde3; --ok:#1e7a46; --bad:#b42318; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         display:flex; flex-direction:column; align-items:center; padding:36px 20px; }
+  main { width:100%; max-width:640px; }
+  .titlebar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  h1 { font-size:1.6rem; margin:0; }
+  .menulink { color:var(--blue); text-decoration:none; white-space:nowrap; }
+  .lead { color:var(--muted); margin:10px 0 18px; }
+  .controls { display:flex; flex-wrap:nowrap; gap:12px; align-items:center; margin-bottom:16px; }
+  .controls label { white-space:nowrap; }
+  .controls select { max-width:100%; }
+  .controls select, .controls button { height:40px; padding:0 12px; font:inherit; border-radius:8px; border:1px solid var(--border); background:#fff; }
+  .controls button { cursor:pointer; }
+  .controls button:hover { border-color:var(--blue); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:22px; }
+  .label { color:var(--muted); font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+  .kategorie { display:inline-block; font-size:.85rem; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:2px 10px; margin-bottom:14px; }
+  .satz { font-size:1.25rem; margin:4px 0 16px; line-height:1.5; }
+  .satz strong.m { color:var(--blue); }
+  .aufgabe { font-size:1.9rem; margin:6px 0 6px; }
+  .aufgabe .m { color:var(--blue); font-weight:700; }
+  .aufgabe .de { color:var(--muted); font-size:1.05rem; }
+  .frage { color:var(--muted); margin:0 0 18px; }
+  .eingabe { display:flex; gap:10px; align-items:center; }
+  .satz input { width:9em; font:inherit; font-size:1.25rem; padding:0 6px; border:none; border-bottom:2px solid var(--blue); background:transparent; text-align:center; }
+  .satz input:focus { outline:none; background:#eef4fd; }
+  .satz input.ok { border-bottom-color:var(--ok); color:var(--ok); }
+  .satz input.bad { border-bottom-color:var(--bad); color:var(--bad); }
+  .satz .loesung { font-weight:700; color:var(--ok); }
+  .satz .m { color:var(--blue); font-weight:700; }
+  .satz u { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px; }
+  .opt { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:.95rem; }
+  .eingabe button { height:48px; padding:0 16px; border-radius:10px; border:1px solid var(--border); background:#fff; font:inherit; cursor:pointer; }
+  .eingabe button:hover { border-color:var(--blue); }
+  .feedback { min-height:1.6em; margin-top:14px; font-size:1.05rem; }
+  .feedback.ok { color:var(--ok); font-weight:700; }
+  .feedback.bad { color:var(--bad); }
+  .erklaerung { margin-top:10px; color:var(--muted); font-size:.95rem; line-height:1.5; min-height:1.5em; }
+  .regel { margin-top:14px; padding:10px 12px; border-left:3px solid var(--blue); background:#f2f6fd; color:var(--text); font-size:.95rem; line-height:1.5; }
+  .hinweis { color:var(--muted); font-size:.9rem; margin-top:18px; line-height:1.5; }
+</style>
+</head>
+<body>
+<main>
+  <div class="titlebar">
+    <h1>Adjektive: weibliche Form</h1>
+    <a class="menulink" href="../index.html">← Menü</a>
+  </div>
+  <p class="lead">Der Satz steht in der männlichen Form. Schreibe das Adjektiv so, wie es bei einem weiblichen Nomen lautet.</p>
+
+  <div class="controls">
+    <label>Gruppe <select id="mode">
+      <option value="alle">Alle</option>
+      <option value="gleich">Bleibt gleich</option>
+      <option value="standard">+ e</option>
+      <option value="wechsel">Endungs-Wechsel</option>
+      <option value="doppel">Konsonant verdoppeln</option>
+      <option value="sonder">beau / bel / belle</option>
+      <option value="einzel">Einzelgänger</option>
+    </select></label>
+    <label class="opt"><input type="checkbox" id="unterstreichen"> Endungen</label>
+    <label class="opt"><input type="checkbox" id="gruppentyp"> Gruppentyp</label>
+  </div>
+
+  <section class="card">
+    <div class="label">Adjektiv männlich</div>
+    <span class="kategorie" id="kategorie"></span>
+    <div class="aufgabe" id="aufgabe"></div>
+    <div class="satz" id="satzM"></div>
+    <p class="frage">Schreibe das Adjektiv in die Lücke, so wie es bei einem weiblichen Nomen lautet.</p>
+    <div class="satz" id="satz"></div>
+    <div class="eingabe">
+      <button id="btnLoesung" type="button">Lösung</button>
+      <button id="btnNext2" type="button">Nächstes Adjektiv</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="erklaerung" id="erklaerung"></div>
+    <div class="regel" id="regel" hidden><strong>+ e – stummer Konsonant:</strong> Am Wortende sind -d, -t und -s im Männlichen oft stumm (grand [gʁɑ̃], petit [pəti], gros [o]). Vor dem weiblichen -e werden sie hörbar: grande [gʁɑ̃d], petite [pətit], grosse [os].</div>
+  </section>
+
+  <p class="hinweis">
+    <strong>+ e:</strong> Das -e wird angehängt. Endet die männliche Form auf einen stummen Konsonanten, wird er im Weiblichen hörbar (petit → petite [pətit]).<br>
+    <strong>Bleibt gleich:</strong> Endet das Adjektiv schon auf unbetontes -e, ändert sich nichts. Bei -é kommt ein -e dazu (fatigué → fatiguée).<br>
+    <strong>Endungs-Wechsel:</strong> Die ganze Endsilbe wird getauscht, z. B. -eux → -euse, -eur → -euse, -teur → -trice, -er → -ère, -f → -ve, -c → -che.<br>
+    <strong>Konsonant verdoppeln:</strong> Vor dem weiblichen -e wird der Konsonant doppelt, z. B. -on → -onne, -el → -elle, -s → -sse.<br>
+    <strong>beau / bel / belle:</strong> beau, nouveau, vieux, fou, mou haben vor einem Vokal eine zweite Form (bel, nouvel, vieil, fol, mol). Die weibliche Form leitet sich davon ab.<br>
+    <strong>Einzelgänger:</strong> long → longue, doux → douce, faux → fausse, roux → rousse, favori → favorite, frais → fraîche.
+  </p>
+</main>
+
+<script>const $ = id => document.getElementById(id);
+
+const KATEGORIEN = {
+  gleich: 'Bleibt gleich',
+  standard: '+ e',
+  wechsel: 'Endungs-Wechsel',
+  doppel: 'Konsonant verdoppeln',
+  sonder: 'beau / bel / belle',
+  einzel: 'Einzelgänger'
+};
+
+// m: männlich, f: weiblich, de: Bedeutung, typ: Gruppe, aus: Aussprache-Hinweis (aus der Tabelle)
+const ADJEKTIVE = [
+  { m: 'rouge', f: 'rouge', de: 'rot', typ: 'gleich', aus: 'Schrift und Aussprache bleiben gleich' },
+  { m: 'facile', f: 'facile', de: 'einfach', typ: 'gleich', aus: 'Schrift und Aussprache bleiben gleich' },
+  { m: 'timide', f: 'timide', de: 'schüchtern', typ: 'gleich', aus: 'Schrift und Aussprache bleiben gleich' },
+  { m: 'fatigué', f: 'fatiguée', de: 'müde', typ: 'gleich', aus: 'Bei -é kommt ein -e dazu' },
+
+  { m: 'petit', f: 'petite', de: 'klein', typ: 'standard', aus: 'petite [pətit]: das -t wird hörbar' },
+  { m: 'grand', f: 'grande', de: 'groß', typ: 'standard', aus: 'grande [gʁɑ̃d]: das -d wird hörbar' },
+  { m: 'français', f: 'française', de: 'französisch', typ: 'standard', aus: 'française [fʁɑ̃sɛz]: das -s wird als weiches [z] hörbar' },
+  { m: 'joli', f: 'jolie', de: 'hübsch', typ: 'standard', aus: 'jolie [ʒɔli]: keine Veränderung beim Sprechen' },
+
+  { m: 'heureux', f: 'heureuse', de: 'glücklich', typ: 'wechsel', aus: '-eux → -euse: [ø] wird zu [øz]' },
+  { m: 'rêveur', f: 'rêveuse', de: 'verträumt', typ: 'wechsel', aus: '-eur → -euse: [œʁ] wird zu [øz]' },
+  { m: 'acteur', f: 'actrice', de: 'schauspielerisch', typ: 'wechsel', aus: '-teur → -trice: [tœʁ] wird zu [tʁis]' },
+  { m: 'premier', f: 'première', de: 'erste/r', typ: 'wechsel', aus: '-er → -ère: [e] wird zu [ɛʁ]' },
+  { m: 'sportif', f: 'sportive', de: 'sportlich', typ: 'wechsel', aus: '-f → -ve: [f] wird zu [v]' },
+  { m: 'blanc', f: 'blanche', de: 'weiß', typ: 'wechsel', aus: '-c → -che: das stumme c wird zu [ʃ] („sch“)' },
+
+  { m: 'bon', f: 'bonne', de: 'gut', typ: 'doppel', aus: 'Nasal [ɔ̃] wird zu offenem [ɔn]' },
+  { m: 'italien', f: 'italienne', de: 'italienisch', typ: 'doppel', aus: 'Nasal [jɛ̃] wird zu [jɛn]' },
+  { m: 'naturel', f: 'naturelle', de: 'natürlich', typ: 'doppel', aus: 'bleibt [ɛl]' },
+  { m: 'gros', f: 'grosse', de: 'dick', typ: 'doppel', aus: 'stummes s wird zu [os]' },
+
+  { m: 'beau', f: 'belle', de: 'schön', typ: 'sonder', aus: 'vor Vokal: bel (un bel homme), weiblich belle' },
+  { m: 'nouveau', f: 'nouvelle', de: 'neu', typ: 'sonder', aus: 'vor Vokal: nouvel (un nouvel ami), weiblich nouvelle' },
+  { m: 'vieux', f: 'vieille', de: 'alt', typ: 'sonder', aus: 'vor Vokal: vieil (un vieil arbre), weiblich vieille' },
+  { m: 'fou', f: 'folle', de: 'verrückt', typ: 'sonder', aus: 'vor Vokal: fol (un fol espoir), weiblich folle' },
+  { m: 'mou', f: 'molle', de: 'weich', typ: 'sonder', aus: 'vor Vokal: mol (un mol oreiller), weiblich molle' },
+
+  { m: 'long', f: 'longue', de: 'lang', typ: 'einzel', aus: 'das u sorgt dafür, dass das g hart bleibt' },
+  { m: 'doux', f: 'douce', de: 'süß / sanft', typ: 'einzel', aus: 'doux → douce' },
+  { m: 'faux', f: 'fausse', de: 'falsch', typ: 'einzel', aus: 'faux → fausse' },
+  { m: 'roux', f: 'rousse', de: 'rothaarig', typ: 'einzel', aus: 'roux → rousse' },
+  { m: 'favori', f: 'favorite', de: 'Lieblings-', typ: 'einzel', aus: 'favori → favorite' },
+  { m: 'frais', f: 'fraîche', de: 'frisch / kühl', typ: 'einzel', aus: 'frais → fraîche' },
+  { m: 'gentil', f: 'gentille', de: 'nett', typ: 'einzel', aus: 'gentille: das stumme l wird zu [ij] („-ij“)' },
+  { m: "agréable", f: "agréable", de: "angenehm", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "aimable", f: "aimable", de: "freundlich", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "capable", f: "capable", de: "fähig", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "célèbre", f: "célèbre", de: "berühmt", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "difficile", f: "difficile", de: "schwierig", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "utile", f: "utile", de: "nützlich", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "possible", f: "possible", de: "möglich", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "riche", f: "riche", de: "reich", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "rapide", f: "rapide", de: "schnell", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "jaune", f: "jaune", de: "gelb", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "triste", f: "triste", de: "traurig", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "calme", f: "calme", de: "ruhig", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "drôle", f: "drôle", de: "komisch", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "énorme", f: "énorme", de: "riesig", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "large", f: "large", de: "breit", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "pauvre", f: "pauvre", de: "arm", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "sage", f: "sage", de: "brav", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "simple", f: "simple", de: "einfach", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "rare", f: "rare", de: "selten", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "malade", f: "malade", de: "krank", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "moderne", f: "moderne", de: "modern", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "probable", f: "probable", de: "wahrscheinlich", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "fragile", f: "fragile", de: "zerbrechlich", typ: "gleich", aus: "Schrift und Aussprache bleiben gleich" },
+  { m: "noir", f: "noire", de: "schwarz", typ: "standard", aus: "noire [nwaʁ]: keine Änderung beim Sprechen" },
+  { m: "bleu", f: "bleue", de: "blau", typ: "standard", aus: "bleue [blø]: keine Änderung beim Sprechen" },
+  { m: "vert", f: "verte", de: "grün", typ: "standard", aus: "verte [vɛʁt]: das -t wird hörbar" },
+  { m: "froid", f: "froide", de: "kalt", typ: "standard", aus: "froide [fʁwad]: das -d wird hörbar" },
+  { m: "chaud", f: "chaude", de: "warm", typ: "standard", aus: "chaude [ʃod]: das -d wird hörbar" },
+  { m: "fort", f: "forte", de: "stark", typ: "standard", aus: "forte [fɔʁt]: das -t wird hörbar" },
+  { m: "court", f: "courte", de: "kurz", typ: "standard", aus: "courte [kuʁt]: das -t wird hörbar" },
+  { m: "lourd", f: "lourde", de: "schwer", typ: "standard", aus: "lourde [luʁd]: das -d wird hörbar" },
+  { m: "sourd", f: "sourde", de: "taub", typ: "standard", aus: "sourde [suʁd]: das -d wird hörbar" },
+  { m: "gris", f: "grise", de: "grau", typ: "standard", aus: "grise [gʁiz]: das -s wird als [z] hörbar" },
+  { m: "content", f: "contente", de: "zufrieden", typ: "standard", aus: "contente [kɔ̃tɑ̃t]: das -t wird hörbar" },
+  { m: "intelligent", f: "intelligente", de: "intelligent", typ: "standard", aus: "intelligente [ɛ̃teliʒɑ̃t]: das -t wird hörbar" },
+  { m: "important", f: "importante", de: "wichtig", typ: "standard", aus: "importante [ɛ̃pɔʁtɑ̃t]: das -t wird hörbar" },
+  { m: "indépendant", f: "indépendante", de: "unabhängig", typ: "standard", aus: "indépendante [ɛ̃depɑ̃dɑ̃t]: das -t wird hörbar" },
+  { m: "charmant", f: "charmante", de: "charmant", typ: "standard", aus: "charmante [ʃaʁmɑ̃t]: das -t wird hörbar" },
+  { m: "anglais", f: "anglaise", de: "englisch", typ: "standard", aus: "anglaise [ɑ̃glɛz]: das -s wird als [z] hörbar" },
+  { m: "chinois", f: "chinoise", de: "chinesisch", typ: "standard", aus: "chinoise [ʃinwaz]: das -s wird als [z] hörbar" },
+  { m: "poli", f: "polie", de: "höflich", typ: "standard", aus: "polie [pɔli]: keine Änderung beim Sprechen" },
+  { m: "ravi", f: "ravie", de: "erfreut", typ: "standard", aus: "ravie [ʁavi]: keine Änderung beim Sprechen" },
+  { m: "brun", f: "brune", de: "braun", typ: "standard", aus: "brune [bʁyn]: das n wird hörbar, der Nasal entfällt" },
+  { m: "vrai", f: "vraie", de: "wahr", typ: "standard", aus: "vraie [vʁɛ]: keine Änderung beim Sprechen" },
+  { m: "ouvert", f: "ouverte", de: "offen", typ: "standard", aus: "ouverte [uvɛʁt]: das -t wird hörbar" },
+  { m: "curieux", f: "curieuse", de: "neugierig", typ: "wechsel", aus: "-eux → -euse: [ø] wird zu [øz]" },
+  { m: "dangereux", f: "dangereuse", de: "gefährlich", typ: "wechsel", aus: "-eux → -euse: [ø] wird zu [øz]" },
+  { m: "généreux", f: "généreuse", de: "großzügig", typ: "wechsel", aus: "-eux → -euse: [ø] wird zu [øz]" },
+  { m: "nerveux", f: "nerveuse", de: "nervös", typ: "wechsel", aus: "-eux → -euse: [ø] wird zu [øz]" },
+  { m: "joyeux", f: "joyeuse", de: "fröhlich", typ: "wechsel", aus: "-eux → -euse: [ø] wird zu [øz]" },
+  { m: "sérieux", f: "sérieuse", de: "ernst", typ: "wechsel", aus: "-eux → -euse: [ø] wird zu [øz]" },
+  { m: "paresseux", f: "paresseuse", de: "faul", typ: "wechsel", aus: "-eux → -euse: [ø] wird zu [øz]" },
+  { m: "travailleur", f: "travailleuse", de: "fleißig", typ: "wechsel", aus: "-eur → -euse: [œʁ] wird zu [øz]" },
+  { m: "menteur", f: "menteuse", de: "lügnerisch", typ: "wechsel", aus: "-eur → -euse: [œʁ] wird zu [øz]" },
+  { m: "trompeur", f: "trompeuse", de: "trügerisch", typ: "wechsel", aus: "-eur → -euse: [œʁ] wird zu [øz]" },
+  { m: "conservateur", f: "conservatrice", de: "konservativ", typ: "wechsel", aus: "-teur → -trice: [tœʁ] wird zu [tʁis]" },
+  { m: "actif", f: "active", de: "aktiv", typ: "wechsel", aus: "-f → -ve: [f] wird zu [v]" },
+  { m: "naïf", f: "naïve", de: "naiv", typ: "wechsel", aus: "-f → -ve: [f] wird zu [v]" },
+  { m: "vif", f: "vive", de: "lebhaft", typ: "wechsel", aus: "-f → -ve: [f] wird zu [v]" },
+  { m: "cher", f: "chère", de: "teuer", typ: "wechsel", aus: "-er → -ère: chère [ʃɛʁ], wie cher, nur die Schrift ändert sich" },
+  { m: "léger", f: "légère", de: "leicht", typ: "wechsel", aus: "-er → -ère: [e] wird zu [ɛʁ] („-ärr“ mit offenem è)" },
+  { m: "dernier", f: "dernière", de: "letzt", typ: "wechsel", aus: "-er → -ère: [e] wird zu [ɛʁ]" },
+  { m: "étranger", f: "étrangère", de: "fremd", typ: "wechsel", aus: "-er → -ère: [e] wird zu [ɛʁ]" },
+  { m: "fier", f: "fière", de: "stolz", typ: "wechsel", aus: "-er → -ère: [je] wird zu [jɛʁ]" },
+  { m: "entier", f: "entière", de: "ganz", typ: "wechsel", aus: "-er → -ère: [tje] wird zu [tjɛʁ]" },
+  { m: "franc", f: "franche", de: "offen", typ: "wechsel", aus: "-c → -che: das stumme c wird zu [ʃ] („sch“)" },
+  { m: "sec", f: "sèche", de: "trocken", typ: "wechsel", aus: "-c → -che: das c wird zu [ʃ] („sch“)" },
+  { m: "voisin", f: "voisine", de: "benachbart", typ: "wechsel", aus: "-in → -ine: Nasal [ɛ̃] wird zu [in]" },
+  { m: "malin", f: "maligne", de: "schlau", typ: "wechsel", aus: "-in → -igne: gn wird wie [ɲ] gesprochen" },
+  { m: "ancien", f: "ancienne", de: "alt, früher", typ: "doppel", aus: "-ien → -ienne: Nasal [jɛ̃] wird zu [jɛn]" },
+  { m: "bas", f: "basse", de: "niedrig", typ: "doppel", aus: "-s → -sse: das s wird hörbar" },
+  { m: "épais", f: "épaisse", de: "dick", typ: "doppel", aus: "-s → -sse: das s wird hörbar" },
+  { m: "gras", f: "grasse", de: "fettig", typ: "doppel", aus: "-s → -sse: der Nasal entfällt" },
+  { m: "las", f: "lasse", de: "müde", typ: "doppel", aus: "-s → -sse: das s wird hörbar" },
+  { m: "nul", f: "nulle", de: "nichtig, schlecht", typ: "doppel", aus: "-l → -lle: keine Änderung beim Sprechen" },
+  { m: "net", f: "nette", de: "deutlich", typ: "doppel", aus: "-t → -tte: keine Änderung beim Sprechen" },
+  { m: "coquet", f: "coquette", de: "kokett", typ: "doppel", aus: "-et → -ette: das -t wird hörbar" },
+  { m: "cruel", f: "cruelle", de: "grausam", typ: "doppel", aus: "-el → -elle: keine Änderung beim Sprechen" },
+  { m: "pareil", f: "pareille", de: "gleich", typ: "doppel", aus: "-eil → -eille: keine Änderung beim Sprechen" },
+  { m: "mignon", f: "mignonne", de: "niedlich", typ: "doppel", aus: "-on → -onne: Nasal [ɔ̃] wird zu offenem [ɔn]" },
+  { m: "paysan", f: "paysanne", de: "bäuerlich", typ: "doppel", aus: "-an → -anne: Nasal [ɑ̃] wird zu offenem [an]" },
+  { m: "parisien", f: "parisienne", de: "Pariser", typ: "doppel", aus: "-ien → -ienne: Nasal [jɛ̃] wird zu [jɛn]" },
+  { m: "canadien", f: "canadienne", de: "kanadisch", typ: "doppel", aus: "-ien → -ienne: Nasal [jɛ̃] wird zu [jɛn]" },
+  { m: "européen", f: "européenne", de: "europäisch", typ: "doppel", aus: "-en → -enne: Nasal [ɛ̃] wird zu [ɛn]" },
+  { m: "muet", f: "muette", de: "stumm", typ: "doppel", aus: "-et → -ette: das -t wird hörbar" },
+  { m: "moyen", f: "moyenne", de: "mittel", typ: "doppel", aus: "-en → -enne: Nasal [ɛ̃] wird zu [ɛn]" },
+  { m: "chrétien", f: "chrétienne", de: "christlich", typ: "doppel", aus: "-ien → -ienne: Nasal [jɛ̃] wird zu [jɛn]" },
+  { m: "égyptien", f: "égyptienne", de: "ägyptisch", typ: "doppel", aus: "-ien → -ienne: Nasal [jɛ̃] wird zu [jɛn]" },
+  { m: "jumeau", f: "jumelle", de: "Zwillings-", typ: "einzel", aus: "jumeau → jumelle: ganz unregelmäßig" },
+  { m: "bénin", f: "bénigne", de: "gutartig", typ: "einzel", aus: "-in → -igne: gn wird wie [ɲ] gesprochen" },
+  { m: "aigu", f: "aiguë", de: "spitz, hoch", typ: "einzel", aus: "aiguë [ɛgy]: das Trema ändert die Aussprache nicht" },
+  { m: "bref", f: "brève", de: "kurz", typ: "einzel", aus: "-f → -ve mit è: [bʁɛf] wird zu [bʁɛv]" },
+  { m: "jaloux", f: "jalouse", de: "eifersüchtig", typ: "einzel", aus: "-x → -se: das s wird als [z] hörbar" },
+  { m: "grec", f: "grecque", de: "griechisch", typ: "einzel", aus: "-c → -que: das k bleibt hart" }
+];
+
+// Ganze Sätze: [Satz mit männlichem Adjektiv, Satz mit weiblichem Nomen]
+const SAETZE = {
+  "rouge": ["Le livre est rouge.", "La voiture est rouge."],
+  "facile": ["Le test est facile.", "La question est facile."],
+  "timide": ["Le garçon est timide.", "La fille est timide."],
+  "fatigué": ["Le médecin est fatigué.", "La mère est fatiguée."],
+  "petit": ["Le jardin est petit.", "La cuisine est petite."],
+  "grand": ["Le garçon est grand.", "La fille est grande."],
+  "français": ["Le vin est français.", "La voiture est française."],
+  "joli": ["Le village est joli.", "La ville est jolie."],
+  "heureux": ["Le père est heureux.", "La mère est heureuse."],
+  "rêveur": ["Le garçon est rêveur.", "La fille est rêveuse."],
+  "acteur": ["Le jeune homme est un peu acteur.", "La jeune femme est un peu actrice."],
+  "premier": ["Il est premier de la classe.", "Elle est première de la classe."],
+  "sportif": ["Le garçon est sportif.", "La fille est sportive."],
+  "blanc": ["Le mur est blanc.", "La robe est blanche."],
+  "bon": ["Le repas est bon.", "La soupe est bonne."],
+  "italien": ["Le chef est italien.", "La cuisinière est italienne."],
+  "naturel": ["Le goût est naturel.", "La couleur est naturelle."],
+  "gentil": ["Le garçon est gentil.", "La fille est gentille."],
+  "gros": ["Le sac est gros.", "La valise est grosse."],
+  "beau": ["Le jardin est beau.", "La maison est belle."],
+  "nouveau": ["Le livre est nouveau.", "La robe est nouvelle."],
+  "vieux": ["Le château est vieux.", "La maison est vieille."],
+  "fou": ["Le garçon est fou.", "La fille est folle."],
+  "mou": ["Le coussin est mou.", "La main est molle."],
+  "long": ["Le chemin est long.", "La route est longue."],
+  "doux": ["Le chocolat est doux.", "La voix est douce."],
+  "faux": ["Le mot est faux.", "La réponse est fausse."],
+  "roux": ["Le chat est roux.", "La fille est rousse."],
+  "favori": ["Le film est favori.", "La chanson est favorite."],
+  "frais": ["Le pain est frais.", "La salade est fraîche."],
+  "agréable": ["Le repas est agréable.", "La soirée est agréable."],
+  "aimable": ["Le vendeur est aimable.", "La dame est aimable."],
+  "capable": ["Le médecin est capable.", "La mère est capable."],
+  "célèbre": ["Le peintre est célèbre.", "La chanteuse est célèbre."],
+  "difficile": ["Le problème est difficile.", "La question est difficile."],
+  "utile": ["Le conseil est utile.", "La réponse est utile."],
+  "possible": ["Le voyage est possible.", "La solution est possible."],
+  "riche": ["Le roi est riche.", "La reine est riche."],
+  "rapide": ["Le train est rapide.", "La voiture est rapide."],
+  "jaune": ["Le soleil est jaune.", "La robe est jaune."],
+  "triste": ["Le film est triste.", "La fin est triste."],
+  "calme": ["Le lac est calme.", "La mer est calme."],
+  "drôle": ["Le garçon est drôle.", "La fille est drôle."],
+  "énorme": ["Le gâteau est énorme.", "La pizza est énorme."],
+  "large": ["Le couloir est large.", "La rue est large."],
+  "pauvre": ["Le pays est pauvre.", "La région est pauvre."],
+  "sage": ["Le chien est sage.", "La chatte est sage."],
+  "simple": ["Le plan est simple.", "La réponse est simple."],
+  "rare": ["Le mot est rare.", "La plante est rare."],
+  "malade": ["Le garçon est malade.", "La fille est malade."],
+  "moderne": ["Le musée est moderne.", "La ville est moderne."],
+  "probable": ["Le résultat est probable.", "La réussite est probable."],
+  "fragile": ["Le verre est fragile.", "La porcelaine est fragile."],
+  "noir": ["Le chat est noir.", "La chatte est noire."],
+  "bleu": ["Le ciel est bleu.", "La robe est bleue."],
+  "vert": ["Le mur est vert.", "La porte est verte."],
+  "froid": ["Le café est froid.", "La soupe est froide."],
+  "chaud": ["Le thé est chaud.", "La douche est chaude."],
+  "fort": ["Le vent est fort.", "La pluie est forte."],
+  "court": ["Le film est court.", "La pause est courte."],
+  "lourd": ["Le sac est lourd.", "La valise est lourde."],
+  "sourd": ["Le grand-père est sourd.", "La grand-mère est sourde."],
+  "gris": ["Le ciel est gris.", "La mer est grise."],
+  "content": ["Le garçon est content.", "La fille est contente."],
+  "intelligent": ["Le professeur est intelligent.", "La professeure est intelligente."],
+  "important": ["Le problème est important.", "La décision est importante."],
+  "indépendant": ["Le pays est indépendant.", "La nation est indépendante."],
+  "charmant": ["Le village est charmant.", "La maison est charmante."],
+  "anglais": ["Le livre est anglais.", "La chanson est anglaise."],
+  "chinois": ["Le restaurant est chinois.", "La cuisine est chinoise."],
+  "poli": ["Le vendeur est poli.", "La vendeuse est polie."],
+  "ravi": ["Le père est ravi.", "La mère est ravie."],
+  "brun": ["Le chien est brun.", "La vache est brune."],
+  "vrai": ["Le fait est vrai.", "La nouvelle est vraie."],
+  "ouvert": ["Le magasin est ouvert.", "La porte est ouverte."],
+  "curieux": ["Le garçon est curieux.", "La fille est curieuse."],
+  "dangereux": ["Le chemin est dangereux.", "La route est dangereuse."],
+  "généreux": ["Le roi est généreux.", "La reine est généreuse."],
+  "nerveux": ["Le candidat est nerveux.", "La candidate est nerveuse."],
+  "joyeux": ["Le garçon est joyeux.", "La fille est joyeuse."],
+  "sérieux": ["Le médecin est sérieux.", "La mère est sérieuse."],
+  "paresseux": ["Le chat est paresseux.", "La chatte est paresseuse."],
+  "travailleur": ["Le garçon est travailleur.", "La fille est travailleuse."],
+  "menteur": ["Le garçon est menteur.", "La fille est menteuse."],
+  "trompeur": ["Le sourire est trompeur.", "L’apparence est trompeuse."],
+  "conservateur": ["Le parti est conservateur.", "La politique est conservatrice."],
+  "actif": ["Le garçon est actif.", "La fille est active."],
+  "naïf": ["Le garçon est naïf.", "La fille est naïve."],
+  "vif": ["Le poisson est vif.", "La souris est vive."],
+  "cher": ["Le livre est cher.", "La robe est chère."],
+  "léger": ["Le sac est léger.", "La valise est légère."],
+  "dernier": ["Il est dernier de la classe.", "Elle est dernière de la classe."],
+  "étranger": ["Le touriste est étranger.", "La touriste est étrangère."],
+  "fier": ["Le père est fier.", "La mère est fière."],
+  "entier": ["Le gâteau est entier.", "La pizza est entière."],
+  "franc": ["Le garçon est franc.", "La fille est franche."],
+  "sec": ["Le pain est sec.", "La baguette est sèche."],
+  "voisin": ["Le village est voisin.", "La ville est voisine."],
+  "malin": ["Le renard est malin.", "La souris est maligne."],
+  "ancien": ["Le château est ancien.", "La maison est ancienne."],
+  "bas": ["Le mur est bas.", "La table est basse."],
+  "épais": ["Le livre est épais.", "La couche est épaisse."],
+  "gras": ["Le fromage est gras.", "La viande est grasse."],
+  "las": ["Le garçon est las.", "La fille est lasse."],
+  "nul": ["Le score est nul.", "La note est nulle."],
+  "net": ["Le résultat est net.", "La réponse est nette."],
+  "coquet": ["Le village est coquet.", "La maison est coquette."],
+  "cruel": ["Le roi est cruel.", "La reine est cruelle."],
+  "pareil": ["Le chapeau est pareil.", "La robe est pareille."],
+  "mignon": ["Le chat est mignon.", "La chatte est mignonne."],
+  "paysan": ["Le style est paysan.", "La cuisine est paysanne."],
+  "parisien": ["Le style est parisien.", "La mode est parisienne."],
+  "canadien": ["Le joueur est canadien.", "La joueuse est canadienne."],
+  "européen": ["Le pays est européen.", "La ville est européenne."],
+  "muet": ["Le garçon est muet.", "La fille est muette."],
+  "moyen": ["Le prix est moyen.", "La taille est moyenne."],
+  "chrétien": ["Le pays est chrétien.", "La religion est chrétienne."],
+  "égyptien": ["Le guide est égyptien.", "La guide est égyptienne."],
+  "jumeau": ["Le frère est jumeau.", "La sœur est jumelle."],
+  "bénin": ["Le cas est bénin.", "La tumeur est bénigne."],
+  "aigu": ["Le son est aigu.", "La voix est aiguë."],
+  "bref": ["Le discours est bref.", "La réponse est brève."],
+  "jaloux": ["Le garçon est jaloux.", "La fille est jalouse."],
+  "grec": ["Le mot est grec.", "La langue est grecque."]
+};
+
+let mode = 'alle';
+let cur = null;
+let last = null;
+let timer = null;
+
+// Vergleich: Groß/Klein und Leerzeichen werden nicht gewertet, Akzente schon
+function norm(s) {
+  return s.trim().toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ');
+}
+
+function satzWeiblich(a) {
+  return SAETZE[a.m][1];
+}
+
+// Länge des gemeinsamen Anfangs von männlicher und weiblicher Form; danach beginnt die Endung
+function endungP(a) {
+  let p = 0;
+  while (p < a.m.length && p < a.f.length && a.m[p] === a.f[p]) p++;
+  return p;
+}
+
+// Endungen der männlichen Form, die auf eine weibliche Form hinweisen (z. B. -eux → -euse)
+const HINWEIS_ENDEN = ['teur', 'eux', 'eur', 'er', 'if', 'ien', 'on', 'en', 'an', 'el', 'il', 'eil', 'et', 'in', 'ais', 'c', 'f', 's', 'l', 't', 'x'];
+// Ab wo die Hinweis-Endung beginnt; bei Einzelgängern gibt es keinen Hinweis
+function mascHinweis(a) {
+  if (a.typ !== 'wechsel' && a.typ !== 'doppel') return a.m.length;
+  const e = HINWEIS_ENDEN.find(x => a.m.endsWith(x) && a.m.length > x.length);
+  return e ? a.m.length - e.length : a.m.length;
+}
+
+// Ab wo die ganze weibliche Endung beginnt (z. B. euse bei eux → euse); bei den übrigen Gruppen der Unterschied
+function femStart(a) {
+  if (a.typ === 'wechsel' || a.typ === 'doppel') {
+    const e = HINWEIS_ENDEN.find(x => a.m.endsWith(x) && a.m.length > x.length);
+    if (e) return a.m.length - e.length;
+  }
+  return endungP(a);
+}
+
+// Wort mit unterstrichenem Endungsteil (nur wenn die Option an ist und die Gruppe einen Hinweis hat)
+function mitEndung(wort, p, klasse) {
+  const el = document.createElement('span');
+  if (klasse) el.className = klasse;
+  el.append(wort.slice(0, p));
+  const rest = wort.slice(p);
+  if (rest && $('unterstreichen').checked && cur && cur.typ !== 'einzel') {
+    const u = document.createElement('u');
+    u.textContent = rest;
+    el.append(u);
+  } else {
+    el.append(rest);
+  }
+  return el;
+}
+
+// Vollständiger weiblicher Satz, das Adjektiv mit Endung
+function zeigeFemininSatz() {
+  const satzF = satzWeiblich(cur);
+  const i = satzF.indexOf(cur.f);
+  const satz = $('satz');
+  satz.textContent = '';
+  satz.append(satzF.slice(0, i), mitEndung(cur.f, femStart(cur), 'loesung'), satzF.slice(i + cur.f.length));
+}
+
+function pool() {
+  return ADJEKTIVE.filter(a => mode === 'alle' || a.typ === mode);
+}
+
+function naechste() {
+  clearTimeout(timer);
+  const p = pool();
+  let a = p[Math.floor(Math.random() * p.length)];
+  if (p.length > 1 && a === last) a = p[(p.indexOf(a) + 1) % p.length];
+  last = a;
+  cur = a;
+  render();
+}
+
+function render() {
+  const a = cur;
+  $('kategorie').textContent = KATEGORIEN[a.typ];
+  $('kategorie').style.display = $('gruppentyp').checked ? '' : 'none';
+  $('aufgabe').innerHTML = '';
+  const m = document.createElement('span');
+  m.className = 'm';
+  m.textContent = a.m;
+  const de = document.createElement('span');
+  de.className = 'de';
+  de.textContent = ' (' + a.de + ')';
+  $('aufgabe').append(m, de);
+  // Satz mit der männlichen Form, das Adjektiv hervorgehoben
+  const satzM = SAETZE[a.m][0];
+  const im = satzM.indexOf(a.m);
+  const mSatz = $('satzM');
+  mSatz.textContent = '';
+  const hv = mitEndung(a.m, mascHinweis(a), 'm');
+  mSatz.append(satzM.slice(0, im), hv, satzM.slice(im + a.m.length));
+  // Satz mit der weiblichen Form, das Adjektiv ist eine Lücke (Eingabefeld)
+  const satzF = satzWeiblich(a);
+  const i = satzF.indexOf(a.f);
+  const satz = $('satz');
+  satz.textContent = '';
+  const eingabe = document.createElement('input');
+  eingabe.id = 'antwort';
+  eingabe.type = 'text';
+  eingabe.autocomplete = 'off';
+  eingabe.spellcheck = false;
+  eingabe.setAttribute('aria-label', 'weibliche Form');
+  eingabe.style.width = Math.max(6, a.f.length + 2) + 'em';
+  satz.append(satzF.slice(0, i), eingabe, satzF.slice(i + a.f.length));
+  eingabe.focus();
+  setFeedback('');
+  $('erklaerung').textContent = '';
+  // Regelhinweis nur bei der +e-Gruppe
+  $('regel').hidden = a.typ !== 'standard';
+}
+
+function setFeedback(text, klasse) {
+  $('feedback').textContent = text;
+  $('feedback').className = 'feedback' + (klasse ? ' ' + klasse : '');
+}
+
+function pruefen() {
+  if (!cur || !$('antwort')) return;
+  const eingabe = $('antwort').value;
+  if (!norm(eingabe)) { setFeedback('Bitte eine Form eingeben.'); return; }
+  if (norm(eingabe) === norm(cur.f)) {
+    $('antwort').className = 'ok';
+    setFeedback('Richtig!', 'ok');
+    zeigeFemininSatz();
+    $('erklaerung').textContent = cur.aus;
+    timer = setTimeout(naechste, 2200);
+  } else {
+    $('antwort').className = 'bad';
+    setFeedback('Nicht ganz. Versuch es noch einmal.', 'bad');
+  }
+}
+
+function loesungZeigen() {
+  if (!cur) return;
+  clearTimeout(timer);
+  zeigeFemininSatz();
+  setFeedback('');
+  $('erklaerung').textContent = cur.aus;
+}
+
+// Tasten: Eingabe im Lückenfeld, Enter prüft
+document.addEventListener('keydown', e => { if (e.target.id === 'antwort' && e.key === 'Enter') pruefen(); });
+document.addEventListener('input', e => { if (e.target.id === 'antwort' && e.target.className === 'bad') e.target.className = ''; });
+
+$('mode').addEventListener('change', e => { mode = e.target.value; naechste(); });
+$('btnNext2').addEventListener('click', naechste);
+$('gruppentyp').addEventListener('change', () => { $('kategorie').style.display = $('gruppentyp').checked ? '' : 'none'; });
+$('kategorie').style.display = 'none';
+$('unterstreichen').addEventListener('change', () => { if (cur) render(); });
+$('btnLoesung').addEventListener('click', loesungZeigen);
+naechste();
+</script>
+</body>
+</html>
