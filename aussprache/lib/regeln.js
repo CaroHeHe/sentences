@@ -27,12 +27,15 @@ let hideArrowNums = false;   // im Text: Nummern der Pfeile ausblenden
 // Infinitive auf -ver/-fer sind Verben: -er wird é (keine Nomen-Regel)
 const INF_VERFER = ['trouver', 'sauver', 'arriver', 'prouver', 'retrouver', 'éprouver', 'approuver', 'couver', 'lever', 'relever', 'élever', 'enlever', 'achever', 'rêver', 'crever', 'observer', 'conserver', 'préserver', 'réserver', 'énerver', 'dériver', 'graver', 'étouffer', 'coiffer'];
 const ENT_NICHT_VERB = ['moment', 'argent', 'parent', 'content', 'lent', 'souvent', 'comment', 'cent', 'client', 'gouvernement', 'accent', 'talent', 'président', 'présent', 'student', 'absent', 'récent', 'fréquent', 'évident', 'différent', 'intelligent', 'excellent', 'urgent'];
+// Wortarten aus dem Satzkontext (Tagger); nur beim Satz gesetzt: Map Wort -> 'verb' | 'nomen' | 'andere'
+let POS_HINT = null;
+
 function analyze(word) {
   const w = word.toLowerCase();
   const n = w.length;
   const last = n - 1;
   // -ment (Adverbien wie vraiment, Nomen wie moment) ist nie eine Verbendung -ent
-  const entVerb = n >= 5 && w.endsWith('ent') && !w.endsWith('ment') && !ENT_NICHT_VERB.includes(w);
+  const entVerb = n >= 5 && w.endsWith('ent') && (POS_HINT ? POS_HINT.get(w) === 'verb' : (!w.endsWith('ment') && !ENT_NICHT_VERB.includes(w)));
   // Verbendung -ent (ils parlent): ent ist stumm, dann greift die Regel für den Endkonsonanten t nicht
   const st = Array(n).fill(null);
   const kinds = [];
@@ -59,7 +62,7 @@ function analyze(word) {
   }
 
   // Endung -ver / -fer (Nomen): er wird gesprochen
-  const verFer = /(ver|fer)$/.test(w) && n > 3 && !INF_VERFER.includes(w);
+  const verFer = /(ver|fer)$/.test(w) && n > 3 && (POS_HINT ? POS_HINT.get(w) === 'nomen' : !INF_VERFER.includes(w));
   const erArrows = [];
   const einsilbig = w.endsWith('er') && (w.replace(/y/g, 'j').match(/[aeiouàâäéèêëîïôöùûüœ]+/g) || []).length === 1;
   if (w.endsWith('er') && (NOMEN.includes(w) || verFer || einsilbig)) {
@@ -603,7 +606,7 @@ function syllableCuts(w) {
   const n = w.length;
   // gu vor e/i/y: das u ist stumm (langue, guerre) und zählt nicht als Vokal
   // Verbendung -ent (ils répètent): das e ist stumm und zählt nicht als Vokal
-  const verbEnt = n >= 5 && w.endsWith('ent') && !w.endsWith('ment') && !ENT_NICHT_VERB.includes(w);
+  const verbEnt = n >= 5 && w.endsWith('ent') && (POS_HINT ? POS_HINT.get(w) === 'verb' : (!w.endsWith('ment') && !ENT_NICHT_VERB.includes(w)));
   const isV = k => !(verbEnt && k === n - 3) && 'aeiouyàâéèêëîïôùûœ'.includes(w[k]) && !(w[k] === 'u' && k > 0 && (w[k - 1] === 'q' || (w[k - 1] === 'g' && (k + 1 < n && 'eiéèêy'.includes(w[k + 1])))));
   // Stummes e am Wortende zählt nicht als Vokal
   const lim = w.endsWith('e') && n > 2 ? n - 1 : n;

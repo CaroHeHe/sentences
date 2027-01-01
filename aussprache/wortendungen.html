@@ -73,6 +73,7 @@ const ENDUNGEN = [
   { e: 'eau', laut: '[o]', klingt: '„oh“ (langes, geschlossenes o)', info: 'Plural -eaux klingt genau gleich' },
   { e: 'ible', laut: '[ibl]', klingt: '„ibl“', info: 'Das -e am Ende ist stumm' },
   { e: 'able', laut: '[abl]', klingt: '„abl“', info: 'Das -e am Ende ist stumm' },
+  { e: 'es', laut: '(stumm)', klingt: 'nicht gesprochen', info: '-es am Wortende ist stumm (Nomen, Adjektiv)' },
   { e: 'ver', laut: '[ɛʁ]', klingt: '„ähr“ (hörbares r)', info: 'Bei Nomen wird das r gesprochen: l’hiver' },
   { e: 'fer', laut: '[ɛʁ]', klingt: '„ähr“ (hörbares r)', info: 'Bei Nomen wird das r gesprochen: le fer' },
 ];
@@ -81,7 +82,7 @@ const ENDUNGEN_SORTIERT = [...ENDUNGEN].sort((a, b) => b.e.length - a.e.length);
 // Verbendungen (Person, Zeit, Infinitiv); nur für Wörter, die als Verb erkannt werden
 const VERBENDUNGEN = [
   { e: 'e', laut: '(stumm)', klingt: '„parl“', info: 'je / il parle: das -e ist stumm' },
-  { e: 'es', laut: '(stumm)', klingt: '„parl“', info: 'tu parles: das -es ist stumm' },
+  { e: 'es', laut: '(stumm)', klingt: '„parl“', info: '-es am Wortende ist stumm (Verb, z. B. tu parles)' },
   { e: 'ent', laut: '(stumm)', klingt: '„parl“ (nie „-ang“!)', info: 'ils parlent: das -ent ist stumm' },
   { e: 'er', laut: '[e]', klingt: '„parleh“ (kein -r!)', info: 'Infinitiv (1. Gruppe)' },
   { e: 'ez', laut: '[e]', klingt: '„parleh“ (kein -z!)', info: 'vous parlez' },
@@ -149,7 +150,9 @@ function markieren() {
     if (gesehen.has(u.dataset.e)) return;
     gesehen.add(u.dataset.e);
     const li = document.createElement('li');
-    li.textContent = '-' + u.dataset.e + '  ' + u.dataset.laut + '  klingt ungefähr wie ' + u.dataset.klingt + ' – ' + u.dataset.info;
+    li.textContent = u.dataset.laut === '(stumm)'
+      ? u.dataset.info
+      : '-' + u.dataset.e + '  ' + u.dataset.laut + '  klingt ungefähr wie ' + u.dataset.klingt + ' – ' + u.dataset.info;
     liste.appendChild(li);
   });
 }
